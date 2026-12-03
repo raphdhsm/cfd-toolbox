@@ -1,0 +1,65 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      functions;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+probes
+{
+    type            probes;
+    libs            ("libsampling.so");
+    writeControl    timeStep;          // une valeur à chaque pas de temps
+    fixedLocations  false;              // les sondes suivent la cuve
+    probeLocations
+    (
+        (0 -19.75 -9.75)   // paroi gauche, en bas
+        (0 -19.75   0)     // paroi gauche, niveau d'eau au repos
+        (0 -19.75  10)     // paroi gauche, mi-hauteur de l'air
+        (0 -19.75  19.75)  // coin haut gauche (zone d'impact au plafond)
+        (0   0     19.75)  // plafond, au centre
+    );
+    fields          (p);
+}
+
+wallPressure
+{
+    type            surfaces;
+    libs            ("libsampling.so");
+    writeControl    writeTime;
+    surfaceFormat   raw;
+    fields
+    (
+        p
+    );
+    interpolationScheme cellPoint;
+
+    surfaces
+    {
+        walls
+        {
+            type        patch;
+            patches     (walls);
+            triangulate false;
+        }
+    }
+}	
+interfaceHeight1
+{
+    type            interfaceHeight;
+    libs            ("libfieldFunctionObjects.so");
+    alpha           alpha.water;
+    locations       ((0 -19.5 0) (0 0 0) (0 19.5 0));
+}
+
+
+// ************************************************************************* //

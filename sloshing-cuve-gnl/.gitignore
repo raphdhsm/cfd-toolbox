@@ -1,0 +1,16 @@
+# Résultats OpenFOAM (régénérables)
+cas/*/[1-9]*/
+cas/*/0.[0-9]*/
+cas/*/processor*/
+cas/*/postProcessing/
+cas/*/constant/polyMesh/
+cas/*/log.*
+cas/*/*.foam
+cas/*/balayage/
+
+# Fichier de mouvement généré par scripts/generer_mouvement.py
+cas/*/constant/mouvement
+cas/*/constant/6DoF.dat
+
+# Python
+__pycache__/

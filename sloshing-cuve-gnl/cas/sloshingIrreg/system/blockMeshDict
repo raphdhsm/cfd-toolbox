@@ -1,0 +1,52 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+
+convertToMeters 1;
+
+vertices
+(
+    // face arrière (x = -0.5)
+    (-0.5 -20 -10)   // 0 : bas gauche
+    (-0.5  20 -10)   // 1 : bas droite
+    (-0.5  20  20)   // 2 : haut droite
+    (-0.5 -20  20)   // 3 : haut gauche
+    // face avant (x = +0.5)
+    ( 0.5 -20 -10)   // 4 : bas gauche
+    ( 0.5  20 -10)   // 5 : bas droite
+    ( 0.5  20  20)   // 6 : haut droite
+    ( 0.5 -20  20)   // 7 : haut gauche
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (80 60 1) simpleGrading (1 1 1)
+);
+
+boundary
+(
+    walls
+    {
+        type wall;
+        faces
+        (
+            (0 4 7 3)   // paroi gauche
+            (1 2 6 5)   // paroi droite
+            (0 1 5 4)   // fond
+            (3 7 6 2)   // plafond
+        );
+    }
+    front
+    {
+        type empty;
+        faces ((4 5 6 7));
+    }
+    back
+    {
+        type empty;
+        faces ((0 3 2 1));
+    }
+);
