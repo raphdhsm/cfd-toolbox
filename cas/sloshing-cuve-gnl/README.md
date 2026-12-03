@@ -15,6 +15,12 @@
 
 > Le maillage (0,5 m) ne résout pas les pics d'impact : les pressions sont **indicatives**. L'objet de l'étude est la **méthode**, pas une valeur de dimensionnement.
 
+## Le cas
+
+![Schéma du cas](figures/schema_cas.png)
+
+![État initial et maillage](figures/etat_initial_maillage.png)
+
 ## 1. Validation : fréquence propre de la cuve
 
 Cuve 2D rectangulaire de 40 m × 30 m remplie à 33 % (10 m d'eau). Fréquence propre du premier mode (théorie linéaire) :
@@ -28,6 +34,10 @@ Une cuve excitée à une période imposée oscille à cette période : un seul c
 À la résonance, sur 220 s, la théorie linéaire atteint ses limites : la vague monte jusqu'au plafond (18,8 m), les crêtes dépassent largement les creux, une deuxième harmonique apparaît (4,4 s), puis l'amplitude sature et bat.
 
 ![Excitation à la résonance](figures/analyse_hauteur.png)
+
+Premier mode de ballottement : la surface bascule d'une paroi à l'autre autour d'un nœud au centre de la cuve.
+
+![Séquence de ballottement](figures/sequence_resonance.png)
 
 ## 2. Excitation irrégulière
 
@@ -50,6 +60,14 @@ Cinq sondes (`probes`, enregistrement à chaque pas de temps, `fixedLocations fa
 5. **Statistique** : Weibull sur les excès, extrapolation à 3 h, incertitude par bootstrap.
 
 ![Traitement du signal de pression](figures/traitement_pression.png)
+
+**L'impact le plus fort** (t ≈ 439 s) : la vague remonte la paroi et frappe le coin du plafond, en piégeant des poches d'air. Vue depuis +x (l'axe y pointe vers la gauche) : le coin de la sonde 3 apparaît en haut à droite. Les champs ne sont écrits que toutes les 10 s : le pic de 7,4 bar, qui dure moins d'une seconde, n'est visible que sur la sonde.
+
+![Impact le plus fort](figures/impact_439s.png)
+
+**Lien avec le roulis** : 67 % des impacts (74 % des impacts de plus de 2 bar) surviennent quand l'enveloppe du roulis dépasse sa médiane. Les impacts arrivent pendant les paquets de grands roulis : c'est le lien concret entre tenue à la mer et ballottement.
+
+![Roulis et pression](figures/roulis_pression.png)
 
 **Lecture critique** : les impacts les plus forts sont au-dessus de la loi ajustée. L'ajustement, dominé par les impacts faibles, sous-estime la queue : l'extrapolation est probablement **non conservative**. Piste : ajuster uniquement la queue (loi de Pareto généralisée) et multiplier les réalisations.
 
@@ -76,7 +94,9 @@ scripts/
   houle_jonswap.py        JONSWAP → houle → roulis (exercice de compréhension)
   generer_mouvement.py    Écrit constant/mouvement (table de roulis pour sixDoFMotion)
   traitement_pression.py  Contrôle, indicateurs, PSD, impacts, statistique
-figures/              Figures du rapport
+  roulis_pression.py      Roulis et pression sur le même graphique, lien impacts / paquets
+figures/              Figures du rapport (courbes Python, captures ParaView)
+rapport_ballottement_cuve_GNL.pdf   Rapport complet
 ```
 
 ## Reproduire
