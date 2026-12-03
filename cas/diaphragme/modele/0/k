@@ -1,0 +1,37 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      k;
+}
+
+// Valeur initiale : intensite 5 % de Vdeb -> k = 1,5 (0,05 Vdeb)^2 = 0,21 m2/s2.
+// L'entree recyclee la corrige d'elle-meme : ce n'est qu'un point de depart.
+kInit           0.21;
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform $kInit;
+
+boundaryField
+{
+    inlet
+    {
+        type                mappedInternalValue;   // recyclee, sans remise a l'echelle
+        interpolationScheme cell;
+        value               uniform $kInit;
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform $kInit;
+        value           uniform $kInit;
+    }
+    "(paroi|plaque)"
+    {
+        type            kqRWallFunction;       // gradient nul ; comme le tutoriel moodyChart
+        value           uniform $kInit;
+    }
+    #includeEtc "caseDicts/setConstraintTypes"
+}

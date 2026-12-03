@@ -1,0 +1,41 @@
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+
+// Vitesse debitante (moyenne sur la section de la conduite). C'est ELLE qui fixe le debit :
+// Q = Vdeb * pi D^2 / 4. foamlib ne changera que cette ligne d'un calcul a l'autre.
+Vdeb            7.5;        // m/s -> Re_D = Vdeb D / nu = 5e4
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform ($Vdeb 0 0);
+
+boundaryField
+{
+    inlet
+    {
+        // Entree recyclee : recopie le profil de vitesse des mailles situees 5D en aval
+        // (decalage defini dans constant/polyMesh/boundary), puis le remet a l'echelle
+        // pour que sa moyenne soit exactement Vdeb (setAverage)
+        type                mappedInternalValue;
+        interpolationScheme cell;
+        average             ($Vdeb 0 0);
+        value               uniform ($Vdeb 0 0);
+    }
+    outlet
+    {
+        type            inletOutlet;          // sortie libre ; bloque un eventuel retour
+        inletValue      uniform (0 0 0);
+        value           uniform ($Vdeb 0 0);
+    }
+    "(paroi|plaque)"
+    {
+        type            noSlip;               // vitesse nulle a la paroi
+    }
+    // wedge0, wedge1 (type wedge) et axis (type empty) : regles automatiquement
+    #includeEtc "caseDicts/setConstraintTypes"
+}

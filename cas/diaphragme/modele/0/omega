@@ -1,0 +1,37 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      omega;
+}
+
+// Valeur initiale : omega = sqrt(k) / (Cmu^0.25 l), longueur de melange l = 0,07 D = 7 mm
+// -> omega ~ 120 1/s
+omegaInit       120;
+
+dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform $omegaInit;
+
+boundaryField
+{
+    inlet
+    {
+        type                mappedInternalValue;
+        interpolationScheme cell;
+        value               uniform $omegaInit;
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform $omegaInit;
+        value           uniform $omegaInit;
+    }
+    "(paroi|plaque)"
+    {
+        type            omegaWallFunction;   // a y+ ~ 1, impose omega = 6 nu / (beta1 y^2)
+        value           uniform $omegaInit;
+    }
+    #includeEtc "caseDicts/setConstraintTypes"
+}

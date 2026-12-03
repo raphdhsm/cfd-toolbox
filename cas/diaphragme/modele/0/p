@@ -1,0 +1,31 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      p;
+}
+
+// Pression cinematique p/rho (m2/s2). Incompressible : seules les differences comptent,
+// on fixe la reference p = 0 en sortie.
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    inlet
+    {
+        type            zeroGradient;
+    }
+    outlet
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    "(paroi|plaque)"
+    {
+        type            zeroGradient;
+    }
+    #includeEtc "caseDicts/setConstraintTypes"
+}

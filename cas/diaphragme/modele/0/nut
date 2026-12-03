@@ -1,0 +1,31 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      nut;
+}
+
+dimensions      [0 2 -1 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    inlet
+    {
+        type            calculated;          // calcule a partir de k et omega
+        value           uniform 0;
+    }
+    outlet
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    "(paroi|plaque)"
+    {
+        type            nutUSpaldingWallFunction;    // nut = 0 a la paroi si y+ < 11 (sous-couche visqueuse)
+        value           uniform 0;
+    }
+    #includeEtc "caseDicts/setConstraintTypes"
+}

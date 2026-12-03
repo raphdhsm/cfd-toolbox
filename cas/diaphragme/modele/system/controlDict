@@ -1,0 +1,50 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+
+application     foamRun;
+solver          incompressibleFluid;
+
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         6000;       // stationnaire : 1 "pas de temps" = 1 iteration SIMPLE
+deltaT          1;
+
+writeControl    timeStep;
+writeInterval   500;
+purgeWrite      2;          // ne garde que les 2 dernieres ecritures (place disque)
+
+writeFormat     ascii;
+writePrecision  8;
+timeFormat      general;
+runTimeModifiable true;
+
+functions
+{
+    // Residus, pour suivre la convergence
+    #includeFunc residuals(p, U, k, omega)
+
+    // Pression moyenne sur l'entree, ecrite a CHAQUE iteration : comme p = 0 en sortie,
+    // c'est la perte de charge totale du domaine. Sert de critere de convergence.
+    #includeFunc patchAverage(name=pEntree, patch=inlet, fields=(p))
+
+    // Pression a la paroi de la conduite le long de x (une valeur par tranche de x)
+    // -> sert a tracer p_A - p_B, trouver les paliers et lire les prises -D et +D/2
+    #includeFunc graphPatchCutLayerAverage
+    (
+        name=pParoi,
+        patch=paroi,
+        direction=(1 0 0),
+        nPoints=1500,
+        axis=x,
+        fields=(p)
+    )
+
+    // y+ sur toutes les parois, ecrit dans le log et dans postProcessing/yPlus
+    #includeFunc yPlus
+}
