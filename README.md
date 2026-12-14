@@ -19,4 +19,6 @@ Python, une validation chiffrée contre les mesures, une étude de convergence e
 | Cas | Domaine | Résultat clé |
 | --- | --- | --- |
 | [Pièce ventilée de Nielsen (IEA Annex 20)](cas/piece_nielsen_IEA_annex20) | Ventilation / HVAC | k-ε : écart moyen 3 à 7 % de U₀ aux mesures ; k-ω SST 1,7 à 2,9 fois moins précis ; GCI 2 à 3 % |
+| [Profil NACA 0012 à Re = 6×10⁶ (NASA TMR)](cas/naca0012_cfd-toolbox.zip) (archive .zip) | Aéronautique / aérodynamique externe | k-ω SST : portance à ≈ 1 % et traînée à quelques % des essais de Ladson de 0 à 12° ; Cd ≈ 0,0081 à 0°, comme CFL3D et FUN3D ; GCI ±0,7 % (Cl) et ±1,8 % (Cd) ; décrochage non capté |
+| [Ballottement dans une cuve de GNL](cas/sloshing-cuve-gnl) | Naval / surface libre (VOF) | résonance retrouvée à la période propre théorique (8,84 s) ; 86 impacts en 30 min de mer irrégulière ; maximum sur 3 h extrapolé à 9,0 bar (intervalle à 90 % : 7,0 – 11,5 bar), pressions indicatives |
 | [Hydrolienne à aile oscillante (Kinsey & Dumas, 2008)](cas/hydrolienne-aile-oscillante) | Énergies marines / hydrodynamique instationnaire | η = 33,6 % ± 1,4 pt contre ≈ 34 % publié ; bilan d'incertitude complet (maillage, pas de temps, cycles, domaine) sur maillage mobile |
