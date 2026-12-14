@@ -1,0 +1,35 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  NACA 0012 - Re = 6e6 - alpha = 4 deg - k-omega SST
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      k;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+kInf            1e-6;   // 1e-6 * U^2 (NASA TMR)
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform $kInf;
+
+boundaryField
+{
+    airfoil
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    "(farfield|outlet)"
+    {
+        type            fixedValue;   // impose : evite le basculement entree/sortie
+        value           uniform $kInf;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}

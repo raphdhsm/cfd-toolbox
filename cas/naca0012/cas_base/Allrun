@@ -1,0 +1,24 @@
+#!/bin/sh
+# Allrun : maillage (si absent) -> checkMesh -> calcul -> post-traitement.
+# Suivre le calcul pendant qu'il tourne :  tail -f log.foamRun
+cd "${0%/*}" || exit 1
+. "$WM_PROJECT_DIR/bin/tools/RunFunctions"
+
+# Dossier contenant naca_cmesh.py et post_naca.py (à adapter si besoin)
+TOOLS=..
+
+# 1. Maillage, seulement s'il n'existe pas encore
+if [ ! -f constant/polyMesh/points ]; then
+    echo "Génération du maillage..."
+    python3 "$TOOLS/naca_cmesh.py" --naca 0012 --re 6e6 --farfield 50 --wake-length 50 --out . > log.naca_cmesh 2>&1 \
+        || { echo "Échec du maillage : voir log.naca_cmesh"; exit 1; }
+    runApplication checkMesh
+fi
+
+# 2. Calcul
+runApplication foamRun
+
+# 3. Post-traitement (figure dans postProcessing/convergence.png)
+python3 "$TOOLS/post_naca.py" --label "NACA 0012 - Re = 6e6 - alpha = 4 deg" > log.post 2>&1 \
+    && cat log.post \
+    || echo "Post-traitement en échec : voir log.post"

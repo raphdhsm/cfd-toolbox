@@ -1,0 +1,35 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  NACA 0012 - Re = 6e6 - alpha = 4 deg - k-omega SST
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+Uinf            (0.99756 0.06976 0);   // U = 1 m/s, alpha = 4 deg
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform $Uinf;
+
+boundaryField
+{
+    airfoil
+    {
+        type            noSlip;
+    }
+    "(farfield|outlet)"
+    {
+        type            freestreamVelocity;
+        freestreamValue uniform $Uinf;
+        value           uniform $Uinf;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}

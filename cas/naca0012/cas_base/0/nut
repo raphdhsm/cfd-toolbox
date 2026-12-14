@@ -1,0 +1,33 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  NACA 0012 - Re = 6e6 - alpha = 4 deg - k-omega SST
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      nut;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -1 0 0 0 0];
+
+internalField   uniform 2e-7;   // kInf / omegaInf
+
+boundaryField
+{
+    airfoil
+    {
+        type            nutLowReWallFunction;
+        value           uniform 0;
+    }
+    "(farfield|outlet)"
+    {
+        type            calculated;
+        value           uniform 2e-7;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}

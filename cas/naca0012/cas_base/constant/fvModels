@@ -1,0 +1,34 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  NACA 0012 - maintien de la turbulence ambiante (Spalart & Rumsey, 2007)
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      fvModels;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Sources qui compensent exactement la destruction de k et omega loin du profil :
+// sans elles, omega tombe de 5 a ~0,2 en travers du domaine.
+turbulenceSustain
+{
+    type            semiImplicitSource;
+    cellZone        all;
+    volumeMode      specific;
+
+    sources
+    {
+        k
+        {
+            explicit    4.5e-7;   // beta* * kInf * omegaInf = 0.09 * 1e-6 * 5
+            implicit    0;
+        }
+        omega
+        {
+            explicit    2.07;     // beta2 * omegaInf^2 = 0.0828 * 5^2
+            implicit    0;
+        }
+    }
+}

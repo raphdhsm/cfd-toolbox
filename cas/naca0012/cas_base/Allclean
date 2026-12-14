@@ -1,0 +1,19 @@
+#!/bin/sh
+# Allclean : remet le cas à zéro en gardant 0/, constant/ et system/.
+#   ./Allclean         -> supprime résultats, postProcessing et logs (garde le maillage)
+#   ./Allclean -mesh   -> supprime aussi le maillage (constant/polyMesh)
+cd "${0%/*}" || exit 1
+
+# dossiers de temps (500, 1000, ...) sauf 0
+for d in [0-9]*; do
+    [ -d "$d" ] && [ "$d" != "0" ] && rm -rf "$d"
+done
+
+rm -rf postProcessing processor* log.*
+
+if [ "$1" = "-mesh" ]; then
+    rm -rf constant/polyMesh maillage_NACA*.png profil_NACA*.dat
+    echo "Résultats et maillage supprimés."
+else
+    echo "Résultats supprimés (maillage conservé)."
+fi

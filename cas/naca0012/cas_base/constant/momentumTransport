@@ -1,0 +1,20 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  NACA 0012 - Re = 6e6 - alpha = 4 deg - k-omega SST
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      momentumTransport;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+simulationType  RAS;
+
+RAS
+{
+    model           kOmegaSST;
+    turbulence      on;
+    printCoeffs     on;
+}
