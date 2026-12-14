@@ -1,0 +1,931 @@
+% Hydrolienne à aile oscillante : rendement et bilan d'incertitude numérique
+% Compilation (pdfLaTeX) : latexmk -pdf rapport.tex
+% Les figures de figures/ sont produites par :
+%   python3 outils/analyse.py --article
+%   python3 outils/champs.py calculs/V1_moyen_n2000 rapport_latex/figures/vorticite_reference --article --cycle 7
+%   python3 outils/champs.py calculs/G_th00_f0.14 rapport_latex/figures/vorticite_pilonnement --article --phases 0.25 --grille 1,1 --sans-barre
+%   python3 outils/champs.py calculs/G_th30_f0.14 rapport_latex/figures/vorticite_propulsion --article --phases 0.25 --grille 1,1
+\documentclass[a4paper,10pt,twocolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[round,authoryear]{natbib}   % avant babel (réglages français de natbib)
+\usepackage[french]{babel}
+\frenchsetup{StandardItemLabels=true}
+\usepackage[a4paper,top=2.4cm,bottom=2.4cm,left=1.65cm,right=1.65cm,
+            columnsep=0.55cm,headsep=0.55cm,headheight=13pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage[labelsep=period,format=hang,skip=5pt]{caption}
+\captionsetup[figure]{name=Fig.}
+\captionsetup[table]{name=Tableau,format=plain,justification=centering,position=top}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{lien}{RGB}{35,85,180}
+\usepackage[colorlinks=true,linkcolor=lien,citecolor=lien,urlcolor=lien]{hyperref}
+\hypersetup{
+  pdfauthor={Raphaël Duhesme},
+  pdftitle={Hydrolienne à aile oscillante : rendement et bilan d'incertitude numérique},
+  pdfkeywords={hydrolienne, aile oscillante, OpenFOAM, maillage mobile, vérification, incertitude numérique, GCI, PIMPLE}}
+
+% --- mise en page : titres, paragraphes, listes, en-têtes
+\titleformat{\section}{\normalfont\centering}{\thesection.}{0.5em}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .3ex}{0.8ex plus .2ex}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.4ex plus .4ex minus .2ex}{0.3ex}
+\titleformat{\paragraph}[runin]{\normalfont\itshape}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.6ex plus .3ex}{0.7em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6ex plus 0.3ex minus 0.1ex}
+\emergencystretch=1.5em
+\setlist{itemsep=1pt,parsep=0pt,topsep=2pt,leftmargin=1.4em}
+\setlength{\bibsep}{1.5pt}
+% flottants : jusqu'à deux figures pleine largeur en haut de page, colonnes non étirées
+\raggedbottom
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.5}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dbltopfraction}{0.85}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
+\setcounter{totalnumber}{4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\itshape R. Duhesme / Hydrolienne à aile oscillante (2026)}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% --- notations
+\newcommand{\code}[1]{\texttt{#1}}
+% Figure portée par un flottant de type tableau : elle garde son numéro et sa légende de figure,
+% mais n'entre pas dans la file des figures, où elle retarderait la figure pleine largeur suivante.
+\makeatletter
+\newcommand{\legendefigure}{\@nameundef{caption@type@warning}%
+  \captionsetup{type=figure,position=bottom,format=hang,justification=justified}}
+\makeatother
+\newcommand{\CPb}{\overline{C}_{P}}
+\newcommand{\CPy}{\overline{C}_{Py}}
+\newcommand{\CPt}{\overline{C}_{P\theta}}
+\newcommand{\Cxb}{\overline{C}_{x}}
+\newcommand{\Cyb}{\overline{C}_{y}}
+
+\begin{document}
+
+\twocolumn[%
+\begin{center}
+{\LARGE\bfseries Hydrolienne à aile oscillante :\\[3pt]
+rendement et bilan d'incertitude numérique\par}
+\vspace{9pt}
+{\large\bfseries Raphaël Duhesme\par}
+\vspace{3pt}
+{\itshape Ingénieur CFD indépendant, France\par}
+\vspace{11pt}
+\begin{minipage}{0.84\textwidth}
+\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+\setlength{\parskip}{4pt}
+\textbf{Résumé :} Cette étude calcule le rendement d'une hydrolienne à aile oscillante sur le cas de
+référence de Kinsey et Dumas (2008) : un profil NACA~0015 en pilonnement ($H_0 = c$) et en tangage
+($\theta_0 = 76,33^\circ$) autour d'un axe situé au tiers de la corde, à la fréquence réduite
+$f^* = 0,14$ et à $Re = 1100$, en 2D laminaire. Les calculs sont réalisés sous OpenFOAM~13 (module
+\code{incompressibleFluid}), avec un maillage O-grid entier en mouvement de corps rigide. Quatre
+sources d'erreur numérique sont mesurées par des études dédiées, puis corrigées : le maillage (trois
+niveaux emboîtés), le pas de temps (calculs de contrôle à trois boucles PIMPLE), la convergence en
+cycles et la taille du domaine. Le rendement vaut $\eta = 33,6\,\% \pm 1,4$~pt, à 0,4~pt de la valeur
+publiée ($\approx 34\,\%$). La taille du domaine domine l'incertitude : l'effet de blocage ne décroît
+qu'en $1/R$ et surestime encore la puissance de 2,9\,\% à $R = 40c$. L'étude montre aussi qu'avec une
+seule boucle PIMPLE, l'erreur en temps suit le pas de temps et non le nombre de Courant : raffinée à
+Courant constant, la série de maillages affiche un ordre apparent de 4,5, et une série de trois pas
+de temps semble d'ordre 1 alors qu'elle est pré-asymptotique. Des balayages en amplitude de tangage et
+en fréquence situent l'optimum ($\theta_0 \approx 80^\circ$, $f^* \approx 0,14$) et la frontière
+entre régimes propulsif et d'extraction, à $\chi = 1$.\par
+\textit{Mots-clés :} hydrolienne, aile oscillante, OpenFOAM, maillage mobile, vérification,
+incertitude numérique, GCI, PIMPLE.\par
+\vspace{2pt}\rule{\linewidth}{0.4pt}
+\end{minipage}
+\end{center}
+\vspace{10pt}]
+\thispagestyle{plain}
+
+% =====================================================================================
+\section{Introduction}
+
+Une hydrolienne à aile oscillante récupère l'énergie d'un courant par un mouvement alterné : le profil
+monte et descend (pilonnement) en tournant autour d'un axe (tangage). Lorsque l'incidence est réglée
+pour que la portance agisse toujours dans le sens du déplacement, le fluide travaille sur le profil.
+Proposé pour l'éolien par \citet{mckinney1981}, le principe a fait l'objet de nombreuses études
+numériques et expérimentales, recensées par \citet{xiao2014} et \citet{young2014}.
+
+L'étude paramétrique de \citet{kinsey2008} est devenue le cas de référence du domaine. En 2D laminaire,
+à $Re = 1100$, elle montre que le rendement atteint environ 34\,\% pour une grande amplitude de tangage,
+de 70° à 80°, et une fréquence réduite comprise entre 0,12 et 0,18 \citep{iverson2018,mann2022}. Ce cas
+sert depuis de banc d'essai code-à-code.
+
+Son calcul est pourtant délicat à vérifier. Le régime est périodique et ne s'établit qu'après
+plusieurs cycles ; le maillage est mobile ; la grandeur d'intérêt, la puissance moyenne, résulte de
+contributions instantanées de signes opposés, qui peuvent se compenser. Quatre sources d'erreur
+numérique s'y superposent : le maillage, le pas de temps, le nombre de cycles calculés et la taille du
+domaine. Une seule série de raffinement ne suffit pas à les séparer.
+
+La présente étude calcule le rendement du cas de référence avec OpenFOAM, en mesurant puis en
+corrigeant chaque source d'erreur, afin d'obtenir un résultat accompagné d'un bilan d'incertitude
+complet. La section~\ref{sec-cas} présente le cas et le modèle numérique. Les
+sections~\ref{sec-cycles} à~\ref{sec-domaine} traitent successivement les cycles, le pas de temps, le
+maillage et le domaine ; la section~\ref{sec-bilan} rassemble le bilan et la comparaison à la
+référence. La section~\ref{sec-physique} décrit la physique de l'écoulement, les balayages
+paramétriques et le régime propulsif. Les limites de l'étude sont discutées à la
+section~\ref{sec-limites}.
+
+% =====================================================================================
+\section{Cas étudié et modèle numérique}\label{sec-cas}
+
+\subsection{Cinématique}
+Le profil NACA~0015, de corde $c$, combine un pilonnement $h(t)$ et un tangage $\theta(t)$ autour d'un
+axe situé à $c/3$ du bord d'attaque, déphasés de 90° :
+\begin{equation}
+h(t) = H_0 \sin(\omega t + \pi/2), \qquad \theta(t) = \theta_0 \sin(\omega t),
+\label{eq-cinematique}
+\end{equation}
+avec $\omega = 2\pi f$. Le cas de référence fixe $H_0 = c$, $\theta_0 = 76,33^\circ$ et la fréquence
+réduite $f^* = fc/U_\infty = 0,14$, soit une période $T = 7,14\,c/U_\infty$ (tableau~\ref{tab-cas}).
+L'incidence effective combine l'angle induit par le pilonnement et l'angle de tangage :
+\begin{equation}
+\alpha(t) = \arctan\!\left(-\dot h(t)/U_\infty\right) - \theta(t).
+\label{eq-alpha}
+\end{equation}
+Le rapport de leurs amplitudes définit le paramètre de \og feathering\fg{} :
+\begin{equation}
+\chi = \frac{\theta_0}{\arctan(2\pi f^* H_0/c)}.
+\label{eq-chi}
+\end{equation}
+Pour $\chi > 1$, le tangage dépasse l'angle induit : l'incidence effective prend le signe opposé à
+celui de l'angle induit, la portance agit dans le sens du pilonnement et le profil extrait de
+l'énergie. Pour $\chi < 1$, le profil reçoit de la puissance et produit de la poussée : c'est le
+régime propulsif. Au point de référence, $\chi = 1,85$ et l'incidence effective culmine à 35,0°
+(Fig.~\ref{fig-cinematique}).
+
+\begin{table}[t]
+\caption{Paramètres du cas de référence.}\label{tab-cas}
+\small
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
+\toprule
+Paramètre & Valeur \\
+\midrule
+Profil & NACA 0015, corde $c$ \\
+Reynolds $U_\infty c/\nu$ & 1100 (laminaire) \\
+Pilonnement & $H_0 = c$ \\
+Tangage & $\theta_0 = 76,33^\circ$, axe à $c/3$ du bord d'attaque \\
+Déphasage & 90°, pilonnement en avance \\
+Fréquence réduite & $f^* = 0,14$, soit $T = 7,14\,c/U_\infty$ \\
+Paramètre $\chi$ & 1,85 \\
+Incidence effective max. & 35,0° \\
+Débattement total $d$ & $2,562\,c$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/cinematique.pdf}
+\caption{Cinématique de référence. En haut, un cycle dans le repère du fluide au repos (bleu : descente,
+orange : montée) ; en bas, le pilonnement $h(t)$, le tangage $\theta(t)$ et l'incidence effective
+$\alpha(t)$.}
+\label{fig-cinematique}
+\end{figure*}
+
+\subsection{Puissance et rendement}
+La puissance reçue du fluide combine une contribution de pilonnement et une contribution de tangage :
+\begin{equation}
+P(t) = F_y(t)\,\dot h(t) + M(t)\,\dot\theta(t),
+\label{eq-puissance}
+\end{equation}
+où $F_y$ est l'effort vertical et $M$ le moment au pivot. Adimensionnée par la puissance du courant à
+travers la corde, elle s'écrit
+\begin{equation}
+C_P = \frac{P}{\tfrac12 \rho U_\infty^3 c}
+    = \underbrace{C_y\,\frac{\dot h}{U_\infty}}_{C_{Py}}
+    + \underbrace{C_m\,\frac{\dot\theta\, c}{U_\infty}}_{C_{P\theta}}.
+\label{eq-cp}
+\end{equation}
+Le rendement rapporte la puissance moyenne sur un cycle, $\CPb$, à celle du courant qui traverse la
+fenêtre balayée par le profil :
+\begin{equation}
+\eta = \CPb\,\frac{c}{d},
+\label{eq-eta}
+\end{equation}
+où $d$ est l'excursion verticale totale du profil, tous points de la peau confondus : $d = 2,562\,c$
+au point de référence. L'effort moyen dans le sens de l'écoulement, $\Cxb$, est positif pour une
+traînée.
+
+\subsection{Modèle OpenFOAM}
+Les calculs utilisent OpenFOAM~13 \citep{weller1998,greenshields2025}, avec l'application
+\code{foamRun} et le module \code{incompressibleFluid}, en écoulement laminaire
+(tableau~\ref{tab-numerique}). Le couplage vitesse--pression suit l'algorithme PIMPLE en mode PISO
+\citep{issa1986} : une boucle externe, deux corrections de pression et une correction de
+non-orthogonalité, sans laquelle le calcul diverge. Les calculs de contrôle du pas de temps passent à
+trois boucles externes, sans relaxation (section~\ref{sec-temps}).
+
+Le maillage entier suit le profil en mouvement de corps rigide (\code{solidBody},
+\code{sixDoFMotion}) : une translation et une rotation sinusoïdales autour du pivot, imposées
+par~\eqref{eq-cinematique}. Il n'y a ni déformation ni interpolation entre maillages. La paroi du
+profil reçoit sa vitesse par \code{movingWallVelocity} ; la frontière extérieure, circulaire, des
+conditions de champ lointain. Les efforts de pression et de frottement sont enregistrés à chaque pas
+par \code{forcesIncompressible} ; la puissance est calculée en post-traitement à partir de ces efforts
+et de la cinématique analytique.
+
+\begin{table}[t]
+\caption{Paramètres du modèle numérique.}\label{tab-numerique}
+\small
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
+\toprule
+Paramètre & Valeur \\
+\midrule
+Logiciel & OpenFOAM 13 (Foundation), \code{foamRun} et module \code{incompressibleFluid} \\
+Écoulement & incompressible, laminaire, 2D (une maille en épaisseur) \\
+Couplage & PIMPLE en mode PISO : 1 boucle externe (3 pour les contrôles), 2 corrections de pression,
+1 de non-orthogonalité \\
+Temps & \code{backward} (ordre 2), pas fixe \\
+Convection & \code{Gauss LUST grad(U)} \\
+Diffusion & \code{Gauss linear corrected} \\
+Solveurs & pression : GAMG ($10^{-7}$) ; vitesse : Gauss-Seidel symétrique ($10^{-9}$) \\
+Mouvement & maillage entier en corps rigide (\code{solidBody}, \code{sixDoFMotion}) \\
+Limites & profil : \code{movingWallVelocity} ; extérieur, à $R = 40c$ : \code{freestreamVelocity},
+\code{freestreamPressure} \\
+Efforts & \code{forcesIncompressible}, à chaque pas \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/maillages_famille.pdf}
+\caption{Les trois niveaux de maillage O-grid : profil entier en haut, bord d'attaque en bas. Les
+niveaux sont emboîtés, avec un rapport de raffinement de 1,5 dans chaque direction.}
+\label{fig-maillages}
+\end{figure*}
+
+\subsection{Maillage et pas de temps}
+Le maillage O-grid provient d'un générateur écrit pour l'étude, qui produit directement le
+\code{polyMesh}. Les couronnes sont obtenues par avancée le long des normales, puis redistribuées par
+une spline périodique. La loi d'espacement radial est une fonction unique, échantillonnée avec $N_r$
+couronnes pour chaque niveau : les trois niveaux sont emboîtés et auto-similaires, avec un rapport de
+raffinement $r = 1,5$ dans les deux directions (tableau~\ref{tab-maillages},
+Fig.~\ref{fig-maillages}). Le produit $N_r \ln q$, où $q$ est la raison de croissance à la paroi, reste
+ainsi constant (10,44). La couche limite est la plus mince au bord d'attaque, de l'ordre de $0,034\,c$
+à 5\,\% de corde : le maillage grossier y place 7 mailles, le moyen 11 et le fin 17. Sur le niveau
+moyen, \code{checkMesh} ne signale aucune erreur ; la non-orthogonalité vaut au plus 54° et 15° en
+moyenne.
+
+Le pas de temps suit la taille de maille à nombre de Courant constant : 1333, 2000 et 3000 pas par
+cycle. Le nombre de Courant vaut alors 0,13 en moyenne et 4,4 à 4,7 au maximum, dans les petites
+mailles proches du profil. La cinématique imposée a été vérifiée avant tout calcul : au quart, à la
+moitié et aux trois quarts du cycle, les positions des bords d'attaque et de fuite reproduisent la
+solution analytique à la précision d'écriture près.
+
+\begin{table}[t]
+\caption{Les trois niveaux de maillage. $h_1$ : première maille à la paroi ; $q$ : raison de
+croissance à la paroi ; $\Delta s$ : maille tangentielle au bord d'attaque ; $n_\delta$ : mailles
+dans $0,034\,c$ au bord d'attaque.}\label{tab-maillages}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcrcccc@{}}
+\toprule
+Niveau & $N_\theta \times N_r$ & Mailles & $10^3 h_1/c$ & $q$ & $10^3 \Delta s/c$ & $n_\delta$ \\
+\midrule
+Grossier & $200 \times 92$  & 18\,400 & 3,00 & 1,120 & 3,51 & 7 \\
+Moyen    & $300 \times 138$ & 41\,400 & 1,96 & 1,079 & 2,32 & 11 \\
+Fin      & $450 \times 207$ & 93\,150 & 1,29 & 1,052 & 1,53 & 17 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Démarche de vérification}
+Chaque source d'erreur numérique est mesurée par une étude dédiée, qui fournit une correction signée
+$\delta_i$ et une incertitude $U_i$. La valeur retenue part du calcul le plus fin, $\phi_\text{fin}$,
+et lui ajoute les corrections ; les incertitudes sont combinées quadratiquement :
+\begin{equation}
+\phi = \phi_\text{fin} + \sum_i \delta_i, \qquad U = \Big(\sum_i U_i^2\Big)^{1/2}.
+\label{eq-bilan}
+\end{equation}
+Pour le maillage, l'ordre observé $p$ et l'indice de convergence GCI suivent \citet{celik2008},
+d'après \citet{roache1994}. Avec un rapport de raffinement constant $r$ et les solutions $\phi_1$
+(fin), $\phi_2$ et $\phi_3$ (grossier) :
+\begin{equation}
+p = \frac{\ln\left|\varepsilon_{32}/\varepsilon_{21}\right|}{\ln r}, \qquad
+\mathrm{GCI}_{21} = \frac{F_s\, e_{21}}{r^p - 1},
+\label{eq-gci}
+\end{equation}
+où $\varepsilon_{ij} = \phi_i - \phi_j$ et $e_{21} = |\varepsilon_{21}/\phi_1|$. Le facteur de
+sécurité vaut $F_s = 1,25$ si la convergence est monotone et l'ordre observé proche de l'ordre formel,
+$F_s = 3$ sinon. Une correction n'est appliquée que si la convergence est monotone. Chaque incertitude
+reste comptée en entier après correction : le bilan est volontairement prudent.
+
+La campagne compte 32 calculs, soit 44~h de calcul sur un ordinateur portable à 8 cœurs
+(tableau~\ref{tab-campagne}). La plupart des études utilisent le maillage grossier, sur lequel un
+calcul long reste abordable. Les effets relatifs qui y sont mesurés (domaine) sont transposés au
+maillage fin ; l'erreur en temps, elle, est mesurée directement sur chaque niveau.
+
+\begin{table}[t]
+\caption{Campagne de calcul (préfixe du nom des calculs, nombre, rôle et temps CPU).}\label{tab-campagne}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\columnwidth}{@{}lcYr@{}}
+\toprule
+Série & Nombre & Rôle & CPU (h) \\
+\midrule
+\code{V} & 4 & maillage à Courant constant ; pas de temps du moyen ; calcul long (16 cycles) & 17,2 \\
+\code{S} & 2 & maillage à pas de temps fixe ($T/3000$) & 2,6 \\
+\code{T} & 2 & pas de temps, une boucle PIMPLE & 1,6 \\
+\code{N} & 5 & contrôles à trois boucles PIMPLE & 8,2 \\
+\code{X} & 1 & contrôle divergé, écarté & 2,9 \\
+\code{D} & 2 & domaine, $R = 20c$ et $80c$ & 2,1 \\
+\code{G} & 16 & balayages en $\theta_0$ et $f^*$ & 9,3 \\
+\midrule
+Total & 32 & & 43,8 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================================
+\section{Convergence en cycles}\label{sec-cycles}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/convergence_cycles.pdf}
+\caption{Convergence en cycles. (a) Puissance moyenne par cycle pour les trois maillages et les trois
+tailles de domaine ; les maillages moyen et fin partent du champ grossier interpolé à $3T$. (b) Dérive
+relative d'un cycle au suivant.}
+\label{fig-cycles}
+\end{figure*}
+
+\subsection{Tendance et symétrie de demi-période}
+Les calculs démarrent du repos. Le tourbillon de démarrage et le sillage des premiers cycles se
+dissipent lentement : sur le maillage grossier, la puissance moyenne par cycle baisse encore de
+0,66\,\% entre la moyenne des cycles 5--6 et la limite périodique, 0,8529, atteinte à 0,1\,\% près au
+cycle 10 (Fig.~\ref{fig-cycles}).
+
+Deux indicateurs suivent cette convergence. Le premier est la tendance, c'est-à-dire la dérive de
+$\CPb$ d'un cycle au suivant. Le second est l'amplitude, lue sur la symétrie de demi-période : le
+profil étant symétrique et la cinématique changeant de signe en une demi-période, la solution
+périodique vérifie $C_P(t + T/2) = C_P(t)$ et $\Cyb = 0$. L'écart relatif entre demi-cycles décroît
+comme la dérive : 4,3\,\% au cycle 2, 0,30\,\% au cycle 6, 0,07\,\% au cycle 8 et 0,04\,\% au
+cycle 16. Aucune asymétrie parasite ne vient donc du maillage ou du solveur.
+
+\subsection{Limite des calculs courts}
+Les calculs de vérification comptent 8 cycles : leur limite périodique doit être extrapolée.
+L'extrapolation d'Aitken ($\Delta^2$) s'est révélée fragile. Testée sur le calcul long, elle se trompe
+jusqu'à 0,36\,\% ; sur le maillage moyen, dont la dérive est presque constante entre les cycles 6 et 8,
+elle ne converge pas. La forme de la queue a donc été mesurée sur les trois calculs longs du maillage
+grossier ($R = 20c$, $40c$ et $80c$). L'écart entre la moyenne $W$ des cycles 7--8 et la limite $L$ y
+vaut $\tau$ fois la dérive $D$ entre ces deux cycles :
+\begin{equation}
+L = W + \tau D,
+\label{eq-queue}
+\end{equation}
+avec $\tau = 2,06$ à $R = 40c$ (tableau~\ref{tab-queue}). Chaque calcul court est ramené à sa limite
+par~\eqref{eq-queue} ; l'incertitude retenue est égale à la correction, ce qui couvre toute la plage
+de $\tau$ observée. Une décroissance en $1/k$, supposée d'abord, a été réfutée par le calcul long.
+
+\begin{table}[t]
+\caption{Calibration du modèle de queue~\eqref{eq-queue} sur les calculs longs (maillage grossier,
+cycles 7--8).}\label{tab-queue}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Domaine & $W$ & $D$ & $L$ & $\tau$ \\
+\midrule
+$R = 20c$ & 0,8780 & $-0,0006$ & 0,8771 & 1,51 \\
+$R = 40c$ & 0,8552 & $-0,0011$ & 0,8529 & 2,06 \\
+$R = 80c$ & 0,8447 & $-0,0019$ & 0,8406 & 2,12 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Maillages moyen et fin}
+Les calculs moyen et fin partent du champ grossier interpolé à $3T$. Leur dérive chute brutalement
+après le cycle 6 : de $-0,0045$ à $-0,0006$ par cycle sur le moyen, de $-0,0043$ à $0,0000$ sur le fin.
+Leurs premiers cycles mêlent en effet la queue de démarrage et l'adaptation au nouveau maillage. Ce
+n'est pas un artefact de reprise : le calcul moyen, qui n'a pas été interrompu à $6T$, se comporte de
+même. Sur le fin, la dérive s'inverse même entre les cycles 7 et 8 ($+0,0007$). Le
+modèle~\eqref{eq-queue}, calibré sur une queue décroissante, n'y est pas extrapolé : la moyenne brute
+des cycles 7--8 est conservée, avec une incertitude de $\pm 0,0023$. Celle-ci couvre à la fois le
+prolongement de la remontée ($\tau D$) et une queue décroissante comme celle du calcul long sur la même
+fenêtre.
+
+% =====================================================================================
+\section{Pas de temps}\label{sec-temps}
+
+\subsection{Une série d'ordre 1 en apparence}
+Les calculs de production utilisent une seule boucle externe PIMPLE. Sur le maillage grossier, à 667,
+1333 et 2667 pas par cycle, la puissance s'aligne sur une droite en $\Delta t$ (Fig.~\ref{fig-temps}) :
+l'ordre observé vaut $p = 0,93$ et l'extrapolation de Richardson à $\Delta t \to 0$ donne 0,8942. Rien
+dans ces trois points ne signale de problème.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/convergence_pas_de_temps.pdf}
+\caption{Puissance périodique selon le pas de temps. À une boucle PIMPLE, la série grossière semble
+d'ordre 1 ; à trois boucles, elle ne dépend presque plus de $\Delta t$ (bande : étendue des trois
+contrôles).}
+\label{fig-temps}
+\end{figure}
+
+\subsection{Contrôle à trois boucles}
+Trois calculs de contrôle à trois boucles externes, partis du même état à $3T$, disent autre chose. Ils
+ne dépendent presque plus du pas de temps : leurs limites périodiques tiennent dans 0,0013, autour de
+0,8804 (tableau~\ref{tab-temps}). Cette valeur sert de limite $\Delta t \to 0$ au maillage grossier ;
+l'extrapolation de la série à une boucle la surestimait de 1,6\,\%. L'erreur à une boucle n'est donc
+pas d'ordre 1. Elle vaut $-7,4\,\%$ à 667 pas par cycle et $-3,1\,\%$ à 1333, puis s'effondre : son
+ordre local passe de 1,2 à 1,8, puis à 2,2 entre 2667 et 3000 pas. La droite parfaite était une
+coïncidence pré-asymptotique.
+
+\begin{table}[t]
+\caption{Pas de temps sur le maillage grossier : limites périodiques de $\CPb$ et erreur à une boucle,
+rapportée à la limite à trois boucles (0,8804).}\label{tab-temps}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Pas/cycle & Co max & 1 boucle & 3 boucles & Erreur \\
+\midrule
+667  & 8,8 & 0,8154 & 0,8799 & $-7,4\,\%$ \\
+1333 & 4,4 & 0,8529 & 0,8801 & $-3,1\,\%$ \\
+2667 & 2,2 & 0,8725 & 0,8812 & $-0,9\,\%$ \\
+3000 & 1,9 & 0,8743 & --     & $-0,7\,\%$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Ces limites sont lues sur la fenêtre 7--8. Sur la fenêtre 5--6, juste après la bascule d'une à trois
+boucles, le modèle de queue les sous-estimait jusqu'à 0,0031 : la dérive mesurée y mêle la queue de
+démarrage et le transitoire de bascule. Sur la fenêtre 7--8, elles rejoignent à 0,0006 près une
+estimation indépendante : la limite du calcul long à une boucle, augmentée de l'écart entre les deux
+calculs au cycle 8.
+
+\subsection{L'erreur suit le pas de temps}
+Sur les maillages moyen et fin, un calcul à trois boucles repart de l'état du calcul de production à
+$6T$ et tourne deux cycles. Sur le grossier, l'écart entre les deux calculs se stabilise deux cycles
+après la bascule, à 1\,\% près : la comparaison au cycle 8 suffit. Sur le moyen, le contrôle à 1000 pas
+par cycle dépasse de 0,0148 le calcul à une boucle et 2000 pas ; sur le fin, le contrôle à 3000 pas
+dépasse de 0,0056 le calcul de production. L'écart du fin, ramené à sa valeur asymptotique, fournit la
+correction de pas de temps du bilan : $\delta = +0,0057$ sur $\CPb$.
+
+Le tableau~\ref{tab-boucle} compare l'erreur à une boucle sur les trois maillages. À pas de temps
+égal, elle est presque la même ; à nombre de Courant égal, elle varie d'un facteur 5 entre le grossier
+et le fin. L'erreur suit donc le pas de temps, pas le nombre de Courant. C'est ce qui fausse une série
+de maillages raffinée à Courant constant (section~\ref{sec-maillage}) : son niveau grossier porte une
+erreur en temps bien plus grande que son niveau fin, du même ordre que les écarts entre maillages.
+
+\begin{table}[t]
+\caption{Erreur de $\CPb$ à une boucle PIMPLE par rapport à la limite $\Delta t \to 0$ de chaque
+maillage, à pas de temps fixe et à Courant constant (Co max $\approx 4,5$).}\label{tab-boucle}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+ & Grossier & Moyen & Fin \\
+\midrule
+$\Delta t$ fixe ($T/3000$) & $-0,0060$ & $-0,0066$ & $-0,0057$ \\
+Courant constant & $-0,0275$ & $-0,0149$ & $-0,0057$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Coût et stabilité}
+Le coût a été mesuré sur la machine au repos, sur un cœur, pour un cycle du maillage grossier : 88~s à
+une boucle et 1333 pas, 191~s à une boucle et 3000 pas, 103~s à trois boucles et 667 pas, 190~s à
+trois boucles et 1333 pas. Les itérations externes suivantes partent d'une meilleure estimation : un
+pas à trois boucles ne coûte que 2,3 fois un pas à une boucle. Pour 54\,\% du coût d'une boucle à
+3000 pas, trois boucles à 667 pas sont donc plus précises : leur écart à la limite reste sous 0,0013,
+contre 0,0060.
+
+Cette économie suppose que le calcul reste stable. Sur le maillage fin, un premier contrôle à trois
+boucles et 1500 pas par cycle (Co max $\approx 9$) a divergé dès le 10\up{e} pas, le nombre de Courant
+maximal passant de 6 à plus de 50. Sans relaxation, les trois boucles ne tiennent pas ce pas de temps
+sur le maillage fin, alors que les maillages grossier et moyen supportaient un nombre de Courant
+équivalent. Le contrôle a été refait à 3000 pas par cycle (Co max $= 4,5$).
+
+% =====================================================================================
+\section{Maillage}\label{sec-maillage}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/convergence_maillage.pdf}
+\caption{Convergence en maillage. (a) Puissance périodique selon la taille de maille relative, pour les
+trois séries ; barre : GCI du maillage fin. (b) Écart de chaque composante au maillage fin, série de
+référence ($\Delta t \to 0$).}
+\label{fig-maillage}
+\end{figure*}
+
+\subsection{Trois séries de maillages}
+La famille a d'abord été raffinée à nombre de Courant constant ($\Delta t \propto h$). Sur $\CPb$,
+l'ordre observé vaut alors $p = 4,5$, très au-dessus de l'ordre formel 2, et le GCI correspondant,
+1,09\,\%, serait trompeur (tableau~\ref{tab-maillage}). La section~\ref{sec-temps} en donne la raison :
+à une boucle, l'erreur en temps diffère d'un niveau à l'autre et se mêle à l'erreur spatiale. À pas de
+temps fixe ($T/3000$), elle est presque commune aux trois niveaux et s'élimine des écarts : la
+convergence devient oscillante ($p = 2,51$).
+
+La série de référence ramène chaque niveau à $\Delta t \to 0$ : le grossier par la moyenne des trois
+contrôles à trois boucles, le moyen et le fin par l'écart mesuré au cycle 8 entre leurs calculs à une
+et à trois boucles. Sur cette série, $\CPb$ converge de façon oscillante : 0,8804, 0,8927 puis 0,8875
+du grossier au fin (Fig.~\ref{fig-maillage}a). Aucune correction n'est appliquée ; seul le GCI du fin,
+1,40\,\% avec $F_s = 3$, entre dans le bilan. Les composantes ne convergent pas de la même façon
+(Fig.~\ref{fig-maillage}b) : la contribution du tangage converge de façon monotone, celle du
+pilonnement et la traînée divergent légèrement. L'écart entre les maillages moyen et fin reste
+toutefois sous 1\,\% pour $\CPb$, $\CPy$ et $\Cxb$.
+
+\begin{table}[t]
+\caption{Convergence en maillage : série de référence ramenée à $\Delta t \to 0$, puis deux séries de
+$\CPb$ à une boucle PIMPLE (osc. : oscillante ; div. : divergente ; mon. : monotone).}\label{tab-maillage}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+ & Grossier & Moyen & Fin & Conv. & $p$ & GCI \\
+\midrule
+\multicolumn{7}{@{}l}{\itshape Série de référence, $\Delta t \to 0$} \\
+$\CPb$ & 0,8804 & 0,8927 & 0,8875 & osc. & 2,14 & 1,40\,\% \\
+$\CPy$ & 0,8291 & 0,8274 & 0,8201 & div. & --   & 2,14\,\% \\
+$\CPt$ & 0,0513 & 0,0653 & 0,0675 & mon. & 4,66 & 7,56\,\% \\
+$\Cxb$ & 2,0642 & 2,0561 & 2,0376 & div. & --   & 2,19\,\% \\
+\midrule
+\multicolumn{7}{@{}l}{\itshape $\CPb$ à une boucle PIMPLE} \\
+$\Delta t$ fixe & 0,8743 & 0,8861 & 0,8819 & osc. & 2,51 & 1,16\,\% \\
+Co constant     & 0,8529 & 0,8778 & 0,8819 & mon. & 4,51 & 1,09\,\% \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Convergence phase par phase}
+Une moyenne peut converger par compensation entre les phases du cycle. Entre les maillages fin et
+moyen (trois boucles, $\Delta t \to 0$), l'écart instantané sur $C_P(t)$ vaut en moyenne 0,009 en valeur
+absolue, pour un écart moyen de $-0,0057$, soit un rapport de 1,6 (Fig.~\ref{fig-phase}). La
+compensation reste donc modeste sur la puissance totale. Elle est plus marquée sur le tangage
+(rapport~4) : son écart instantané, grand pendant les retournements, s'annule presque en moyenne.
+Entre le grossier et le moyen, l'écart atteint 0,18 juste avant chaque retournement. Le GCI sur $\CPb$
+mesure l'incertitude de la moyenne, pas celle de l'histoire temporelle des efforts, moins bien
+convergée au retournement.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/convergence_phase.pdf}
+\caption{Puissance instantanée au cycle 8 sur les trois maillages (trois boucles, $\Delta t \to 0$), et
+écarts entre niveaux phase par phase.}
+\label{fig-phase}
+\end{figure}
+
+% =====================================================================================
+\section{Taille du domaine}\label{sec-domaine}
+Avec les mêmes couronnes intérieures, la frontière extérieure a été placée à $R = 20c$, $40c$ et
+$80c$. Chaque calcul a été poussé jusqu'à sa propre limite périodique : un domaine plus grand met plus
+longtemps à s'établir, et comparer des fenêtres fixes aurait mêlé les deux effets
+(tableau~\ref{tab-domaine}). Les écarts successifs donnent un ordre observé $p = 0,98$ en $1/R$
+(Fig.~\ref{fig-domaine}).
+
+C'est la signature attendue. Le profil extrait de l'énergie, donc il traîne fortement
+($\Cxb \approx 2$). Son sillage déficitaire se comporte de loin comme une source, dont le champ décroît
+en $1/r$ ; une vitesse imposée à distance finie le tronque, d'où un effet de blocage qui augmente la
+puissance. Extrapolée à $R \to \infty$, la puissance vaut 0,8279, contre 0,8529 à $R = 40c$, soit
+$-2,9\,\%$. Cette correction relative, mesurée sur le grossier, est appliquée au fin.
+
+\begin{table}[t]
+\caption{Influence de la frontière extérieure (maillage grossier, 1333 pas par cycle) : limites
+périodiques, et moyenne des cycles 5--6.}\label{tab-domaine}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Rayon & Cycles & $\CPb$ & $\CPb$ (5--6) & $\Cxb$ \\
+\midrule
+$20c$ & 12 & 0,8771 & 0,8804 & 2,085 \\
+$40c$ & 16 & 0,8529 & 0,8585 & 2,046 \\
+$80c$ & 16 & 0,8406 & 0,8510 & 2,025 \\
+$\infty$ (extrapolé) & -- & 0,8279 & -- & 2,004 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{figures/domaine.pdf}
+\caption{Puissance périodique selon $c/R$ (maillage grossier) et extrapolation à domaine infini ; en
+clair, les moyennes des cycles 5--6.}
+\label{fig-domaine}
+\end{figure}
+
+% =====================================================================================
+\section{Bilan d'incertitude et validation}\label{sec-bilan}
+
+\subsection{Bilan}
+\begin{table}[t]
+\caption{Bilan d'incertitude sur le rendement, en points ; base : calcul fin, cycles 7--8,
+$\eta = 34,42\,\%$.}\label{tab-bilan}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\columnwidth}{@{}lYrr@{}}
+\toprule
+Source & Méthode & $\delta$ & $U$ \\
+\midrule
+Maillage & 3 niveaux à $\Delta t \to 0$, GCI ($F_s = 3$) & 0 & 0,49 \\
+Pas de temps & contrôle à 3 boucles sur le fin & $+0,22$ & 0,09 \\
+Cycles & dérive des cycles 7--8 & 0 & 0,09 \\
+Domaine & $R = 20$, 40 et $80c$, extrapolé en $1/R$ & $-1,01$ & 1,27 \\
+\midrule
+Total & & $-0,79$ & 1,36 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% Fig. 8 dans un flottant de type tableau (voir \legendefigure) : sinon, faute de place en page 7,
+% elle retiendrait la Fig. 9 pleine largeur jusqu'en page 9.
+\begin{table}[tb]
+\legendefigure
+\centering
+\includegraphics[width=\columnwidth]{figures/bilan.pdf}
+\caption{Rendement au point de référence selon le niveau de calcul, valeur corrigée avec sa barre
+d'incertitude, et valeur publiée.}
+\label{fig-bilan}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/historiques_reference.pdf}
+\caption{Un cycle du calcul de référence (maillage fin, trois boucles PIMPLE, cycle 8). (a) Puissance et
+sa décomposition entre pilonnement et tangage ; (b) effort dans le sens de l'écoulement ; (c) effort
+vertical ; (d) moment de tangage au pivot.}
+\label{fig-historiques}
+\end{figure*}
+
+Le tableau~\ref{tab-bilan} rassemble les quatre composantes, exprimées en points de rendement. Le
+calcul fin donne $\eta = 34,42\,\%$ (moyenne des cycles 7--8). La correction de pas de temps,
+$+0,22$~pt, est mesurée directement sur ce maillage ; celle du domaine, $-1,01$~pt, est la seule qui
+dépasse l'incertitude du maillage. Le rendement corrigé vaut
+\begin{equation}
+\eta = 33,6\,\% \pm 1,4~\text{pt} \qquad (\CPb = 0,862 \pm 0,035).
+\label{eq-resultat}
+\end{equation}
+Le domaine domine l'incertitude (1,27~pt), devant le maillage (0,49~pt) ; le pas de temps et les
+cycles restent sous 0,1~pt.
+
+Les incertitudes du pas de temps, des cycles et du domaine suivent des règles propres. Pour le pas de
+temps, $U$ vaut 1,25 fois la somme de trois termes : le transitoire de bascule (écart entre le cycle 8
+et la valeur asymptotique), 10\,\% de la correction (la dispersion cycle à cycle de l'écart mesuré sur
+le grossier atteint 5\,\%) et l'étendue de la série à trois boucles. Pour les cycles, $U$ est la plus
+grande des deux quantités $\tau|D|$ et $|W - L|$ du calcul long sur la même fenêtre. Pour le domaine,
+$U = 1,25\,|\delta|$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/vorticite_reference_phases.pdf}
+\caption{Vorticité à quatre instants du premier demi-cycle, au point de référence (maillage moyen,
+cycle 7) ; le second demi-cycle est l'image symétrique du premier. L'écoulement va de gauche à droite.}
+\label{fig-vorticite}
+\end{figure*}
+
+\subsection{Comparaison à la référence}
+À $Re = 1100$, il n'existe pas de mesure expérimentale. La référence est la simulation 2D laminaire du
+même problème par \citet{kinsey2008}, qui donne un rendement maximal d'environ 34\,\% à $f^* = 0,14$ et
+$\theta_0 \approx 76^\circ$ (Fig.~\ref{fig-bilan}). L'écart vaut $-0,4$~pt, pour une incertitude
+numérique de $\pm 1,4$~pt : la différence n'est pas significative. Trois réserves s'imposent.
+\begin{itemize}
+\item La valeur de 34\,\% est relevée dans deux mémoires qui citent l'article
+\citep{iverson2018,mann2022}. La valeur exacte de $\CPb$ publiée n'a pas été vérifiée dans l'article
+original.
+\item La taille de domaine et le nombre de cycles de la référence ne sont pas connus. Or l'effet de
+domaine mesuré ici, 1,0~pt de rendement à $R = 40c$, dépasse l'écart.
+\item Les valeurs non corrigées s'étalent de 33,4\,\% à 34,6\,\% selon le maillage et le pas de temps.
+Sans le bilan d'incertitude, n'importe laquelle aurait pu passer pour validée.
+\end{itemize}
+
+% =====================================================================================
+\section{Physique de l'écoulement}\label{sec-physique}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/balayages.pdf}
+\caption{Balayages sur le maillage grossier. (a) Puissance moyenne et (c) effort moyen selon $\theta_0$ :
+changement de régime à $\chi = 1$. (b, d) Rendement en extraction selon $\theta_0$ et $f^*$ ; en
+pointillés, correction du biais mesuré au point de référence.}
+\label{fig-balayages}
+\end{figure*}
+
+\subsection{Un cycle au point de référence}
+Sur le cycle, le pilonnement apporte 92\,\% de la puissance moyenne ($\CPy = 0,820$) et le tangage
+8\,\% ($\CPt = 0,067$), au maillage fin et à $\Delta t \to 0$ (Fig.~\ref{fig-historiques}). La puissance
+instantanée culmine à $C_P \approx 1,47$ vers $t/T \approx 0,21$, et une demi-période plus tard, juste
+avant la mi-course : la vitesse de pilonnement approche son maximum et le profil, incliné de plus de
+70°, porte dans le sens du mouvement. Un second pic, vers $t/T \approx 0,46$, vient du tangage. Le
+tourbillon de bord d'attaque passe alors sur l'arrière du profil et crée un fort moment au pivot
+($C_m \approx -0,73$), au moment où le profil revient vers l'horizontale à vitesse de tangage
+maximale. Le tangage n'apporte qu'une petite part de la puissance moyenne, mais il règle l'incidence
+effective : c'est lui qui transforme une aile qui consomme de l'énergie en une aile qui en produit.
+
+À chaque demi-cycle, un tourbillon se forme au bord d'attaque, sur la face tournée vers le mouvement
+(Fig.~\ref{fig-vorticite}). Il grossit pendant la seconde moitié de la course ; le profil, encore très
+incliné, en récupère la dépression. Le tourbillon est ensuite lâché au bord de fuite au retournement,
+quand le tangage repasse par zéro. Le sillage est large et désordonné : c'est celui d'un corps qui
+prélève de la quantité de mouvement, cohérent avec $\Cxb \approx 2$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/vorticite_pilonnement_phases.pdf}\\[2pt]
+\includegraphics[width=\columnwidth]{figures/vorticite_propulsion_phases.pdf}
+\caption{Régime propulsif, vorticité à mi-course de la descente ($t/T \approx 0,25$). En haut,
+pilonnement seul ($\theta_0 = 0^\circ$) : le profil décroche et lâche un tourbillon de bord d'attaque.
+En bas, $\theta_0 = 30^\circ$ ($\chi = 0,73$) : l'écoulement reste attaché.}
+\label{fig-propulsion}
+\end{figure}
+
+\subsection{Balayages paramétriques}
+Les balayages en amplitude de tangage et en fréquence ont été réalisés sur le maillage grossier, avec
+6 cycles et la fenêtre 5--6, soit 17 calculs (Fig.~\ref{fig-balayages}). Le niveau absolu porte le
+biais mesuré au point de référence ; la courbe en pointillés applique uniformément le facteur
+correctif de ce point (1,004). C'est une approximation : les erreurs de pas de temps et de domaine
+varient le long du balayage.
+\begin{itemize}
+\item La puissance moyenne change de signe quand $\chi$ franchit 1, entre $\theta_0 = 30^\circ$ et
+$60^\circ$ ($\CPb = -0,003$ à $\theta_0 = 45^\circ$, où $\chi = 1,09$) : c'est le critère de
+feathering.
+\item Le rendement culmine vers $\theta_0 \approx 80^\circ$, à 35,3\,\% sur le maillage grossier, et
+décroît au-delà : la traînée moyenne y augmente plus vite que la puissance.
+\item En fréquence, le plateau s'étend de $f^* \approx 0,12$ à 0,18, avec un maximum vers 0,14, en
+accord avec la plage rapportée par \citet{mann2022} d'après \citet{kinsey2008}.
+\end{itemize}
+
+\begin{table*}[t]
+\caption{Limites de l'étude, conséquences et pistes d'amélioration.}\label{tab-limites}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}YY@{}}
+\toprule
+Limite & Conséquence & Piste d'amélioration \\
+\midrule
+2D, laminaire, $Re = 1100$ & ni turbulence ni effets 3D ; rendements turbulents plus élevés &
+calcul turbulent à $Re \sim 10^5$--$10^6$, puis 3D \\
+Une boucle PIMPLE en production & erreur en temps de 3\,\% sur le grossier à Co max $\approx 4,5$,
+mesurée puis corrigée & trois boucles d'emblée, ou contrôle systématique ; relaxation au-delà de
+Co max $\approx 5$ sur maillage fin \\
+Domaine à $R = 40c$ & blocage : $+2,9\,\%$ sur la puissance, incertitude dominante & $R \geq 100c$, ou
+correction de champ lointain \\
+Convergence en maillage oscillante & pas d'extrapolation, GCI avec $F_s = 3$ & quatrième niveau, ou
+estimation par moindres carrés \citep{eca2014} \\
+Balayages sur le maillage grossier & tendances et position de l'optimum, pas de niveaux absolus à
+mieux que quelques points & reprendre les points clés au maillage moyen, à trois boucles \\
+Référence de seconde main & seul le rendement maximal est comparé & consulter l'article original :
+$\CPb$, $\Cxb$ et historiques \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Régime propulsif}
+Le même mouvement, à $\chi < 1$, fait du profil un propulseur : l'incidence effective garde le signe de
+l'angle induit, le profil reçoit de la puissance et produit de la poussée. C'est le régime d'un foil
+que l'on \og pompe\fg{}, comme en wing foil. Le rendement propulsif rapporte la puissance de poussée à
+la puissance fournie :
+\begin{equation}
+\eta_p = \frac{-\Cxb}{-\CPb}.
+\label{eq-etap}
+\end{equation}
+Deux cas du balayage l'illustrent, avec le même pilonnement (Fig.~\ref{fig-propulsion}) :
+\begin{itemize}
+\item pilonnement seul ($\theta_0 = 0^\circ$) : le profil absorbe $\CPb = -1,62$ pour presque aucune
+poussée ($\Cxb = -0,034$), soit $\eta_p = 2\,\%$. L'incidence atteint 41°, le profil décroche à chaque
+course et ne fait que brasser du fluide ;
+\item avec 30° de tangage ($\chi = 0,73$) : la poussée nette vaut $\Cxb = -0,253$ pour
+$\CPb = -0,576$, soit $\eta_p = 44\,\%$. L'écoulement reste presque attaché.
+\end{itemize}
+Ce n'est donc pas l'amplitude du mouvement qui fait la poussée, mais l'accord entre tangage et
+pilonnement, mesuré par $\chi$. Le message est qualitatif : à $Re = 1100$ en 2D, les chiffres ne
+représentent pas un foil réel, où $Re \approx 10^6$ et l'écoulement est tridimensionnel et turbulent.
+
+% =====================================================================================
+\section{Limites et perspectives}\label{sec-limites}
+La chaîne de calcul est vérifiée, mais plusieurs hypothèses limitent la portée des chiffres
+(tableau~\ref{tab-limites}). La première est physique : le cas est 2D, laminaire, à $Re = 1100$. Une
+hydrolienne réelle travaille à $Re \sim 10^5$--$10^6$, en régime turbulent et en 3D, avec des effets
+de bout d'aile, de surface libre et de blocage ; les simulations turbulentes citées par
+\citet{iverson2018} atteignent 43\,\% de rendement à $Re = 500\,000$. Le confinement, qui gouverne ici
+la taille du domaine, est aussi celui des hydroliennes en chenal : un sujet d'étude en soi
+\citep{mann2022}.
+
+% =====================================================================================
+\section{Conclusion}
+Le rendement de l'hydrolienne à aile oscillante de référence est calculé à $33,6\,\% \pm 1,4$~pt, en
+accord avec la valeur publiée de 34\,\%. Ce chiffre seul ne valide rien : les valeurs non corrigées
+s'étalent sur plus d'un point selon le maillage et le pas de temps. C'est le bilan d'incertitude, où
+chaque erreur est mesurée puis corrigée, qui rend la comparaison significative. Quatre enseignements
+valent pour d'autres cas instationnaires à maillage mobile.
+\begin{enumerate}
+\item Avec une seule boucle PIMPLE, l'erreur en temps suit le pas de temps et non le nombre de
+Courant ; une série de trois pas de temps peut sembler d'ordre 1 et fausser l'extrapolation. Un calcul
+de contrôle à trois boucles, presque insensible à $\Delta t$, donne la référence à moindre coût, tant
+que le nombre de Courant maximal reste sous 5 environ sans relaxation.
+\item Une série de maillages doit être comparée à pas de temps fixe, ou ramenée à $\Delta t \to 0$ : à
+Courant constant, l'erreur en temps des niveaux grossiers produit un faux ordre de convergence
+(4,5 ici).
+\item Pour un corps qui traîne fortement en 2D, l'effet de domaine ne décroît qu'en $1/R$ : trois
+rayons et une extrapolation sont nécessaires.
+\item En régime périodique, un calcul long sur le maillage grossier sert de juge : il a disqualifié
+l'extrapolation d'Aitken et calibré un modèle de queue simple.
+\end{enumerate}
+La prochaine étape est le passage à un écoulement turbulent, à $Re \approx 5\cdot10^5$, où les mêmes
+contrôles s'appliqueront.
+
+\section*{Reproductibilité}
+Tous les résultats se reproduisent avec OpenFOAM~13 et Python~3 (NumPy, SciPy, Matplotlib, foamlib),
+sous WSL2, sur un ordinateur portable à 8 cœurs. Les scripts de l'étude sont décrits dans le
+tableau~\ref{tab-fichiers} ; pour un calcul, les étapes s'enchaînent ainsi :\par
+{\footnotesize
+\begin{verbatim}
+python3 outils/maillage_ogrid.py <cas> --scale 1
+python3 outils/cas.py creer <nom> --scale 1 \
+        --nsteps 2000 --ncycles 8
+python3 outils/cas.py lancer <nom> --np 2
+python3 outils/puissance.py calculs/<nom>
+python3 outils/analyse.py --article
+\end{verbatim}
+}
+
+\begin{table}[t]
+\caption{Scripts de l'étude (dossier \code{outils/}).}\label{tab-fichiers}
+\small
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
+\toprule
+Fichier & Rôle \\
+\midrule
+\code{maillage\_ogrid.py} & générateur O-grid emboîté, écriture du \code{polyMesh} \\
+\code{cas.py} & création, lancement et prolongation des cas \\
+\code{ordonnanceur.py} & file de calculs sous budget de cœurs \\
+\code{puissance.py} & efforts $\to$ puissance, cycle par cycle \\
+\code{gci.py} & GCI de \citet{celik2008}, testé sur leur exemple \\
+\code{analyse.py} & études de vérification, figures, synthèse chiffrée \\
+\code{champs.py} & champs de vorticité : planches et animations \\
+\code{banc\_cout.py} & coût par cycle à une et trois boucles \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================================
+\begin{thebibliography}{99}
+
+\bibitem[Celik et al.(2008)]{celik2008}
+Celik, I.B., Ghia, U., Roache, P.J., Freitas, C.J., Coleman, H. et Raad, P.E. (2008). Procedure for
+estimation and reporting of uncertainty due to discretization in CFD applications. \textit{Journal of
+Fluids Engineering}, 130(7), 078001.
+
+\bibitem[Eça et Hoekstra(2014)]{eca2014}
+Eça, L. et Hoekstra, M. (2014). A procedure for the estimation of the numerical uncertainty of CFD
+calculations based on grid refinement studies. \textit{Journal of Computational Physics}, 262,
+104--130.
+
+\bibitem[Greenshields(2025)]{greenshields2025}
+Greenshields, C. (2025). \textit{OpenFOAM v13 User Guide}. The OpenFOAM Foundation.
+\url{https://doc.cfd.direct/openfoam/user-guide-v13}.
+
+\bibitem[Issa(1986)]{issa1986}
+Issa, R.I. (1986). Solution of the implicitly discretised fluid flow equations by operator-splitting.
+\textit{Journal of Computational Physics}, 62(1), 40--65.
+
+\bibitem[Iverson(2018)]{iverson2018}
+Iverson, D. (2018). \textit{Experimental Investigation of Oscillating-Foil Technologies}. Mémoire de
+maîtrise (MASc), University of Victoria, Canada.
+
+\bibitem[Kinsey et Dumas(2008)]{kinsey2008}
+Kinsey, T. et Dumas, G. (2008). Parametric study of an oscillating airfoil in a power-extraction
+regime. \textit{AIAA Journal}, 46(6), 1318--1330.
+
+\bibitem[Mann(2022)]{mann2022}
+Mann, S. (2022). \textit{Confinement Effects on the Hydrodynamic Performance of a Fully-Passive
+Oscillating-Foil Turbine}. Mémoire de maîtrise (MASc), University of Victoria, Canada.
+
+\bibitem[McKinney et DeLaurier(1981)]{mckinney1981}
+McKinney, W. et DeLaurier, J. (1981). The wingmill: an oscillating-wing windmill. \textit{Journal of
+Energy}, 5(2), 109--115.
+
+\bibitem[Roache(1994)]{roache1994}
+Roache, P.J. (1994). Perspective: a method for uniform reporting of grid refinement studies.
+\textit{Journal of Fluids Engineering}, 116(3), 405--413.
+
+\bibitem[Weller et al.(1998)]{weller1998}
+Weller, H.G., Tabor, G., Jasak, H. et Fureby, C. (1998). A tensorial approach to computational
+continuum mechanics using object-oriented techniques. \textit{Computers in Physics}, 12(6), 620--631.
+
+\bibitem[Xiao et Zhu(2014)]{xiao2014}
+Xiao, Q. et Zhu, Q. (2014). A review on flow energy harvesters based on flapping foils.
+\textit{Journal of Fluids and Structures}, 46, 174--191.
+
+\bibitem[Young et al.(2014)]{young2014}
+Young, J., Lai, J.C.S. et Platzer, M.F. (2014). A review of progress and challenges in flapping foil
+power generation. \textit{Progress in Aerospace Sciences}, 67, 2--28.
+
+\end{thebibliography}
+
+\end{document}

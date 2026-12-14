@@ -1,0 +1,56 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      dynamicMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Mouvement imposé de corps rigide de TOUT le maillage (pivot à l'origine,
+// c/3 du bord d'attaque) :
+//   pilonnement  h(t)     = H0 sin(w t + pi/2)   (décalé de -H0 : h(0) = 0)
+//   tangage      theta(t) = theta0 sin(w t)       (positif = sens trigo = piqué)
+// Kinsey & Dumas (2008) : la phase du pilonnement est en avance de 90 deg.
+
+mover
+{
+    type            motionSolver;
+
+    libs            ("libfvMotionSolvers.so");
+
+    motionSolver    solidBody;
+
+    cellZone        all;
+
+    solidBodyMotionFunction sixDoFMotion;
+
+    CofG            (0 0 0);
+
+    translation
+    {
+        type        sine;
+        amplitude   (0 @H0@ 0);
+        frequency   @FREQ@;
+        start       @TSTART@;
+        level       (0 @MH0@ 0);
+    }
+
+    rotation
+    {
+        type        sine;
+        amplitude   (0 0 @THETA0@);
+        frequency   @FREQ@;
+        start       0;
+        level       (0 0 0);
+    }
+}
+
+// ************************************************************************* //

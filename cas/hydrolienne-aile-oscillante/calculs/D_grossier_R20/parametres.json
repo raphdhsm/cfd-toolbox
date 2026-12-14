@@ -1,0 +1,23 @@
+{
+ "cmd": "creer",
+ "nom": "D_grossier_R20",
+ "fstar": 0.14,
+ "theta0": 76.33,
+ "H0": 1.0,
+ "Re": 1100.0,
+ "scale": 1.5,
+ "R": 20.0,
+ "nsteps": 1333,
+ "ncycles": 12,
+ "snap": 0,
+ "nouter": 1,
+ "depuis": null,
+ "cycle": 3,
+ "T": 7.142857142857142,
+ "dt": 0.005358482477762297,
+ "f": 0.14,
+ "prolongements": [
+  16,
+  "arr\u00eat\u00e9 \u00e0 12 cycles (limite atteinte)"
+ ]
+}
