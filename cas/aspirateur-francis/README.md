@@ -156,6 +156,7 @@ nom est ignoré, sans message. Il faut les écrire directement dans le bloc `RAS
 | Roue absente, entrée stationnaire et de révolution | calcul couplé roue-aspirateur |
 | Modèles à deux équations en 2D : décrochage des cônes très ouverts manqué | modèle à tensions de Reynolds, ou calcul qui résout les grandes échelles |
 | Torche 3D : amplitudes moyennes 2 à 3,5 fois trop faibles, respiration absente de l'essai, extinction sur le maillage de référence si l'intégration en temps est plus précise | géométrie réelle, au moins 400 000 mailles et un pas de 3°, une centaine de tours |
+| Jet calculé en 3D sur le seul maillage de référence, où la torche est fragile : le débit nécessaire (6 à 8 %) n'est pas vérifié sur le maillage fin | jet de 8 % sur 389 000 mailles au pas de 3°, débits intermédiaires |
 | Cavitation non modélisée | modèle diphasique et circuit hydraulique |
 
 ## Reproduire

@@ -763,7 +763,7 @@ $h_1$ ; barres : demi-étendue des moyennes sur quatre blocs ; en gris, calculs 
 \subsection{Effet sur la torche}
 Trois calculs 3D reprennent la torche établie et ouvrent la buse large, à 4, 6 et 8\,\% du débit
 (Fig.~\ref{fig-jetiso} et \ref{fig-jet3d}). Ils gardent le maillage et le pas de temps de la référence, avec lesquels
-la torche tient sans jet (section~\ref{sec-sens3d}). Leurs statistiques portent sur 18~tours de roue (36 pour le jet
+la torche tient sans jet (section~\ref{sec-sens3d}) ; ils n'ont pas été refaits sur le maillage fin. Leurs statistiques portent sur 18~tours de roue (36 pour le jet
 de 6\,\%), après 6~tours de transitoire.
 \begin{itemize}
 \item \emph{À 8\,\%}, la torche disparaît en un tour et demi de roue et ne se reforme pas. Le jet traverse tout
@@ -815,7 +815,8 @@ ce que l'essai ne montre pas, et qui s'éteint sur le maillage de référence si
 Cavitation non modélisée & torche sans vapeur, conforme à l'essai sans cavitation ; pas de
 résonance hydroacoustique & modèle diphasique et circuit hydraulique \\
 Jet : trois débits en 3D, une seule buse, pas de coude & débit nécessaire situé seulement entre 6 et
-8\,\% ; action du jet dans le coude inconnue & débits intermédiaires, buse dimensionnée, coude réel \\
+8\,\%, non vérifié sur le maillage fin ; action du jet dans le coude inconnue & jet de 8\,\% sur maillage fin au pas de 3°,
+débits intermédiaires, coude réel \\
 \bottomrule
 \end{tabularx}
 \end{table*}
