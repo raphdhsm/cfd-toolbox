@@ -1,4 +1,4 @@
-# Résultats OpenFOAM (6 Go, régénérables) : seul le parametres.json de chaque calcul est versionné
+# Résultats OpenFOAM (7 Go, régénérables) : seul le parametres.json de chaque calcul est versionné
 calculs/*/*
 !calculs/*/parametres.json
 calculs/_*

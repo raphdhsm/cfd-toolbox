@@ -32,7 +32,8 @@ ETA = 0.835                                                            # rendeme
 CAS = (("T_SAS", "Référence"), ("T_SAS_temoin", "Référence, prolongée"), ("T_SAS_fin", "Maillage fin"), ("T_SAS_2boucles", "Deux boucles PIMPLE"),
        ("T_SAS_dt3", "Pas de 3°"), ("T_SAS_dt3b", "Pas de 3°, second départ"), ("T_SAS_fin_dt3", "Pas de 3°, maillage fin"),
        ("T_DES_dt3", "Pas de 3°, DES"), ("T_SAS_retour6", "Retour au pas de 6°"), ("T_URANS", "\\sst{} sans SAS"),
-       ("T_J04", "Jet de 4\\,\\%"), ("T_J06", "Jet de 6\\,\\%"), ("T_J08", "Jet de 8\\,\\%"))
+       ("T_J04", "Jet de 4\\,\\%"), ("T_J06", "Jet de 6\\,\\%"), ("T_J08", "Jet de 8\\,\\%"),
+       ("T_J08_fin_dt3", "Jet de 8\\,\\%, maillage fin"))
 fr = lambda v, n=2: ("" if v >= 0 else "$-") + f"{abs(v):.{n}f}".replace(".", ",") + ("" if v >= 0 else "$")
 
 
@@ -180,13 +181,15 @@ def bandes(noms, seuils=(0.03, 1, 3, 1e9)):
 
 # --------------------------------------------------------------------------- jets
 def jets():
-    """Effet du jet sur la torche et gain net de rendement (points), pompe idéale, pompe à 70 %, prise en amont de la roue."""
-    r = don("torche_T_SAS"); h0 = r["energies"]["h1"]; j2 = don("jet"); h2 = don("charge2d")["P_kEpsilon"]["h1"]
+    """Effet du jet sur la torche et gain net de rendement (points), pompe idéale, pompe à 70 %, prise en amont de la roue.
+    Chaque calcul est comparé à celui dont il repart : même maillage, même pas de temps, sans jet."""
+    j2 = don("jet"); h2 = don("charge2d")["P_kEpsilon"]["h1"]
     for n, _ in CAS:
         x = F.params(n).get("jet", 0) if os.path.isdir(os.path.join(F.CALCULS, n)) else 0
         if not x or not existe(n):
             continue
-        d = don(f"torche_{n}"); e = d["energies"]; q = j2[f"J_{100*x:02.0f}_large"]
+        r = don(f"torche_{F.params(n)['depuis']}"); h0 = r["energies"]["h1"]
+        d = don(f"torche_{n}"); e = d["energies"]; q = j2[f"J_{100*x:02.0f}_large"]; print(f"{n}, comparé à {F.params(n)['depuis']}")
         for dim, g, h in (("3D", h0 - e["h1"], e["hjet"]), ("2D", h2 - q["h1"], q["hjet"])):
             print(f"  jet {100*x:.0f} % {dim} : h1 {100*((h0 if dim == '3D' else h2) - g):.2f} % gH, gain {100*g:+.2f}, buse {100*h:.1f} % | gain net : pompe idéale {100*(g - x*h):+.2f}, pompe à 70 % {100*(g - x*h/0.7):+.2f}, prise en amont {100*(g - x*ETA)/(1 + x):+.2f}")
         print("      sans jet / avec jet : " + ", ".join(f"{k} {niv} {r[niv][c]/d[niv][c]:.1f}" for k, c in (("tournante", "tournante"), ("synchrone", "synchrone_eff")) for niv in ("haut", "bas"))

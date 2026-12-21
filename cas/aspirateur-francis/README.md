@@ -26,7 +26,7 @@ environ un tiers de la vitesse de la roue (à gauche, dans la phase la plus fort
 | Où apparaît la zone morte ? | sous φ ≈ 0,35, près de l'état critique calculé (φc = 0,362 ; publié : 0,365) |
 | Que vaut la torche calculée à φ = 0,26 ? | hélice à 0,06 R de la trajectoire mesurée par PIV, fréquence de 0,33 n (essai : 0,30 n) ; pulsations pariétales 2 à 3 fois trop faibles en moyenne, en partie parce que la torche calculée faiblit et se renforce tous les 15 tours |
 | Cette torche est-elle robuste ? | pas sur le maillage de 195 000 mailles : un pas de temps plus court, ou une seconde boucle PIMPLE par pas, l'éteint. Avec 389 000 mailles, elle tient et confirme ces chiffres |
-| Un jet d'eau dans l'axe supprime-t-il la torche ? | oui à 8 % du débit : pulsations divisées par 6 à 7. À 6 %, elles ne baissent que de moitié en bas du cône ; à 4 %, pas du tout |
+| Un jet d'eau dans l'axe supprime-t-il la torche ? | oui à 8 % du débit, sur les deux maillages : pulsations divisées par 6 à 9. À 6 %, elles ne baissent que de moitié en bas du cône ; à 4 %, pas du tout |
 | Ce jet améliore-t-il le rendement ? | non : la charge qu'exige la buse dépasse ce que le jet récupère, de 0,4 à 1,7 point de rendement (6 et 8 % du débit) |
 
 > Le coude réel est remplacé par un conduit de révolution de même loi d'aire, et la roue n'est pas calculée : les
@@ -138,6 +138,10 @@ En 3D, un jet de 4 % du débit laisse la torche intacte, un jet de 6 % l'affaibl
 supprimer. Le calcul axisymétrique place le seuil trop bas, à 4,6 % : il ignore la torche, qui brasse le jet et l'épuise
 plus vite. Le petit gain de rendement qu'il annonce à 6 % (+0,4 point) devient une perte en 3D (−0,4 point).
 
+Le jet de 8 % a été recalculé là où la torche est robuste, sur le maillage de 389 000 mailles au pas de 3°. Il l'y supprime aussi,
+en deux tours de roue, et elle ne revient pas pendant les 30 tours calculés. L'amplitude est divisée par 6 en haut du cône et par
+9 en bas, contre 6 et 7 sur le maillage de référence.
+
 ![Cœur de basse pression selon le débit du jet](figures/jet_iso.png)
 
 ![Jet axial : effet sur la torche](figures/jet3d.png)
@@ -156,12 +160,12 @@ nom est ignoré, sans message. Il faut les écrire directement dans le bloc `RAS
 | Roue absente, entrée stationnaire et de révolution | calcul couplé roue-aspirateur |
 | Modèles à deux équations en 2D : décrochage des cônes très ouverts manqué | modèle à tensions de Reynolds, ou calcul qui résout les grandes échelles |
 | Torche 3D : amplitudes moyennes 2 à 3,5 fois trop faibles, respiration absente de l'essai, extinction sur le maillage de référence si l'intégration en temps est plus précise | géométrie réelle, au moins 400 000 mailles et un pas de 3°, une centaine de tours |
-| Jet calculé en 3D sur le seul maillage de référence, où la torche est fragile : le débit nécessaire (6 à 8 %) n'est pas vérifié sur le maillage fin | jet de 8 % sur 389 000 mailles au pas de 3°, débits intermédiaires |
+| Jet : débit nécessaire situé seulement entre 6 et 8 %, la borne basse sur le seul maillage de référence | débits intermédiaires sur le maillage fin, buse dimensionnée, coude réel |
 | Cavitation non modélisée | modèle diphasique et circuit hydraulique |
 
 ## Reproduire
 
-OpenFOAM 13 (Foundation) et Python 3 (NumPy, SciPy, Matplotlib, PyVista). Les résultats des calculs (6 Go) ne sont
+OpenFOAM 13 (Foundation) et Python 3 (NumPy, SciPy, Matplotlib, PyVista). Les résultats des calculs (7 Go) ne sont
 pas versionnés : chaque calcul est décrit par son `calculs/<nom>/parametres.json` et recréé par les scripts.
 
 ```bash
@@ -193,11 +197,11 @@ Les calculs tournent en priorité basse (`nice -n 10`). `bash calculs/arreter.sh
 | `rapport_latex/` | sources LaTeX du rapport et ses figures vectorielles |
 | `outils/` | mailleur, conditions d'entrée, création et lancement des calculs, dépouillement, figures, animation |
 | `modele/` | gabarits OpenFOAM (stationnaire, instationnaire) |
-| `calculs/` | paramètres des 111 calculs (`parametres.json`) |
+| `calculs/` | paramètres des 112 calculs (`parametres.json`) |
 | `donnees/` | résultats dépouillés (`*.json`) ; `reference/` : mesures et calculs FLINDT publiés, numérisés, avec leur source |
 | `figures/` | figures et animation de cette page |
 
-La campagne compte 111 calculs, 98 en 2D et 13 en 3D, soit environ 90 heures de processeur (75 pour la 3D) sur un ordinateur
+La campagne compte 112 calculs, 98 en 2D et 14 en 3D, soit environ 97 heures de processeur (83 pour la 3D) sur un ordinateur
 portable à 8 cœurs. Deux d'entre eux divergent, avec les modèles à tensions de Reynolds SSG et LRR sur le diffuseur de
 validation ; ils sont conservés comme tels.
 

@@ -97,6 +97,8 @@ LOTS["torche"].update(
     T_SAS_fin_dt3=dict(B3r, f=1.0, pas_deg=3.0, tours=60),    # maillage fin et pas de 3°
     T_DES_dt3=dict(B3r, modele="kOmegaSSTDES", pas_deg=3.0, tours=30),     # modèle DES et pas de 3°
     T_SAS_2boucles=dict(B3r, nouter=2, tours=30),             # pas de 6°, deux boucles PIMPLE par pas au lieu d'une
+    # contrôle du jet là où la torche est robuste : maillage fin, pas de 3°, départ du dernier état de T_SAS_fin_dt3 ; 8 coeurs
+    T_J08_fin_dt3=dict(B3r, depuis="T_SAS_fin_dt3", f=1.0, pas_deg=3.0, tours=30, jet=0.08, rjet=0.1701, ncoeurs=8),
 )
 
 # --- 5. jet axial par le moyeu, axisymétrique ------------------------------
@@ -107,8 +109,9 @@ for x in (0.02, 0.03, 0.04, 0.05, 0.06, 0.08, 0.10, 0.12):
 LOTS["jet"] = d
 
 
-def cpus(p):
-    return p.get("ncoeurs", 4) if p["type"] == "flindt3d" else 1
+def cpus(p, coeurs=99):
+    """Coeurs d'un calcul, sans dépasser ceux de la campagne : un calcul prévu pour 8 coeurs tourne aussi sur 4."""
+    return min(p.get("ncoeurs", 4), coeurs) if p["type"] == "flindt3d" else 1
 
 
 def ordonnancer(lot, coeurs):
@@ -129,16 +132,16 @@ def ordonnancer(lot, coeurs):
                 dire(f"fin   {n} : {'OK' if ok else 'ECHEC'} en {(time.time() - t0)/60:.1f} min")
         libres = coeurs - sum(a[1] for a in actifs.values())
         for j in list(plan):
-            if cpus(j[1]) <= libres:
+            if cpus(j[1], coeurs) <= libres:
                 n, p = j
                 with open(os.path.join(K.CALCULS, f"_{lot}.sorties"), "a") as so:
                     r = subprocess.run([sys.executable, os.path.join(ICI, "cas.py"), "creer", n, json.dumps(p)],
                                        stdout=so, stderr=so)
                     if r.returncode:
                         dire(f"ECHEC de création : {n}"); echecs.append(n); plan.remove(j); continue
-                    pr = subprocess.Popen([sys.executable, os.path.join(ICI, "cas.py"), "lancer", n, "--np", str(cpus(p))],
+                    pr = subprocess.Popen([sys.executable, os.path.join(ICI, "cas.py"), "lancer", n, "--np", str(cpus(p, coeurs))],
                                           stdout=so, stderr=so)
-                actifs[n] = (pr, cpus(p), time.time()); plan.remove(j); libres -= cpus(p)
+                actifs[n] = (pr, cpus(p, coeurs), time.time()); plan.remove(j); libres -= cpus(p, coeurs)
                 dire(f"lance {n}")
         time.sleep(1)
     dire(f"lot {lot} terminé, échecs : {echecs or 'aucun'}")

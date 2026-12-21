@@ -105,7 +105,7 @@ critique calculé ($\varphi_c = 0,362$). À charge partielle ($\varphi = 0,26$),
 torche qui précesse à 0,33~$n$ (essai : 0,30~$n$), à 0,06~$R$ de la trajectoire mesurée, avec des pulsations de
 pression deux à trois fois trop faibles. Sur le maillage de 195\,000 mailles, elle ne tient pourtant que grâce à
 l'erreur d'intégration en temps : un pas plus court, ou deux boucles internes par pas, suffisent à l'éteindre. Avec
-deux fois plus de mailles, elle tient et confirme ces résultats. Un jet d'eau axial issu du moyeu supprime la torche à 8\,\% du débit,
+deux fois plus de mailles, elle tient et confirme ces résultats. Un jet d'eau axial issu du moyeu supprime la torche à 8\,\% du débit, sur les deux maillages,
 mais ne fait que l'affaiblir à 6\,\%, alors qu'un calcul axisymétrique place le seuil à 4,6\,\%. À 8\,\%, il réduit de 1,6\,\% de la chute l'énergie que laisse la roue, mais la charge qu'exige la buse
 consomme ce gain. Le jet ne sert donc pas le rendement : son intérêt se juge sur les pulsations.\par
 \textit{Mots-clés :} turbine Francis, aspirateur, torche de charge partielle, écoulement
@@ -238,7 +238,7 @@ peu plus que l'usage, de 1 à 5° \citep{iovanel2020}, et chaque pas ne compte q
 3°, et un calcul à deux boucles, servent de contrôle.
 Le calcul de référence part de la solution axisymétrique, avec un léger décalage hélicoïdal de l'axe
 pour amorcer l'instabilité. Il dure 68 tours de roue ; les statistiques portent sur les 56 derniers,
-soit environ 18~périodes de torche. Neuf calculs de contrôle et trois calculs avec jet prennent la suite de ce
+soit environ 18~périodes de torche. Neuf calculs de contrôle et quatre calculs avec jet prennent la suite de ce
 calcul, avec 6 tours de transitoire, puis 18 à 54 tours de statistiques.
 
 \begin{table}[t]
@@ -609,6 +609,7 @@ Retour au pas de 6° & 195 & 6° & 24 & 0,53/0,47 & 0,06 & 0,06 & 0,05--0,06 & $
 Jet de 4\,\% & 195 & 6° & 18 & 0,28/0,28 & 0,19 & 0,37 & 0,35--0,37 & $-0,52$ & 11,2 & -- & -- \\
 Jet de 6\,\% & 195 & 6° & 36 & 0,30/0,28 & 0,05 & 0,14 & 0,12--0,17 & $-0,20$ & 10,8 & -- & -- \\
 Jet de 8\,\% & 195 & 6° & 18 & 0,23/0,23 & 0,027 & 0,037 & 0,034--0,041 & $-0,04$ & 9,6 & -- & -- \\
+Jet de 8\,\%, maillage fin & 389 & 3° & 24 & 0,21/0,22 & 0,022 & 0,028 & 0,012--0,041 & $-0,04$ & 9,5 & -- & -- \\
 \midrule
 Essai & & & & 0,30 & & & & $-1,31$ & & & \\
 \bottomrule
@@ -743,10 +744,10 @@ fonctionnement, ou une fatigue de la machine.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/jet_iso.pdf}
-\caption{Cœur de basse pression sous la roue au dernier instant des calculs 3D, sans jet et pour trois
-débits de jet ($\varphi = 0,26$, buse large). À 6\,\%, la torche est éteinte à cet instant, mais elle revient par
-intermittence. Même isosurface partout, où la pression est inférieure de
-$1,1 \times \tfrac12\rho C_m^2$ à celle de la sortie ; roue en haut.}
+\caption{Cœur de basse pression sous la roue au dernier instant des calculs 3D, sans jet puis avec la buse large, à
+$\varphi = 0,26$ (à droite : maillage fin, pas de 3°). À 6\,\%, la torche, éteinte à cet instant, revient par
+intermittence. Même isosurface partout, où la pression est inférieure de $1,1 \times \tfrac12\rho C_m^2$ à celle de la
+sortie.}
 \label{fig-jetiso}
 \end{figure*}
 
@@ -763,13 +764,16 @@ $h_1$ ; barres : demi-étendue des moyennes sur quatre blocs ; en gris, calculs 
 \subsection{Effet sur la torche}
 Trois calculs 3D reprennent la torche établie et ouvrent la buse large, à 4, 6 et 8\,\% du débit
 (Fig.~\ref{fig-jetiso} et \ref{fig-jet3d}). Ils gardent le maillage et le pas de temps de la référence, avec lesquels
-la torche tient sans jet (section~\ref{sec-sens3d}) ; ils n'ont pas été refaits sur le maillage fin. Leurs statistiques portent sur 18~tours de roue (36 pour le jet
-de 6\,\%), après 6~tours de transitoire.
+la torche tient sans jet (section~\ref{sec-sens3d}). Leurs statistiques portent sur 18~tours de roue (36 pour le jet
+de 6\,\%), après 6~tours de transitoire. Le jet de 8\,\% est recalculé sur le maillage fin au pas
+de 3°, où la torche est robuste, pendant 30~tours.
 \begin{itemize}
 \item \emph{À 8\,\%}, la torche disparaît en un tour et demi de roue et ne se reforme pas. Le jet traverse tout
-le cône : la vitesse sur l'axe reste supérieure à 0,47~$\sqrt{2gH}$. L'amplitude de la composante tournante est
-divisée par 6 au niveau haut et par 7 au niveau bas, celle de la composante synchrone par 9 à 10. Au niveau bas,
-le creux des moyennes de phase passe de $C_p = -0,49$ à $-0,04$.
+le cône : la vitesse moyenne sur l'axe vaut encore 0,47~$\sqrt{2gH}$ en bas. L'amplitude de la composante tournante est
+divisée par 6 au niveau haut et par 7 au niveau bas, celle de la composante synchrone par 9 à 10. Le maillage fin
+le confirme, sur une torche plus forte au départ (0,28 contre 0,19 en bas) : elle s'éteint en deux tours, sans revenir.
+L'amplitude tournante y est divisée par 6 au niveau haut et par 9 au niveau bas (5 et 7 sur les 18~premiers tours), celle
+de la composante synchrone par 4 à 5, car le jet faiblit un temps (tours 6 à 13).
 \item \emph{À 6\,\%}, la torche est affaiblie, pas supprimée. L'amplitude tournante est divisée par 3,6 au
 niveau haut, mais par 2 seulement au niveau bas, où la torche revient par intermittence. La vitesse moyenne sur
 l'axe y est positive, mais l'eau y remonte encore jusqu'à 30\,\% du temps.
@@ -778,21 +782,8 @@ l'axe y est positive, mais l'eau y remonte encore jusqu'à 30\,\% du temps.
 l'axe s'annule à $z \approx 1,8\,R$, et une zone morte se reforme juste en dessous, où la torche s'enroule comme
 avant.
 \end{itemize}
-Supprimer la torche demande donc 6 à 8\,\% du débit, alors que le calcul axisymétrique place le seuil à
-4,6\,\% pour la même buse. La torche, qu'il ignore, brasse le jet et l'épuise plus vite : à 6\,\% de débit et
-$z = 2,4\,R$, la vitesse sur l'axe vaut 0,22~$\sqrt{2gH}$ en 3D, contre 0,37 en axisymétrique. Un jet
-dimensionné par un calcul axisymétrique serait trop faible. À 70\,\% du débit optimal, comme ici,
-\citet{foroutan2014b} n'obtenaient qu'une baisse d'un tiers des fluctuations, avec un jet de quelques pour cent.
 
-Le bilan énergétique reste défavorable. À 6\,\%, le petit gain qu'annonçait le calcul axisymétrique ($+0,4$~point
-avec une pompe idéale) devient une perte de 0,4~point. À 8\,\%, la charge en sortie de roue baisse de 11,2 à
-9,6\,\% de la chute, un peu moins qu'en axisymétrique (9,2\,\%), et la buse exige presque la même charge, 29\,\%
-de $gH$. Le gain net vaut $-0,7$~point de rendement avec une pompe idéale, et $-1,7$~point avec une pompe de
-rendement 70\,\%. C'est le prix à payer, dans ce modèle, pour supprimer la torche.
-
-% =====================================================================================
-\section{Limites et perspectives}\label{sec-limites}
-
+% placé ici pour tomber sur la même page que la section 7
 \begin{table*}[t]
 \caption{Limites de l'étude, conséquences et pistes d'amélioration.}\label{tab-limites}
 \small
@@ -815,18 +806,32 @@ ce que l'essai ne montre pas, et qui s'éteint sur le maillage de référence si
 Cavitation non modélisée & torche sans vapeur, conforme à l'essai sans cavitation ; pas de
 résonance hydroacoustique & modèle diphasique et circuit hydraulique \\
 Jet : trois débits en 3D, une seule buse, pas de coude & débit nécessaire situé seulement entre 6 et
-8\,\%, non vérifié sur le maillage fin ; action du jet dans le coude inconnue & jet de 8\,\% sur maillage fin au pas de 3°,
-débits intermédiaires, coude réel \\
+8\,\% ; jet de 6\,\% non refait sur le maillage fin ; action dans le coude inconnue & débits intermédiaires sur le
+maillage fin, buse dimensionnée, coude réel \\
 \bottomrule
 \end{tabularx}
 \end{table*}
+
+Supprimer la torche demande donc 6 à 8\,\% du débit, alors que le calcul axisymétrique place le seuil à
+4,6\,\% pour la même buse. La torche, qu'il ignore, brasse le jet et l'épuise plus vite : à 6\,\% de débit et
+$z = 2,4\,R$, la vitesse sur l'axe vaut 0,22~$\sqrt{2gH}$ en 3D, contre 0,37 en axisymétrique. Un jet
+dimensionné par un calcul axisymétrique serait trop faible. À 70\,\% du débit optimal, comme ici,
+\citet{foroutan2014b} n'obtenaient qu'une baisse d'un tiers des fluctuations, avec un jet de quelques pour cent.
+
+Le bilan énergétique reste défavorable. À 6\,\%, le petit gain qu'annonçait le calcul axisymétrique ($+0,4$~point
+avec une pompe idéale) devient une perte de 0,4~point. À 8\,\%, la charge en sortie de roue baisse de 11,2 à
+9,6\,\% de la chute, un peu moins qu'en axisymétrique (9,2\,\%), et la buse exige presque la même charge, 29\,\%
+de $gH$. Le gain net vaut $-0,7$~point de rendement avec une pompe idéale, et $-1,7$~point avec une pompe de
+rendement 70\,\% ($-0,6$ et $-1,6$ sur le maillage fin).
+
+% =====================================================================================
+\section{Limites et perspectives}\label{sec-limites}
 
 Le tableau~\ref{tab-limites} rassemble les limites de l'étude. Les plus lourdes tiennent à la
 géométrie. Le coude réel décide de la chute de récupération près de l'optimum, et de la transmission
 des pulsations de la torche au circuit hydraulique. Il manque ici, comme la roue. La validation montre
 aussi qu'un modèle à deux équations ne suffit pas partout : le \ke{} décrit bien un cône attaché, mais
-ni le cœur décéléré, ni le décrochage d'un cône trop ouvert. Le calcul 3D, enfin, retrouve la
-fréquence et la position de la torche, mais ni son intensité, ni sa régularité.
+ni le cœur décéléré, ni le décrochage d'un cône trop ouvert.
 
 % =====================================================================================
 \section{Conclusion}
@@ -844,15 +849,15 @@ torche dont la fréquence est à 11\,\% de la mesure et la position à 6\,\% du 
 moyenne des mesures, mais sous-estime d'un facteur 2 à 3 les pulsations pariétales. Sur ce maillage, une intégration
 en temps plus précise éteint la torche ; avec deux fois plus de mailles, elle tient et confirme ces résultats. Contrôler
 seulement le maillage, ou s'arrêter à 20~tours, n'aurait rien révélé ;
-\item un jet axial de 8\,\% du débit supprime la torche et divise les pulsations par 6 à 7 ; à 6\,\%, il ne fait que
+\item un jet axial de 8\,\% du débit supprime la torche sur les deux maillages, et divise les pulsations par 6 à 9 ; à 6\,\%, il ne fait que
 l'affaiblir, alors qu'un calcul axisymétrique place le seuil à 4,6\,\%. Il réduit de 1,6\,\% de la chute l'énergie
-que laisse la roue, mais la charge qu'il exige consomme ce gain. Il n'améliore donc pas le rendement, et doit se
-justifier par la réduction des pulsations.
+que laisse la roue, mais la charge qu'il exige consomme ce gain. Il n'améliore donc pas le rendement : seule la
+baisse des pulsations le justifie.
 \end{enumerate}
 
 \section*{Reproductibilité}
 Tous les résultats se reproduisent avec OpenFOAM~13 et Python~3 (NumPy, SciPy, Matplotlib, PyVista),
-sous WSL2, sur un ordinateur portable à 8 cœurs. Les 111~calculs ont pris environ 90~heures de processeur, dont 75
+sous WSL2, sur un ordinateur portable à 8 cœurs. Les 112~calculs ont pris environ 97~heures de processeur, dont 83
 pour la 3D. Les données de référence numérisées sont dans
 \code{donnees/reference/}, avec leur source ; le script \code{ercoftac60.sh}, dans le même dossier,
 télécharge les mesures ERCOFTAC. Un piège est à connaître : dans OpenFOAM~13, le \sst{} lit ses
@@ -863,11 +868,8 @@ ainsi :\par
 \begin{verbatim}
 python3 outils/campagne.py validation --coeurs 1
 python3 outils/validation.py
-python3 outils/campagne.py debit --coeurs 1
-python3 outils/exploitation.py debit
 python3 outils/campagne.py torche --coeurs 4
 python3 outils/torche.py T_SAS
-python3 outils/analyse3d.py respiration
 python3 outils/figures.py
 \end{verbatim}
 }

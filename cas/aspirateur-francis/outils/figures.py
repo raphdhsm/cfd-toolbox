@@ -387,8 +387,8 @@ def _rangee_iso(L, sortie):
 
 
 def jet_iso():
-    """Cœur de basse pression au dernier instant, sans jet puis avec un jet de 4, 6 et 8 % (même isosurface)."""
-    _rangee_iso([(n, "sans jet" if x == 0 else f"jet de {100*x:.0f} %") for n, x, *_ in JETS3D], "jet_iso")
+    """Cœur de basse pression au dernier instant, sans jet puis avec un jet de 4, 6 et 8 % (même isosurface), et le jet de 8 % sur le maillage fin."""
+    _rangee_iso([(n, "sans jet" if x == 0 else f"jet de {100*x:.0f} %") for n, x, *_ in JETS3D] + [("T_J08_fin_dt3", "8 %, maillage fin")], "jet_iso")
 
 
 def etats_iso():
