@@ -1,0 +1,61 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      fvSolution;
+}
+
+// Réglages retenus après comparaison sur 389 000 cellules (12 pas, 4 processus) :
+//   GAMG seul, tolérance 2e-7 : 1,6 s/pas ; gradient conjugué + GAMG, 1e-5 : 1,0 s/pas.
+solvers
+{
+    p
+    {
+        solver          PCG;
+        preconditioner
+        {
+            preconditioner  GAMG;
+            smoother        GaussSeidel;
+            nPreSweeps      0;
+            nPostSweeps     1;
+            nCellsInCoarsestLevel 100;
+            nVcycles        1;
+            tolerance       1e-09;
+            relTol          0;
+        }
+        tolerance       1e-07;
+        relTol          0.05;
+    }
+    pFinal
+    {
+        $p;
+        tolerance       1e-05;
+        relTol          0;
+    }
+    "(U|k|epsilon|omega)"
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-07;
+        relTol          0.01;
+    }
+    "(U|k|epsilon|omega)Final"
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-06;
+        relTol          0;
+    }
+}
+
+PIMPLE
+{
+    nOuterCorrectors         @NOUTER@;
+    nCorrectors              2;
+    nNonOrthogonalCorrectors 1;
+}
+
+relaxationFactors
+{
+    equations { ".*" 1; }
+}

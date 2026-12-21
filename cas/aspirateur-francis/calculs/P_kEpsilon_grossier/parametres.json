@@ -1,0 +1,11 @@
+{
+ "type": "flindt2d",
+ "modele": "kEpsilon",
+ "f": 0.7,
+ "nom": "P_kEpsilon_grossier",
+ "mailles": 2544,
+ "recalage_debit": 1.0016079016604684,
+ "Q": 0.5132194288566467,
+ "vjet": 0.0,
+ "Tn": 0.08
+}

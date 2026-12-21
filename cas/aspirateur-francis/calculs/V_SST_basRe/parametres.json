@@ -1,0 +1,12 @@
+{
+ "type": "ercoftac",
+ "modele": "kOmegaSST",
+ "d1": 3e-05,
+ "nr": 100,
+ "niter": 12000,
+ "nom": "V_SST_basRe",
+ "mailles": 24000,
+ "nz": 120,
+ "xs": 0.5022519540362261,
+ "Rs": 0.2185605706101345
+}

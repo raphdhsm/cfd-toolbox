@@ -1,0 +1,11 @@
+{
+ "type": "cone",
+ "phi": 0.355,
+ "modele": "kEpsilon",
+ "demi_angle": 7.0,
+ "aval": "tube",
+ "L": 3.0,
+ "nom": "C_07.0_0.355",
+ "mailles": 8940,
+ "S": 0.2961945462380758
+}

@@ -1,0 +1,14 @@
+{
+ "type": "cone",
+ "phi": 0.37,
+ "modele": "kOmegaSST",
+ "demi_angle": 8.5,
+ "aval": "tube",
+ "L": 3.0,
+ "swirl": 0.0,
+ "d1": 0.00015,
+ "niter": 6000,
+ "nom": "C_08.5_sansSwirl_SST",
+ "mailles": 8940,
+ "S": 0.0
+}

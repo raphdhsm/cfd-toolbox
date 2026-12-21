@@ -1,0 +1,12 @@
+{
+ "type": "flindt2d",
+ "modele": "kEpsilon",
+ "jet": 0.1,
+ "rjet": 0.1701,
+ "nom": "J_10_large",
+ "mailles": 5182,
+ "recalage_debit": 1.001379430568254,
+ "Q": 0.5132194288566467,
+ "vjet": 14.149684157073304,
+ "Tn": 0.08
+}

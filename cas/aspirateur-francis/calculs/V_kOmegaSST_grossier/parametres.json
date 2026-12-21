@@ -1,0 +1,11 @@
+{
+ "type": "ercoftac",
+ "modele": "kOmegaSST",
+ "f": 0.6667,
+ "nom": "V_kOmegaSST_grossier",
+ "mailles": 7468,
+ "nr": 43,
+ "nz": 80,
+ "xs": 0.5022519540362261,
+ "Rs": 0.2185605706101345
+}

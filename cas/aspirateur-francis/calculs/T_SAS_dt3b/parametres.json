@@ -1,0 +1,20 @@
+{
+ "type": "flindt3d",
+ "f": 0.8,
+ "pas_deg": 3.0,
+ "images": 36,
+ "modele": "kOmegaSSTSAS",
+ "depuis": "T_SAS",
+ "tours": 30,
+ "t_moy": 6,
+ "ncoeurs": 3,
+ "nom": "T_SAS_dt3b",
+ "mailles": 194880,
+ "recalage_debit": 1.002387196463132,
+ "Q": 0.5132194288566467,
+ "vjet": 0.0,
+ "Tn": 0.08,
+ "dt": 0.0006666666666666666,
+ "npas": 3600,
+ "t_moy_tours": 6
+}

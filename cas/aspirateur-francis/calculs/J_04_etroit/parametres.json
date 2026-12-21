@@ -1,0 +1,12 @@
+{
+ "type": "flindt2d",
+ "modele": "kEpsilon",
+ "jet": 0.04,
+ "rjet": 0.1205,
+ "nom": "J_04_etroit",
+ "mailles": 5182,
+ "recalage_debit": 1.001379430568254,
+ "Q": 0.5132194288566467,
+ "vjet": 10.061997622807679,
+ "Tn": 0.08
+}

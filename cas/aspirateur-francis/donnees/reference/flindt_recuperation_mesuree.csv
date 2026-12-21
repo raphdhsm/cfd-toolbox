@@ -1,0 +1,23 @@
+# Recuperation de pression parietale de l'aspirateur FLINDT complet (coude et diffuseur compris), psi = 1,18
+# Susan-Resiga, Ciocan, Anton, Avellan (2006), J. Fluids Eng. 128:177-189, figure 21, numerisee (image, +-0,003)
+# phi, chi = (p/rho + gz)sortie - (p/rho + gz)ref, rapporte a (Q/Aref)^2/2
+0.3447,0.563
+0.3527,0.661
+0.3577,0.707
+0.3600,0.719
+0.3634,0.733
+0.3667,0.746
+0.3695,0.748
+0.3710,0.742
+0.3724,0.661
+0.3748,0.653
+0.3769,0.633
+0.3803,0.597
+0.3836,0.587
+0.3851,0.580
+0.3870,0.567
+0.3906,0.557
+0.3939,0.549
+0.3985,0.539
+0.4037,0.528
+0.4079,0.508

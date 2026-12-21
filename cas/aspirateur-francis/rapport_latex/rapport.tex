@@ -1,0 +1,1072 @@
+% Aspirateur de turbine Francis : récupération d'énergie, torche de charge partielle et jet axial
+% Compilation (pdfLaTeX) : latexmk -pdf rapport.tex
+% Les figures de figures/ sont produites par : python3 outils/figures.py
+\documentclass[a4paper,10pt,twocolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[round,authoryear]{natbib}   % avant babel (réglages français de natbib)
+\usepackage[french]{babel}
+\frenchsetup{StandardItemLabels=true}
+\usepackage[a4paper,top=2.4cm,bottom=2.4cm,left=1.65cm,right=1.65cm,
+            columnsep=0.55cm,headsep=0.55cm,headheight=13pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage[labelsep=period,format=hang,skip=5pt]{caption}
+\captionsetup[figure]{name=Fig.}
+\captionsetup[table]{name=Tableau,format=plain,justification=centering,position=top}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{lien}{RGB}{35,85,180}
+\usepackage[colorlinks=true,linkcolor=lien,citecolor=lien,urlcolor=lien]{hyperref}
+% coupures d'URL possibles après chaque caractère (colonnes étroites de la bibliographie)
+\def\UrlBreaks{\do\/\do-\do\_\do\.\do\=\do\?\do\&\do\:\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h
+  \do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z
+  \do\A\do\B\do\C\do\D\do\E\do\P\do\R\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\Urlmuskip=0mu plus 1mu
+\hypersetup{
+  pdfauthor={Raphaël Duhesme},
+  pdftitle={Aspirateur de turbine Francis : récupération d'énergie, torche de charge partielle et jet axial},
+  pdfkeywords={turbine Francis, aspirateur, torche de charge partielle, écoulement tourbillonnaire, OpenFOAM, RANS, SAS, injection d'eau}}
+
+% --- mise en page : titres, paragraphes, listes, en-têtes
+\titleformat{\section}{\normalfont\centering}{\thesection.}{0.5em}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .3ex}{0.8ex plus .2ex}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.4ex plus .4ex minus .2ex}{0.3ex}
+\titleformat{\paragraph}[runin]{\normalfont\itshape}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.6ex plus .3ex}{0.7em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6ex plus 0.3ex minus 0.1ex}
+\emergencystretch=1.5em
+\setlist{itemsep=1pt,parsep=0pt,topsep=2pt,leftmargin=1.4em}
+\setlength{\bibsep}{1.5pt}
+\raggedbottom
+\makeatletter\@secpenalty=0\makeatother   % ne pas préférer les coupures avant les titres
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.5}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dbltopfraction}{0.85}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
+\setcounter{totalnumber}{4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\itshape R. Duhesme / Aspirateur de turbine Francis (2026)}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% --- notations
+\newcommand{\code}[1]{\texttt{#1}}
+\makeatletter
+\newcommand{\legendefigure}{\@nameundef{caption@type@warning}%
+  \captionsetup{type=figure,position=bottom,format=hang,justification=justified}}
+\makeatother
+\newcommand{\ke}{\mbox{k-$\varepsilon$}}
+\newcommand{\sst}{\mbox{k-$\omega$~SST}}
+\newcommand{\yp}{y^{+}}
+
+\begin{document}
+
+\twocolumn[%
+\begin{center}
+{\LARGE\bfseries Aspirateur de turbine Francis :\\[3pt]
+récupération d'énergie, torche de charge partielle et jet axial\par}
+\vspace{9pt}
+{\large\bfseries Raphaël Duhesme\par}
+\vspace{3pt}
+{\itshape Ingénieur CFD indépendant, France\par}
+\vspace{11pt}
+\begin{minipage}{0.84\textwidth}
+\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+\setlength{\parskip}{4pt}
+\textbf{Résumé :} L'aspirateur d'une turbine Francis récupère l'énergie cinétique que la roue laisse
+à l'eau, de l'ordre de 10\,\% de la chute au point nominal. Cette étude en calcule le fonctionnement
+avec OpenFOAM~13 sur la géométrie publique FLINDT, du rendement optimal à la charge partielle. Le
+modèle est d'abord validé sur le diffuseur conique tourbillonnaire ERCOFTAC~60 : le \ke{} standard
+retrouve la récupération de pression mesurée (0,882 contre 0,887), avec une incertitude de maillage de
+0,3\,\%. Le \sst{} à lois de paroi y décolle à tort, et la sous-couche résolue n'en corrige qu'une
+partie. Autour du rendement optimal, de $\varphi = 0,34$ à 0,41, le cône seul récupère 4,0 à 5,6\,\%
+de la chute, sans la chute brutale mesurée sur l'aspirateur complet à $\varphi \approx 0,372$ : elle
+naît donc dans le coude. La zone morte sur l'axe apparaît sous $\varphi \approx 0,35$, près de l'état
+critique calculé ($\varphi_c = 0,362$). À charge partielle ($\varphi = 0,26$), le calcul 3D SST-SAS donne une
+torche qui précesse à 0,33~$n$ (essai : 0,30~$n$), à 0,06~$R$ de la trajectoire mesurée, avec des pulsations de
+pression deux à trois fois trop faibles. Sur le maillage de 195\,000 mailles, elle ne tient pourtant que grâce à
+l'erreur d'intégration en temps : un pas plus court, ou deux boucles internes par pas, suffisent à l'éteindre. Avec
+deux fois plus de mailles, elle tient et confirme ces résultats. Un jet d'eau axial issu du moyeu supprime la torche à 8\,\% du débit,
+mais ne fait que l'affaiblir à 6\,\%, alors qu'un calcul axisymétrique place le seuil à 4,6\,\%. À 8\,\%, il réduit de 1,6\,\% de la chute l'énergie que laisse la roue, mais la charge qu'exige la buse
+consomme ce gain. Le jet ne sert donc pas le rendement : son intérêt se juge sur les pulsations.\par
+\textit{Mots-clés :} turbine Francis, aspirateur, torche de charge partielle, écoulement
+tourbillonnaire, OpenFOAM, RANS, SAS, injection d'eau.\par
+\vspace{2pt}\rule{\linewidth}{0.4pt}
+\end{minipage}
+\end{center}
+\vspace{10pt}]
+\thispagestyle{plain}
+
+% =====================================================================================
+\section{Introduction}
+
+L'hydraulique a produit 75,1~TWh en France en 2024, son plus haut niveau depuis 2013, soit 13,9\,\% de
+la production d'électricité, avec 25,7~GW installés \citep{rte2025}. Selon le même bilan, la
+flexibilité du parc de production repose majoritairement sur la modulation des parcs nucléaire et
+hydraulique. Les turbines Francis, les plus répandues, sont donc appelées à fonctionner de plus en plus
+souvent hors de leur point nominal.
+
+À la sortie de la roue, l'eau garde une énergie cinétique de l'ordre de 10\,\% de la chute.
+L'aspirateur, un diffuseur coudé placé sous la roue, en reconvertit une partie en pression : il abaisse
+la pression en sortie de roue, donc augmente la chute exploitée. Au point nominal, l'eau sort de la
+roue presque sans rotation et l'aspirateur fonctionne comme un diffuseur ordinaire. À charge partielle,
+la rotation résiduelle est forte : une zone morte se forme sur l'axe, et la couche de cisaillement qui
+l'entoure s'enroule en un tourbillon hélicoïdal qui précesse, la torche. Sa rotation, à 0,2 à 0,4 fois
+la vitesse de la roue, impose à l'aspirateur des pulsations de pression qui fatiguent la machine et
+peuvent entrer en résonance avec le circuit hydraulique \citep{ciocan2007,favrel2015}.
+
+Le modèle réduit FLINDT, étudié à l'EPFL, fournit un jeu de données publiques complet sur cet
+écoulement : profils de vitesse LDV en entrée de cône, champs PIV de la torche, pressions pariétales
+instationnaires \citep{susanresiga2006,ciocan2007}. Il a aussi servi de support à une théorie de
+l'écoulement tourbillonnaire en sortie de roue \citep{susanresiga2006,susanresiga2011}, qui relie la
+chute de récupération observée près du rendement optimal à un état critique au sens de
+\citet{benjamin1962}.
+
+Cette étude reprend ce cas avec des moyens libres (OpenFOAM) et modestes (un ordinateur portable),
+pour répondre à quatre questions :
+\begin{enumerate}
+\item quel modèle de turbulence décrit le mieux un diffuseur conique tourbillonnaire ? La réponse est
+cherchée sur le cas de validation ERCOFTAC~60 (section~\ref{sec-validation}) ;
+\item comment la récupération du cône varie-t-elle autour du rendement optimal, et d'où vient la chute
+brutale mesurée sur l'aspirateur complet (section~\ref{sec-debit}) ?
+\item que gagne un calcul 3D instationnaire sur un calcul axisymétrique à charge partielle, et que vaut
+sa torche face aux mesures (section~\ref{sec-torche}) ?
+\item un jet d'eau axial, proposé pour supprimer la torche, est-il rentable sur le plan énergétique
+(section~\ref{sec-jet}) ?
+\end{enumerate}
+
+% =====================================================================================
+\section{Cas et méthode}\label{sec-cas}
+
+\subsection{Diffuseur de validation}
+Le cas ERCOFTAC~60 \citep{clausen1993,ercoftac60} est un cône de demi-angle 10° et de diamètre
+d'entrée 260~mm, alimenté par un écoulement en rotation : la vitesse tangentielle culmine près de la
+paroi à 0,59~$U_0$, avec $U_0 = 11,6$~m/s et $Re = 202\,000$. La rotation est tout juste suffisante
+pour empêcher la couche limite de décoller, sans provoquer d'éclatement du tourbillon sur l'axe. Les
+mesures donnent, à huit stations, les vitesses axiale et tangentielle, les tensions de Reynolds, la
+pression et le frottement pariétaux. Le calcul part des profils mesurés à 25~mm en amont du cône. En
+aval, le cône débouche dans un réservoir à pression ambiante, comme dans l'essai.
+
+\subsection{Aspirateur FLINDT}
+Le modèle réduit a un rayon de col $R = 0,2$~m. Le domaine part de la sortie de roue, entre le moyeu
+et la ceinture (Fig.~\ref{fig-geometrie}). La géométrie méridienne, relevée sur les figures de
+\citet{susanresiga2008}, comprend le cône de demi-angle 8,5°, jusqu'à $z = 2,72\,R$. Le coude réel est
+remplacé par un conduit axisymétrique de même loi d'aire, jusqu'à $z = 7,3\,R$. Ce \og coude
+équivalent\fg{} conserve la décélération moyenne, mais pas la courbure ni la section rectangulaire : les
+grandeurs propres au coude ne sont donc pas comparées à l'essai.
+
+Deux familles de points sont calculées (tableau~\ref{tab-cas}), avec le coefficient de débit
+$\varphi = Q/(\pi R^2\,\omega R)$ et le coefficient de charge $\psi = 2gH/(\omega R)^2 = 1,18$ :
+\begin{itemize}
+\item autour du rendement optimal, $\varphi = 0,34$ à 0,41 : l'entrée est la section de mesure S1,
+au début du cône, où \citet{susanresiga2006} ont ajusté sur les mesures LDV un modèle à trois
+tourbillons. Ses paramètres, lissés en $\varphi$, donnent les profils de vitesse ; une couche limite
+mince en $1/7$ est ajoutée à la paroi ;
+\item à charge partielle, $\varphi = 0,26$ : l'entrée est la sortie de roue, où
+\citet{susanresiga2008} publient les profils de vitesses méridienne et tangentielle. La direction de la
+vitesse méridienne n'est pas publiée ; elle est prise tangente au moyeu et à la ceinture et raccordée
+par une loi réglée pour retrouver le débit.
+\end{itemize}
+L'intensité turbulente d'entrée vaut 3,5\,\% et le rapport de viscosités $\nu_t/\nu = 110$, comme dans
+le calcul de \citet{ciocan2007}.
+
+\begin{table}[t]
+\caption{Points de fonctionnement calculés ($R = 0,2$~m, $\psi = 1,18$, eau à 20~°C). Nombres de swirl
+définis comme dans les sources : en S1 \citep{susanresiga2006}, en sortie de roue
+\citep{susanresiga2008}.}\label{tab-cas}
+\small
+\begin{tabularx}{\columnwidth}{@{}lYY@{}}
+\toprule
+& Autour de l'optimum & Charge partielle \\
+\midrule
+$\varphi$ & 0,34 à 0,41 & 0,26 \\
+$n$ (tr/min) & 1000 & 750 \\
+Entrée & section S1 & sortie de roue \\
+Profils d'entrée & trois tourbillons & relevés publiés \\
+Swirl en entrée & 0,10 à 0,35 & 0,64 \\
+$e_{c1}/gH$ & 9,5 à 12,5\,\% & 11,6\,\% \\
+Calculs & 2D & 2D, 3D instationnaire \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/geometrie.pdf}
+\caption{Aspirateur FLINDT simplifié. (a) Coupe méridienne : maillage axisymétrique en haut, repères en
+bas (entrée en sortie de roue, sections de mesure LDV S1 et S2, fin du cône, capteurs de pression
+pariétale de l'essai). (b) Section droite du maillage 3D O-grid.}
+\label{fig-geometrie}
+\end{figure*}
+
+\subsection{Modèle numérique}
+Les calculs utilisent OpenFOAM~13 \citep{weller1998,greenshields2025}, application \code{foamRun} et
+module \code{incompressibleFluid} (tableau~\ref{tab-numerique}). Les calculs stationnaires sont
+axisymétriques : un secteur de 5° d'une maille d'épaisseur, avec rotation. Ils sont résolus par
+l'algorithme SIMPLE \og consistent\fg{}, jusqu'à ce que les résidus initiaux passent sous
+$10^{-5}$ pour la pression, 1 à $3\cdot10^{-5}$ pour la vitesse et 2 à $5\cdot10^{-5}$ pour la
+turbulence, ou jusqu'à une limite de 4\,000 à 12\,000 itérations. L'erreur d'itération a été mesurée en
+prolongeant neuf de ces calculs de 3\,000 itérations : la récupération bouge de 0,0014 au plus, et la charge
+en sortie de roue de 0,006\,\% de $gH$. Deux calculs ne convergent pas et sont signalés comme tels. Le maillage
+provient d'un générateur écrit pour l'étude, qui produit directement le \code{polyMesh} ; il est raffiné
+uniformément d'un facteur $f$.
+
+Les calculs 3D instationnaires utilisent un maillage O-grid de 194\,880 mailles ($f = 0,8$) et le
+modèle SST-SAS de \citet{menter2010}, qui résout les grandes structures là où le maillage le permet et
+revient au \sst{} ailleurs. Le pas de temps vaut 6° de rotation de roue, soit 60 pas par tour et
+200 pas par période de torche attendue ; le nombre de Courant vaut 0,57 en moyenne et 6,4 au maximum. C'est un
+peu plus que l'usage, de 1 à 5° \citep{iovanel2020}, et chaque pas ne compte qu'une boucle PIMPLE : des calculs à
+3°, et un calcul à deux boucles, servent de contrôle.
+Le calcul de référence part de la solution axisymétrique, avec un léger décalage hélicoïdal de l'axe
+pour amorcer l'instabilité. Il dure 68 tours de roue ; les statistiques portent sur les 56 derniers,
+soit environ 18~périodes de torche. Neuf calculs de contrôle et trois calculs avec jet prennent la suite de ce
+calcul, avec 6 tours de transitoire, puis 18 à 54 tours de statistiques.
+
+\begin{table}[t]
+\caption{Paramètres du modèle numérique.}\label{tab-numerique}
+\small
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
+\toprule
+Paramètre & Valeur \\
+\midrule
+Logiciel & OpenFOAM 13, \code{foamRun}, module \code{incompressibleFluid} \\
+2D & secteur axisymétrique de 5° (\code{wedge}), SIMPLE \og consistent\fg{} \\
+Convection & $U$ : \code{linearUpwind} ; turbulence : \code{limitedLinear 1} \\
+Turbulence 2D & \ke{} \citep{launder1974}, RNG \citep{yakhot1992}, réalisable \citep{shih1995},
+\sst{} \citep{menter1994} \\
+Parois & lois de paroi (\code{nutkWallFunction}), ou sous-couche résolue \\
+3D & O-grid de 194\,880 mailles (contrôle : 389\,120) ; PIMPLE (1 boucle, contrôle : 2 ; 2~corrections),
+\code{backward}, $U$ : \code{LUST} \\
+Turbulence 3D & SST-SAS \citep{menter2010} ; contrôles : \sst{}, SST-DES \citep{menter2003} \\
+Pas de temps & 6° de rotation de roue, soit 60 pas par tour (contrôle : 3°) \\
+Sortie & pression moyenne nulle (\code{fixedMean}), \code{inletOutlet} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Grandeurs}
+Les énergies sont données par unité de masse et rapportées à $gH$, ou à l'énergie cinétique débitante
+de la section d'entrée $q_1 = \tfrac12 (Q/A_1)^2$. La récupération pariétale du cône est
+$\chi_p = (p_{w,2} - p_{w,1})/(\rho q_1)$, entre les pressions de paroi de l'entrée et de la fin du
+cône ; la récupération moyenne $\chi_m$ utilise les pressions moyennes pondérées par le débit. Celle
+de l'essai, $\chi$, est mesurée sur tout l'aspirateur et rapportée à $\tfrac12(Q/\pi R^2)^2$
+\citep{susanresiga2006} : elle n'est pas directement comparable à $\chi_p$.
+
+À charge partielle, $h_1$ désigne la charge totale moyenne en sortie de roue, rapportée à la pression
+moyenne de sortie du domaine. C'est l'énergie que la roue laisse à l'aval : énergie dissipée dans
+l'aspirateur, plus énergie cinétique résiduelle à sa sortie. Toute baisse de $h_1$ augmente d'autant la
+chute disponible pour la roue. Les pressions pariétales instationnaires sont rapportées à
+$\tfrac12\rho C_m^2$, avec $C_m = Q/\pi R^2$, comme dans l'essai \citep{ciocan2007} : on note $C_p$ ce
+rapport. Aux quatre capteurs d'un même niveau, placés à 90° les uns des autres, la moyenne des signaux
+donne la composante synchrone, qui se transmet au circuit hydraulique ; le premier harmonique azimutal
+donne la composante tournante, dont la phase suit la précession de la torche.
+
+% =====================================================================================
+\section{Validation sur le diffuseur ERCOFTAC}\label{sec-validation}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/validation_profils.pdf}
+\caption{Diffuseur ERCOFTAC~60 : vitesses axiale $U$ et tangentielle $W$ en fonction de la distance $y$
+à la paroi, à quatre stations repérées par leur abscisse $x$ le long de la paroi.}
+\label{fig-validation-profils}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Diffuseur ERCOFTAC~60 : écarts quadratiques moyens aux mesures sur les sept stations (en
+\% de $U_0$), récupération pariétale de $-14$ à 405~mm, vitesse sur l'axe à 405~mm ($U_\text{axe}/U_0$)
+et abscisse du décollement.}\label{tab-validation}
+\small
+\setlength{\tabcolsep}{1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Modèle & $\yp$ & $U$ (\%) & $W$ (\%) & Récup. & Axe & Décol. \\
+\midrule
+\ke{} & 25--36 & 6,0 & 2,3 & 0,882 & 0,237 & -- \\
+RNG & 22--36 & 7,7 & 2,5 & 0,864 & 0,238 & -- \\
+Réalisable & \multicolumn{6}{c}{non convergé} \\
+SST & 8--35 & 27,9 & 5,9 & 0,694 & 0,600 & 28~mm \\
+SST, maille $\times 2$ & 4--68 & 34,9 & 8,4 & 0,585 & 0,680 & 39~mm \\
+SST, $\yp < 1$ & 0,4--0,9 & 14,4 & 3,0 & 0,831 & 0,310 & bulle \\
+SST, limiteur$/\sqrt 2$ & 21--36 & 9,2 & 2,4 & 0,863 & 0,265 & -- \\
+SST sans limiteur & 22--36 & 9,5 & 2,4 & 0,864 & 0,269 & -- \\
+\midrule
+Mesures & & & & 0,887 & 0,101 & -- \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/validation_cp.pdf}
+\caption{Diffuseur ERCOFTAC~60 : récupération de pression pariétale depuis $x = -14$~mm, et frottement
+pariétal.}
+\label{fig-validation-cp}
+\end{figure}
+
+\subsection{Choix du modèle}
+Le \ke{} standard reproduit le mieux les mesures (tableau~\ref{tab-validation},
+Fig.~\ref{fig-validation-profils} et~\ref{fig-validation-cp}). La vitesse axiale est à 6\,\% de $U_0$
+en moyenne quadratique, la vitesse tangentielle à 2,3\,\%. La récupération de pression pariétale vaut
+0,882, contre 0,887 mesurée. Le RNG \ke{} donne des résultats voisins, un peu moins bons. Le
+\ke{} réalisable ne converge pas : la pression d'entrée oscille encore de 15\,\% crête à crête sur
+les 2\,000 dernières itérations, et ses résultats ne sont pas exploitables. Deux modèles à tensions de
+Reynolds, SSG \citep{speziale1991} et LRR \citep{launder1975}, divergent dès les premières centaines
+d'itérations et ne sont pas retenus.
+
+Tous les modèles surestiment la vitesse sur l'axe à la dernière station de mesure (405~mm) :
+0,24~$U_0$ pour le \ke{}, contre 0,10 mesuré. Le cœur de l'écoulement décélère donc trop peu. C'est une faiblesse connue des modèles à
+deux équations dans les écoulements tourbillonnaires \citep{armfield1990}. Elle compte ici, car c'est
+dans ce cœur que se forme la zone morte à charge partielle.
+
+\subsection{Le décollement du \texorpdfstring{\sst}{k-omega SST}}\label{sec-limiteur}
+Le \sst{} à lois de paroi décolle dès 28~mm, alors que l'écoulement mesuré reste attaché : la vitesse
+axiale s'annule le long de la paroi et le jet se concentre au centre (0,60~$U_0$ sur l'axe). Ce
+résultat contredit l'étude de \citet{bounous2008} : avec OpenFOAM~1.4.1 et une première maille vers
+$\yp = 26$, le \ke{} et le \sst{} donnaient sur ce cas les mêmes vitesses \citep{nilsson2008}. Trois
+calculs écartent d'abord les causes numériques :
+\begin{itemize}
+\item repartir de la solution \ke{} redonne exactement la même solution décollée : il n'y a pas deux
+solutions selon le point de départ ;
+\item doubler l'épaisseur de la première maille aggrave le décollement, qui recule à 39~mm, et la
+récupération tombe à 0,585 : ce n'est pas une première maille trop fine ;
+\item résoudre la sous-couche visqueuse ($\yp < 1$) recolle presque l'écoulement : la récupération
+remonte à 0,831 et l'écart en vitesse tombe à 14\,\%. Seule subsiste une petite bulle à la cassure de
+paroi, à l'entrée du cône.
+\end{itemize}
+Avec lois de paroi, le frottement du \sst{} chute dès la cassure de paroi, et $\yp$ passe de 35 à 8
+en 25~mm. Sous $\yp = 11,5$, la loi de paroi d'OpenFOAM~13 bascule sur sa branche visqueuse, ce qui
+pourrait entretenir la décélération. Ce n'est pas la cause : la loi continue de \citet{spalding1961},
+sans bascule, donne la même solution (récupération 0,695, décollement à 28~mm).
+
+La cause est le limiteur de viscosité turbulente du SST \citep{menter1994}, qui borne $\nu_t$ à
+$a_1 k/(F_2 S)$, où $S$ est le taux de déformation local. Dans une couche logarithmique à l'équilibre, il
+est tout près de s'enclencher : $a_1\omega/S = a_1/\sqrt{\beta^*} = 1,03$. Or, dans la maille de paroi, le
+solveur évalue $S$ à partir de la vitesse nulle de la paroi, et trouve 3,2~fois le gradient logarithmique
+que suppose la loi de paroi. En amont du décollement, le limiteur y divise donc $\nu_t$ par 2 à 3, et le
+réduit encore de 6 à 34\,\% dans la deuxième maille. Moins brassé, le fluide proche de la paroi ne résiste
+plus au gradient de pression. Avec la sous-couche résolue, l'évaluation de $S$ redevient juste et le
+limiteur n'agit plus contre la paroi ; le \ke{} n'en a pas.
+
+Deux calculs le confirment. Sans limiteur, tout le reste étant égal, le \sst{} à lois de paroi ne décolle
+plus : la récupération remonte à 0,864 et l'écart en vitesse tombe de 27,9 à 9,5\,\%. Avec un limiteur
+affaibli d'un facteur $\sqrt 2$, il ne décolle pas non plus (récupération de 0,863, écart de 9,2\,\%). Or
+c'est ce limiteur qu'appliquait OpenFOAM~1.4.1 : le facteur $\sqrt 2$ manquait dans le calcul de $S$, et n'a
+été rétabli qu'en novembre 2010 \citep{opencfd2010}. Le désaccord avec \citet{bounous2008} s'explique donc :
+sous le même nom, les deux études n'utilisent pas le même modèle.
+
+\subsection{Convergence et sensibilités}
+Sur trois maillages emboîtés de rapport 1,5 (7\,468, 16\,800 et 37\,800 mailles), la récupération du
+\ke{} vaut 0,8810, 0,8825 et 0,8834. L'ordre observé est $p = 0,94$ et l'indice de convergence
+$\text{GCI} = 0,3\,\%$ \citep{celik2008} : le maillage n'explique pas l'écart aux mesures. Les
+conditions aux limites pèsent davantage que le maillage. Une sortie placée directement en fin de cône,
+sans réservoir, porte la récupération à 0,894 et la vitesse sur l'axe à 0,28~$U_0$. Un rapport
+$\nu_t/\nu = 50$ en entrée, au lieu de 14,5, donne 0,889 et 0,26~$U_0$. Sans rotation, enfin, le même
+cône décolle à 326~mm et sa récupération tombe à 0,73 : la rotation de l'essai est bien ce qui tient
+la couche limite attachée.
+
+Le \ke{} est donc retenu pour les calculs 2D de l'aspirateur, en gardant à l'esprit ses deux limites :
+un cœur trop rapide et, comme on le verra, une couche limite trop résistante au décrochage.
+
+% =====================================================================================
+\section{Autour du rendement optimal}\label{sec-debit}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/debit.pdf}
+\caption{Autour du rendement optimal. (a) Récupération mesurée sur l'aspirateur complet
+\citep{susanresiga2006}. (b) Récupération pariétale calculée du cône seul, entre S1 et la fin du cône.
+(c) Vitesse axiale minimale sur l'axe du cône, rapportée à la vitesse débitante en S1 ; en tirets,
+l'état critique calculé.}
+\label{fig-debit}
+\end{figure}
+
+\subsection{Le cône seul}
+Entre $\varphi = 0,34$ et 0,41, l'énergie cinétique en S1 vaut 9,5 à 12,5\,\% de $gH$, dont 0,8 à
+1,6\,\% pour la seule rotation. Le cône en reconvertit 4,0 à 5,6\,\% de la chute en pression, avec des
+pertes presque nulles (moins de 0,1\,\% de $gH$), et en laisse 5,4 à 6,9\,\% au coude. Sa récupération
+pariétale culmine à $\chi_p = 0,524$ vers $\varphi = 0,35$ et décroît lentement au-delà, jusqu'à 0,484
+à $\varphi = 0,41$ (Fig.~\ref{fig-debit}). Le \sst{} donne les mêmes valeurs à 0,005 près : dans ce
+cône peu ouvert, l'écoulement reste attaché et les deux modèles s'accordent. Sans rotation, la
+récupération baisse de 0,021 et 0,013 à $\varphi = 0,37$ et 0,41 : la rotation plaque l'écoulement
+contre la paroi. À $\varphi = 0,34$, le calcul sans rotation ne converge pas et n'est pas retenu.
+
+\subsection{L'état critique et la zone morte}
+Au sens de \citet{benjamin1962}, un écoulement tourbillonnaire est surcritique quand aucune onde
+stationnaire axisymétrique de faible amplitude ne peut s'y maintenir, et sous-critique dans le cas
+contraire. L'analyse de stabilité du profil à trois tourbillons, faite comme celle de
+\citet{susanresiga2006}, situe l'état critique qui les sépare à $\varphi_c = 0,362$, contre 0,365
+publié. Quand le débit baisse sous $\varphi_c$, l'écoulement devient sous-critique et la vitesse sur
+l'axe du cône s'effondre (Fig.~\ref{fig-debit}c). Elle s'annule vers $\varphi = 0,35$ : une zone morte
+apparaît, qui atteint 1,5~$R$ de long à $\varphi = 0,34$.
+
+\subsection{D'où vient la chute de récupération ?}
+Sur l'aspirateur complet, la récupération mesurée culmine à $\chi = 0,748$ pour $\varphi = 0,3695$,
+puis tombe à 0,661 entre $\varphi = 0,371$ et 0,372. La perte de 0,087 vaut 1,0\,\% de la chute.
+\citet{susanresiga2006} notent qu'elle survient, à 1,3\,\% près, au débit de l'état critique ;
+\citet{mauri2004} la relient à un décollement de Werlé-Legendre dans le coude. Le cône seul ne présente
+rien de tel : sa récupération varie lentement et continûment sur toute la plage, y compris à la
+traversée de l'état critique. La chute naît donc en aval du cône, ce qui concilie les deux
+explications : l'état critique modifie le cœur de l'écoulement qui entre dans le coude, et c'est le
+coude qui décolle. Le coude équivalent axisymétrique ne permet pas de vérifier ce scénario : il
+faudrait la géométrie 3D du coude.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/carte.pdf}
+\caption{Récupération moyenne d'un cône de longueur $3\,R$ prolongé d'un tube droit, selon son
+demi-angle et le débit (\ke). Carrés : contrôle en \sst{} à sous-couche résolue.}
+\label{fig-carte}
+\end{figure}
+
+\subsection{Faut-il ouvrir le cône ?}
+Pour la conception, la question est de savoir jusqu'où ouvrir le cône. Des cônes de longueur $3\,R$, de
+demi-angle 3 à 15°, ont été calculés pour quatre débits (Fig.~\ref{fig-carte}) :
+\begin{itemize}
+\item à $\varphi = 0,37$ et 0,40, près de l'optimum, la récupération croît avec l'ouverture jusqu'à
+15° : elle suit l'augmentation du rapport d'aires ;
+\item juste sous l'état critique, à $\varphi = 0,355$, elle culmine à 10° (0,88), puis baisse à 0,82
+à 15° ;
+\item à $\varphi = 0,34$, elle culmine dès 8,5° (0,77), puis revient à 0,75 à partir de 12°.
+\end{itemize}
+Dans les deux derniers cas, une zone morte apparaît sur l'axe et s'allonge avec l'ouverture : à
+$\varphi = 0,34$, de 0,6~$R$ à 7° à 6,2~$R$ à 15°. La section utile du cône se réduit d'autant. Cette
+baisse relève du cœur de l'écoulement, pas du modèle de paroi.
+
+La hausse continue près de l'optimum appelle plus de prudence. Sans rotation, le \ke{} à lois de paroi
+ne prévoit aucun décollement, même à 15° : la récupération moyenne y atteint 0,92. Un contrôle en
+\sst{} à sous-couche résolue donne les mêmes valeurs à 0,006 près, sans rotation à 8,5, 12 et 15°
+comme à $\varphi = 0,37$ à 15° (Fig.~\ref{fig-carte}) ; il ne décolle que dans les derniers 5\,\% du
+cône, et seulement sans rotation. Les lois de paroi ne sont donc pas en cause : ce sont les deux
+modèles RANS qui manquent le décrochage. Sur des cônes un peu plus longs, à couche limite d'entrée mince, \citet{zaman1989} observent un décollement croissant dès
+20° d'angle total, soit 10° de demi-angle. Au-delà d'une dizaine de degrés, la partie haute de la
+carte est donc optimiste. La rotation retarde bien le décrochage des cônes très ouverts
+\citep{mcdonald1971}, mais ces calculs ne permettent pas de dire de combien.
+
+% =====================================================================================
+\section{Charge partielle et torche}\label{sec-torche}
+
+\subsection{Calcul axisymétrique}
+À $\varphi = 0,26$, l'eau quitte la roue avec une énergie cinétique de 11,6\,\% de $gH$, dont 5,0\,\% de
+rotation. Le calcul axisymétrique donne une zone de recirculation sur l'axe, qui s'étend sur 3,3~$R$
+depuis le moyeu. La roue laisse à l'aval $h_1 = 11,35\,\%$ de la chute : 3,8\,\% sont dissipés dans
+l'aspirateur et 7,6\,\% sortent du domaine sous forme d'énergie cinétique. Sur trois maillages
+(2\,544, 5\,182 et 10\,244 mailles), $h_1$ varie de moins de 0,02\,\% de $gH$ (GCI de 0,1\,\%) et la
+longueur de recirculation de 1\,\%. Le modèle de turbulence pèse davantage : $h_1$ vaut 11,35\,\% avec le
+\ke{}, 11,47\,\% avec le \sst{}, 11,69\,\% avec le réalisable et 12,21\,\% avec le RNG. La recirculation
+s'étend de 3,3 à 4,0~$R$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/ldv.pdf}
+\caption{Charge partielle, $\varphi = 0,26$ : vitesses moyennes axiale et tangentielle dans les sections
+S1 et S2. Mesures LDV et calcul axisymétrique publié (sans modèle de zone morte) d'après
+\citet{susanresiga2008} ; calcul 2D \ke{} et moyenne temporelle et azimutale du calcul 3D SST-SAS.}
+\label{fig-ldv}
+\end{figure*}
+
+Les profils calculés en S1 et S2 suivent les mesures LDV hors de l'axe (Fig.~\ref{fig-ldv}). Le calcul
+2D reproduit à peu près le calcul axisymétrique publié par \citet{susanresiga2008}, ce qui valide les
+conditions d'entrée reconstituées. Les deux présentent les mêmes défauts : un pic de vitesse axiale
+trop marqué vers $r = 0,55\,R$ en S1, et un retour d'eau sur l'axe ($-0,08\,\sqrt{2gH}$) que les mesures
+ne montrent pas (+0,02 en S1, +0,04 en S2). Les sondes fixes de l'essai voient en effet passer la
+torche : la moyenne temporelle mélange l'eau du cœur et celle qui l'entoure. Un modèle axisymétrique
+stationnaire ne peut pas reproduire ce mélange par un tourbillon en précession.
+
+\subsection{Calcul 3D : la torche}\label{sec-torche3d}
+Le calcul 3D SST-SAS développe une torche en quelques tours de roue (Fig.~\ref{fig-torche}). Elle
+naît au bout du moyeu et s'enroule en hélice autour de la zone morte, qui est conservée en moyenne. La
+vitesse axiale moyenne se rapproche des mesures (Fig.~\ref{fig-ldv}) : sur les deux sections, l'écart
+quadratique tombe de 7,0 à 5,1\,\% de $\sqrt{2gH}$. En S1, le palier à 0,22~$\sqrt{2gH}$ entre
+$r = 0,5$ et $0,9\,R$ est retrouvé. En S2, le retour d'eau sur l'axe est divisé par deux. La précession
+de la torche brasse le cœur, ce que le calcul axisymétrique ne peut pas faire. La vitesse tangentielle,
+en revanche, y perd un peu (3,7\,\% contre 2,5\,\%) : en S1, elle est trop forte vers $r = 0,3\,R$, car
+la torche calculée y tourne trop près de l'axe.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/torche3d.pdf}
+\caption{Charge partielle, calcul 3D SST-SAS. (a) Torche au dernier instant : isosurface de basse
+pression, vue de côté (roue en haut). (b) Vitesse axiale moyenne dans le plan méridien (trait gris :
+vitesse nulle), position du centre de la torche, en médiane et quartiles, et centre du tourbillon
+mesuré par PIV \citep{susanresiga2008}.}
+\label{fig-torche}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/pression.pdf}
+\caption{Charge partielle, calcul 3D SST-SAS : pression pariétale, rapportée à $\tfrac12\rho C_m^2$.
+(a) Quatre capteurs à 90°, au niveau bas ($z = 2,42\,R$), sur les 32 derniers tours. (b) Spectres des
+composantes tournante et synchrone, sur 56 tours. (c) Étendue des moyennes de phase : chaque trait noir correspond à
+un capteur de l'essai \citep{ciocan2007}, la barre bleue au calcul.}
+\label{fig-pression}
+\end{figure*}
+
+Le centre de la torche suit la trajectoire mesurée par PIV à 0,06~$R$ près en moyenne. Près de la roue,
+il passe trop près de l'axe : 0,25~$R$ au lieu de 0,34~$R$ à $z = 1,4\,R$. Les deux trajectoires se
+rejoignent vers $z = 1,8\,R$. Le calcul de \citet{ciocan2007} s'écartait lui aussi de 5\,\% du rayon, mais
+dans l'autre sens : son tourbillon passait plus près de la paroi.
+
+La précession se lit sur la phase de la composante tournante des pressions pariétales
+(Fig.~\ref{fig-pression}). Au niveau bas, sa pente donne 0,33~$n$, et la moyenne du spectre pondérée par
+l'énergie 0,34~$n$. L'essai donne 0,30~$n$, et le calcul de \citet{ciocan2007}, roue et aspirateur
+complets, 0,34~$n$.
+
+La torche calculée est bien moins régulière que celle de l'essai : elle respire. Tous les 15~tours de roue
+environ, l'hélice s'étire vers l'aval, se rompt sous la roue, puis se reforme (Fig.~\ref{fig-pression}a). En
+fin de cône, sa distance à l'axe oscille entre 0,7 et 0,3~$R$. Ce cycle, à 0,065~$n$, module la pression
+moyenne des quatre capteurs, et avec elle l'amplitude et la fréquence de la torche (corrélations de $-0,83$ et
+$-0,91$ au niveau bas). Le spectre de la composante tournante devient
+ainsi un peigne de raies espacées de 0,066~$n$ (Fig.~\ref{fig-pression}b), et la période de la torche fluctue
+de 30\,\%, contre 3\,\% dans l'essai \citep{ciocan2007}. Cette respiration est donc un défaut du calcul ; la
+section~\ref{sec-sens3d} en montre les conséquences.
+
+La respiration domine la composante synchrone (0,13 en valeur efficace au niveau bas). À la fréquence de la
+torche, cette composante reste faible : dans un aspirateur de révolution, une torche régulière ne produit pas
+de pression synchrone, et seul le coude la convertit en pulsation synchrone.
+
+L'amplitude moyenne est sous-estimée d'un facteur 2 à 3. Au niveau bas, le creux des moyennes de phase vaut
+$-0,39$ à $-0,49$ selon le capteur dans le calcul, contre $-0,79$ à $-1,31$ dans l'essai ; au niveau haut,
+$-0,17$ à $-0,19$ contre $-0,43$ à $-0,65$. \citet{ciocan2007} relèvent le même défaut dans deux calculs
+antérieurs d'autres aspirateurs, qui prévoyaient bien la fréquence. Deux causes se dégagent ici. La respiration
+affaiblit les moyennes : dans le quart du temps où la torche est la plus forte, les creux atteignent
+$-0,69$ à $-0,78$ au niveau bas, soit les deux tiers de ceux de l'essai. Au niveau haut s'ajoute l'erreur de trajectoire : un
+tourbillon ponctuel excentré dans un cylindre produit à la paroi une pression à peu près proportionnelle à
+son excentricité, et la trajectoire mesurée donnerait une amplitude environ 1,4~fois plus forte. Ces deux causes
+n'expliquent pas tout : une fois corrigées, il manquerait encore 30 à 40\,\% de l'amplitude. Le calcul ne
+reproduit pas non plus la dissymétrie entre capteurs, que crée le coude réel en aval.
+
+En moyenne, le calcul 3D laisse à l'aval $h_1 = 11,2\,\%$ de la chute, contre 11,35\,\% en 2D : la torche
+redistribue l'énergie dans le cône sans changer notablement le bilan moyen. Le
+tableau~\ref{tab-comparaison} résume la comparaison aux références.
+
+\begin{table}[t]
+\caption{Charge partielle, $\varphi = 0,26$ : comparaison aux mesures et au calcul roue-aspirateur de
+\citet{ciocan2007}. $C_p$ : minimum des moyennes de phase, du moins creusé au plus creusé des quatre
+capteurs ; écart moyen de la position du centre de la torche à la PIV.}\label{tab-comparaison}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Grandeur & Essai & Ciocan & Présent \\
+\midrule
+Fréquence & 0,30~$n$ & 0,34~$n$ & 0,33~$n$ \\
+Fluct. période & 3\,\% & -- & 30\,\% \\
+$C_p$ min., haut & $-0,43$/$-0,65$ & $-0,30$/$-0,58$ & $-0,17$/$-0,19$ \\
+$C_p$ min., bas & $-0,79$/$-1,31$ & $-0,57$/$-1,17$ & $-0,39$/$-0,49$ \\
+Écart à la PIV & -- & 0,05~$R$ & 0,06~$R$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Robustesse de la torche calculée}\label{sec-sens3d}
+
+\begin{table*}[t]
+\caption{Calculs 3D à $\varphi = 0,26$, avec le \sst{}-SAS sauf mention contraire. Fréquence : pente de la phase, aux
+niveaux haut ($z = 1,50\,R$) et bas ($z = 2,42\,R$). Amplitude : moyenne temporelle de la composante tournante de la
+pression pariétale, en $C_p$, et étendue au niveau bas sur des fenêtres glissantes de 14~tours. $C_p$ min. : creux le plus
+profond des moyennes de phase. $h_1$ en \% de $gH$. LDV : écart quadratique de la vitesse axiale moyenne en S1 et S2, en
+\% de $\sqrt{2gH}$. PIV : écart moyen de la position de la torche.}\label{tab-sens3d}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccccccc@{}}
+\toprule
+& Mailles & Pas de & Tours & Fréq. & \multicolumn{3}{c}{Amplitude tournante} & $C_p$ min. & $h_1$ & LDV & PIV \\
+\cmidrule(lr){6-8}
+Calcul & ($10^3$) & temps & & ($n$) & haut & bas & étendue & bas & (\%) & (\%) & ($R$) \\
+\midrule
+Référence & 195 & 6° & 56 & 0,36/0,33 & 0,17 & 0,27 & 0,22--0,33 & $-0,49$ & 11,2 & 5,1 & 0,06 \\
+Référence, prolongée & 195 & 6° & 24 & 0,32/0,36 & 0,16 & 0,24 & 0,24--0,27 & $-0,47$ & 11,2 & 5,4 & 0,05 \\
+Maillage fin & 389 & 6° & 36 & 0,33/0,30 & 0,19 & 0,32 & 0,26--0,40 & $-0,50$ & 11,4 & 4,8 & 0,05 \\
+Deux boucles PIMPLE & 195 & 6° & 24 & 0,65/0,63 & 0,06 & 0,05 & 0,04--0,06 & $-0,10$ & 10,5 & 5,1 & 0,05 \\
+Pas de 3° & 195 & 3° & 36 & 0,40/0,35 & 0,07 & 0,11 & 0,02--0,23 & $-0,28$ & 10,7 & 5,3 & 0,05 \\
+Pas de 3°, second départ & 195 & 3° & 24 & 0,58/0,54 & 0,07 & 0,07 & 0,03--0,11 & $-0,18$ & 10,6 & 5,4 & 0,03 \\
+Pas de 3°, maillage fin & 389 & 3° & 54 & 0,33/0,33 & 0,14 & 0,26 & 0,22--0,32 & $-0,40$ & 11,2 & 5,7 & 0,03 \\
+Pas de 3°, DES & 195 & 3° & 24 & 0,31/0,23 & 0,04 & 0,04 & 0,02--0,05 & $-0,09$ & 10,5 & 4,4 & 0,07 \\
+Retour au pas de 6° & 195 & 6° & 24 & 0,53/0,47 & 0,06 & 0,06 & 0,05--0,06 & $-0,12$ & 10,6 & 4,9 & 0,09 \\
+\sst{} sans SAS & 195 & 6° & 18 & 0,61/0,49 & 0,06 & 0,09 & 0,09 & $-0,13$ & 10,9 & 6,4 & 0,08 \\
+\midrule
+Jet de 4\,\% & 195 & 6° & 18 & 0,28/0,28 & 0,19 & 0,37 & 0,35--0,37 & $-0,52$ & 11,2 & -- & -- \\
+Jet de 6\,\% & 195 & 6° & 36 & 0,30/0,28 & 0,05 & 0,14 & 0,12--0,17 & $-0,20$ & 10,8 & -- & -- \\
+Jet de 8\,\% & 195 & 6° & 18 & 0,23/0,23 & 0,027 & 0,037 & 0,034--0,041 & $-0,04$ & 9,6 & -- & -- \\
+\midrule
+Essai & & & & 0,30 & & & & $-1,31$ & & & \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/chronologie.pdf}
+\caption{Charge partielle : amplitude de la torche au cours du temps, pour le calcul de référence et les calculs
+de contrôle, chacun placé à son instant de départ. Cinq calculs partent du même état, au tour~68, dont la référence
+prolongée telle quelle. Moyenne glissante sur 2~tours.}
+\label{fig-chronologie}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/etats_iso.pdf}
+\caption{Cœur de basse pression sous la roue au dernier instant des calculs sans jet, même isosurface que
+Fig.~\ref{fig-jetiso}. Selon le calcul, la torche s'enroule jusqu'en fin de cône, ou se referme et laisse en aval un
+tourbillon droit.}
+\label{fig-etats}
+\end{figure*}
+
+Les calculs de contrôle prennent la suite du calcul de référence (tableau~\ref{tab-sens3d}). La respiration de la
+torche impose une règle de lecture : d'une fenêtre de 14~tours à l'autre, l'amplitude du calcul de référence varie
+déjà de 0,22 à 0,33 au niveau bas. Un écart plus petit entre deux calculs ne prouve rien.
+\begin{itemize}
+\item \emph{Modèle.} Sans le terme SAS, le \sst{} instationnaire amortit la torche établie. Dans le cône, sa
+viscosité turbulente est environ dix fois plus forte (6\,000~$\nu$ contre 600~$\nu$), et il ne résout plus que
+40\,\% de l'énergie des fluctuations, contre 93\,\% avec ce terme. L'amplitude de la torche est divisée
+par~3, sa fréquence n'est plus celle de l'essai et les profils moyens reviennent vers ceux du calcul
+axisymétrique. \citet{foroutan2014a} faisaient le même constat sur cet aspirateur : leurs modèles
+URANS donnent un écoulement stationnaire, et il faut un modèle hybride pour faire apparaître la torche.
+\item \emph{Maillage.} Au pas de 6°, deux fois plus de mailles changent peu la torche. L'amplitude au niveau bas gagne
+20\,\% (0,32 contre 0,27), à la limite de cette dispersion ; la trajectoire, $h_1$ et l'écart à la LDV ne bougent
+guère. La torche respire encore, mais un peu moins : sa période fluctue de 20\,\% au lieu de 30\,\%.
+\item \emph{Intégration en temps.} Sur le maillage de référence, la torche ne survit pas à une intégration plus
+précise. Avec un pas de 3°, elle suit d'abord celle de la référence, mais à un creux elle ne se reforme pas
+(Fig.~\ref{fig-chronologie}). L'hélice se referme sous le moyeu, et le tourbillon continue en aval tout droit sur
+l'axe (Fig.~\ref{fig-etats}) : l'amplitude au niveau bas tombe à 0,01. Un second calcul, parti d'un autre instant,
+finit de la même façon. Un DES aussi, et plus tôt, alors qu'il résout davantage de turbulence (viscosité turbulente
+de 180~$\nu$). Même au pas de 6°, deux boucles PIMPLE par pas suffisent à l'éteindre, alors que la référence,
+prolongée telle quelle depuis le même instant, garde la sienne. Or, avec une seule boucle, chaque pas transporte la
+vitesse avec le flux du pas précédent : c'est cette erreur qui entretient la torche de la référence.
+\end{itemize}
+
+L'état éteint est stable. Repris avec le pas de 6°, il ne redonne en 30~tours qu'une hélice courte et serrée : au
+niveau bas, l'amplitude reste 5~fois plus faible que celle de la référence. Le calcul a donc deux solutions
+possibles, ce qui est courant pour un écoulement tourbillonnaire \citep{shtern1999}. L'extinction n'est pas un retour
+au RANS : la viscosité turbulente n'augmente pas (300 à 700~$\nu$, contre 600~$\nu$). L'essai départage les deux
+états. Sa torche ne s'éteint jamais. Les profils moyens tranchent moins nettement : la vitesse axiale ne distingue pas
+les deux états (tableau~\ref{tab-sens3d}), mais la vitesse tangentielle mesurée est plus proche des calculs où la
+torche tient (3,3 à 3,7\,\% d'écart) que de ceux où elle s'éteint (4,8 à 6,8\,\%).
+
+Le maillage fin lève cette fragilité. Au pas de 3°, la torche y tient pendant les 60~tours calculés, et se reforme
+même après un creux sous 0,1. Ce calcul, le plus précis de l'étude, confirme la référence : la fréquence vaut
+0,33~$n$, l'amplitude au niveau bas 0,26 contre 0,27, $h_1$ 11,2\,\% de la chute, et la trajectoire passe à 0,03~$R$
+des mesures. Les résultats de la section~\ref{sec-torche3d} ne sont donc pas dus à cette erreur, mais le maillage de
+référence est tout juste assez fin pour garder une torche. Les défauts demeurent aussi : la période fluctue encore de
+30\,\%, et les pulsations restent environ trois fois trop faibles. Même au plus fort du cycle, les creux du niveau bas
+n'atteignent que la moitié de ceux de l'essai. Ces défauts ne viennent donc ni du pas de temps ni, à cette finesse, du
+maillage ; restent le modèle, la géométrie simplifiée et l'entrée stationnaire.
+
+Deux règles en découlent pour ce type de calcul. La première est de contrôler le pas de temps, et pas seulement le
+maillage : cette sensibilité est souvent négligée, faute de temps de calcul \citep{decaix2021}. La seconde est de
+prolonger ce contrôle sur une trentaine de tours. Arrêté à 20~tours, le calcul au pas de 3° semblait sain : son
+amplitude, 0,23, restait dans la dispersion de la référence.
+
+Le limiteur en défaut sur le diffuseur (section~\ref{sec-limiteur}) pourrait fausser ces calculs, qui
+reposent sur le même \sst{} à lois de paroi. Il n'y provoque pas de décollement : le long du cône, la vitesse
+axiale près de la paroi reste positive à tout instant, sur les deux maillages.
+
+% =====================================================================================
+\section{Jet axial par le moyeu}\label{sec-jet}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/jet.pdf}
+\caption{Jet axial par le moyeu, calculs axisymétriques à $\varphi = 0,26$, pour deux rayons de buse.
+(a) Charge en sortie de roue $h_1$. (b) Longueur de la recirculation sur l'axe. (c) Charge totale
+exigée à la buse ; en gris, pression pariétale disponible en fin de cône. (d) Gain net de rendement,
+jet pompé depuis l'aval par une pompe idéale (trait plein) ou prélevé en amont de la roue (pointillés) ;
+avec la buse étroite pompée, le gain tombe à $-15$ et $-29$ points à 10 et 12\,\%.}
+\label{fig-jet}
+\end{figure*}
+
+\subsection{Principe}
+Puisque la torche s'enroule autour de la zone morte, la supprimer revient à remplir le cœur.
+Par des calculs axisymétriques, \citet{susanresiga2006b} ont montré qu'un faible jet d'eau injecté sur
+l'axe, à l'entrée d'un diffuseur, supprime l'éclatement du tourbillon et l'instationnarité qui
+l'accompagne. Dans une turbine, ce jet peut sortir du bout du moyeu de la roue.
+Des essais ont confirmé que le jet atténue les pulsations \citep{bosioc2012}, et des calculs en ont
+cherché le réglage optimal \citep{foroutan2014b,jafarzadeh2021,li2026}. Le jet a un coût : son eau doit venir
+de quelque part. Si elle est prélevée en amont de la roue, elle ne produit rien. Si elle est pompée, la
+pompe consomme de l'énergie. Le bilan net n'est pas évident.
+
+Deux buses sont comparées, au bout du moyeu : une buse large, de rayon $0,170\,R$, qui couvre tout le
+bout du moyeu, et une buse étroite, de rayon $0,120\,R$. Le débit du jet varie de 2 à 12\,\% du débit
+de la roue $Q$.
+
+\subsection{Effet sur l'écoulement}
+Un jet de 2 ou 3\,\% aggrave légèrement les choses : il se dissipe dans la zone morte sans la remplir, et
+$h_1$ monte de 11,35 à 12,2\,\% de la chute (Fig.~\ref{fig-jet}). Au-delà, le jet traverse la zone morte
+et la supprime. Le seuil, où la vitesse cesse d'être négative sur l'axe, se situe à 4,6\,\% du débit avec la
+buse large et à 3,8\,\% avec la buse étroite : une section de buse deux fois plus petite n'abaisse le débit
+nécessaire que d'un cinquième. La charge en sortie de roue baisse alors, de 1,1 à 3,1\,\% de la chute avec
+la buse large (6 à 12\,\%), et jusqu'à 5,0\,\% avec la buse étroite.
+
+\subsection{Bilan énergétique}
+La buse se trouve au centre du tourbillon, là où la pression est la plus basse. Jusqu'à 4\,\% de débit
+avec la buse large, le jet est presque aspiré : la charge exigée reste inférieure à 0,5\,\% de $gH$.
+Au-delà, elle croît comme le carré de la vitesse du jet : 5\,\% de $gH$ à 5\,\%, 12\,\% à 6\,\%, 30\,\% à
+8\,\%, et jusqu'à 2,9~$gH$ pour la buse étroite à 12\,\%. Trois modes d'alimentation sont envisageables :
+\begin{itemize}
+\item \emph{prise en amont de la roue} : l'eau du jet contourne la roue. Avec le rendement mesuré de
+83,5\,\% à ce débit, le gain net vaut $(\Delta h_1 - x\,\eta)/(1 + x)$, où $x$ est la fraction de débit
+du jet. Il est négatif dans tous les cas, de $-2$ à $-6$~points de rendement ;
+\item \emph{pompage depuis l'aval} : l'eau est reprise dans le canal de fuite. Même avec une pompe
+idéale, le gain net plafonne à $+0,4$~point (buse large, 6\,\%) ; avec un rendement de pompe de 70\,\%,
+il tombe à $+0,06$~point ;
+\item \emph{prise passive à la paroi du cône}, où la pression a remonté : elle n'offre que 1 à 5\,\% de
+$gH$. Avec la buse large, elle alimente un jet de 4,3\,\% au plus, juste sous le seuil. Les essais de
+\citet{tanasa2013} butent sur le même obstacle : leur prise passive fournit un jet de 10\,\% du débit quand il
+en faut 12\,\%, et des éjecteurs apportent le reste.
+\end{itemize}
+La buse large est la plus économe : à débit égal, elle injecte plus lentement, ce qui rejoint
+l'optimum de \citet{jafarzadeh2021}, un jet large et lent. Aucune configuration ne gagne en rendement.
+Le jet n'est rentable que s'il évite autre chose : des pulsations qui limitent la plage de
+fonctionnement, ou une fatigue de la machine.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/jet_iso.pdf}
+\caption{Cœur de basse pression sous la roue au dernier instant des calculs 3D, sans jet et pour trois
+débits de jet ($\varphi = 0,26$, buse large). À 6\,\%, la torche est éteinte à cet instant, mais elle revient par
+intermittence. Même isosurface partout, où la pression est inférieure de
+$1,1 \times \tfrac12\rho C_m^2$ à celle de la sortie ; roue en haut.}
+\label{fig-jetiso}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/jet3d.pdf}
+\caption{Jet axial par le moyeu, calculs 3D SST-SAS à $\varphi = 0,26$, buse large. (a) Vitesse axiale
+moyenne sur l'axe. (b) Spectre de la composante tournante de la pression pariétale, à $z = 2,42\,R$.
+(c) Amplitude moyenne de cette composante, aux deux niveaux de mesure. (d) Charge en sortie de roue
+$h_1$ ; barres : demi-étendue des moyennes sur quatre blocs ; en gris, calculs axisymétriques.}
+\label{fig-jet3d}
+\end{figure*}
+
+\subsection{Effet sur la torche}
+Trois calculs 3D reprennent la torche établie et ouvrent la buse large, à 4, 6 et 8\,\% du débit
+(Fig.~\ref{fig-jetiso} et \ref{fig-jet3d}). Ils gardent le maillage et le pas de temps de la référence, avec lesquels
+la torche tient sans jet (section~\ref{sec-sens3d}). Leurs statistiques portent sur 18~tours de roue (36 pour le jet
+de 6\,\%), après 6~tours de transitoire.
+\begin{itemize}
+\item \emph{À 8\,\%}, la torche disparaît en un tour et demi de roue et ne se reforme pas. Le jet traverse tout
+le cône : la vitesse sur l'axe reste supérieure à 0,47~$\sqrt{2gH}$. L'amplitude de la composante tournante est
+divisée par 6 au niveau haut et par 7 au niveau bas, celle de la composante synchrone par 9 à 10. Au niveau bas,
+le creux des moyennes de phase passe de $C_p = -0,49$ à $-0,04$.
+\item \emph{À 6\,\%}, la torche est affaiblie, pas supprimée. L'amplitude tournante est divisée par 3,6 au
+niveau haut, mais par 2 seulement au niveau bas, où la torche revient par intermittence. La vitesse moyenne sur
+l'axe y est positive, mais l'eau y remonte encore jusqu'à 30\,\% du temps.
+\item \emph{À 4\,\%}, la torche ne faiblit pas. Au niveau bas, elle se renforce même : son amplitude passe de
+0,27 à 0,37 et son spectre se resserre en un seul pic, à 0,28~$n$. Le jet s'épuise trop tôt : la vitesse sur
+l'axe s'annule à $z \approx 1,8\,R$, et une zone morte se reforme juste en dessous, où la torche s'enroule comme
+avant.
+\end{itemize}
+Supprimer la torche demande donc 6 à 8\,\% du débit, alors que le calcul axisymétrique place le seuil à
+4,6\,\% pour la même buse. La torche, qu'il ignore, brasse le jet et l'épuise plus vite : à 6\,\% de débit et
+$z = 2,4\,R$, la vitesse sur l'axe vaut 0,22~$\sqrt{2gH}$ en 3D, contre 0,37 en axisymétrique. Un jet
+dimensionné par un calcul axisymétrique serait trop faible. À 70\,\% du débit optimal, comme ici,
+\citet{foroutan2014b} n'obtenaient qu'une baisse d'un tiers des fluctuations, avec un jet de quelques pour cent.
+
+Le bilan énergétique reste défavorable. À 6\,\%, le petit gain qu'annonçait le calcul axisymétrique ($+0,4$~point
+avec une pompe idéale) devient une perte de 0,4~point. À 8\,\%, la charge en sortie de roue baisse de 11,2 à
+9,6\,\% de la chute, un peu moins qu'en axisymétrique (9,2\,\%), et la buse exige presque la même charge, 29\,\%
+de $gH$. Le gain net vaut $-0,7$~point de rendement avec une pompe idéale, et $-1,7$~point avec une pompe de
+rendement 70\,\%. C'est le prix à payer, dans ce modèle, pour supprimer la torche.
+
+% =====================================================================================
+\section{Limites et perspectives}\label{sec-limites}
+
+\begin{table*}[t]
+\caption{Limites de l'étude, conséquences et pistes d'amélioration.}\label{tab-limites}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}YY@{}}
+\toprule
+Limite & Conséquence & Piste d'amélioration \\
+\midrule
+Coude remplacé par un conduit de révolution & ni décollement de Werlé-Legendre, ni dissymétrie entre
+capteurs, ni conversion de la torche en pulsation synchrone & géométrie 3D du coude et du diffuseur \\
+Roue absente, entrée stationnaire et de révolution & pas d'interaction roue-aspirateur ; profils
+d'entrée reconstitués (direction méridienne supposée) & calcul couplé roue-aspirateur, au moins un
+canal en rotation \\
+Modèles à deux équations en 2D & cœur trop rapide ; décrochage non prévu dans les cônes très
+ouverts, même avec la sous-couche résolue & modèle à tensions de Reynolds avec correction de courbure,
+ou calcul qui résout les grandes échelles \\
+\sst{} à lois de paroi & décollement intempestif dans le diffuseur de validation & sous-couche résolue \\
+3D sur 195\,000 à 389\,000 mailles & amplitudes moyennes sous-estimées d'un facteur 2 à 3,5 ; torche qui respire,
+ce que l'essai ne montre pas, et qui s'éteint sur le maillage de référence si l'intégration en temps est plus précise
+& coude réel, au moins 400\,000 mailles et un pas de 3°, une centaine de tours \\
+Cavitation non modélisée & torche sans vapeur, conforme à l'essai sans cavitation ; pas de
+résonance hydroacoustique & modèle diphasique et circuit hydraulique \\
+Jet : trois débits en 3D, une seule buse, pas de coude & débit nécessaire situé seulement entre 6 et
+8\,\% ; action du jet dans le coude inconnue & débits intermédiaires, buse dimensionnée, coude réel \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Le tableau~\ref{tab-limites} rassemble les limites de l'étude. Les plus lourdes tiennent à la
+géométrie. Le coude réel décide de la chute de récupération près de l'optimum, et de la transmission
+des pulsations de la torche au circuit hydraulique. Il manque ici, comme la roue. La validation montre
+aussi qu'un modèle à deux équations ne suffit pas partout : le \ke{} décrit bien un cône attaché, mais
+ni le cœur décéléré, ni le décrochage d'un cône trop ouvert. Le calcul 3D, enfin, retrouve la
+fréquence et la position de la torche, mais ni son intensité, ni sa régularité.
+
+% =====================================================================================
+\section{Conclusion}
+Le calcul répond aux quatre questions posées :
+\begin{enumerate}
+\item sur le diffuseur conique tourbillonnaire ERCOFTAC, le \ke{} standard retrouve la récupération
+mesurée à 0,005 près. Le \sst{} à lois de paroi décolle à tort : son limiteur de viscosité s'enclenche dans
+la maille de paroi, où le gradient de vitesse est surestimé. La mise en garde est utile, car ce réglage est
+courant ;
+\item autour du rendement optimal, le cône récupère 4 à 5,6\,\% de la chute, sans chute brutale. La chute
+mesurée de 1\,\% de la chute à $\varphi \approx 0,372$ vient donc du coude ; la zone morte du cône
+apparaît, elle, sous l'état critique de Benjamin ;
+\item à charge partielle, un calcul 3D SST-SAS de 195\,000 mailles, fait sur un ordinateur portable, donne une
+torche dont la fréquence est à 11\,\% de la mesure et la position à 6\,\% du rayon. Il rapproche la vitesse axiale
+moyenne des mesures, mais sous-estime d'un facteur 2 à 3 les pulsations pariétales. Sur ce maillage, une intégration
+en temps plus précise éteint la torche ; avec deux fois plus de mailles, elle tient et confirme ces résultats. Contrôler
+seulement le maillage, ou s'arrêter à 20~tours, n'aurait rien révélé ;
+\item un jet axial de 8\,\% du débit supprime la torche et divise les pulsations par 6 à 7 ; à 6\,\%, il ne fait que
+l'affaiblir, alors qu'un calcul axisymétrique place le seuil à 4,6\,\%. Il réduit de 1,6\,\% de la chute l'énergie
+que laisse la roue, mais la charge qu'il exige consomme ce gain. Il n'améliore donc pas le rendement, et doit se
+justifier par la réduction des pulsations.
+\end{enumerate}
+
+\section*{Reproductibilité}
+Tous les résultats se reproduisent avec OpenFOAM~13 et Python~3 (NumPy, SciPy, Matplotlib, PyVista),
+sous WSL2, sur un ordinateur portable à 8 cœurs. Les 111~calculs ont pris environ 90~heures de processeur, dont 75
+pour la 3D. Les données de référence numérisées sont dans
+\code{donnees/reference/}, avec leur source ; le script \code{ercoftac60.sh}, dans le même dossier,
+télécharge les mesures ERCOFTAC. Un piège est à connaître : dans OpenFOAM~13, le \sst{} lit ses
+coefficients directement dans le bloc \code{RAS}, et ignore sans avertir un bloc \code{kOmegaSSTCoeffs}.
+Les scripts sont décrits dans le tableau~\ref{tab-fichiers} ; un lot de calculs se lance et se dépouille
+ainsi :\par
+{\footnotesize
+\begin{verbatim}
+python3 outils/campagne.py validation --coeurs 1
+python3 outils/validation.py
+python3 outils/campagne.py debit --coeurs 1
+python3 outils/exploitation.py debit
+python3 outils/campagne.py torche --coeurs 4
+python3 outils/torche.py T_SAS
+python3 outils/analyse3d.py respiration
+python3 outils/figures.py
+\end{verbatim}
+}
+
+\begin{table}[t]
+\caption{Scripts de l'étude (dossier \code{outils/}) et gabarits de calcul.}\label{tab-fichiers}
+\small
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
+\toprule
+Fichier & Rôle \\
+\midrule
+\code{maillage.py} & maillages 2D et 3D (diffuseur, cônes, aspirateur), écriture du \code{polyMesh} \\
+\code{entrees.py} & conditions d'entrée tirées des mesures publiées \\
+\code{cas.py} & création et lancement des calculs \\
+\code{foam.py} & lecture des champs et des journaux OpenFOAM \\
+\code{campagne.py} & liste des calculs et ordonnanceur à budget de cœurs \\
+\code{validation.py} & écarts aux mesures ERCOFTAC, GCI, action du limiteur du SST \\
+\code{iteration.py} & erreur d'itération des calculs 2D stationnaires \\
+\code{criticite.py} & état critique de Benjamin du profil à trois tourbillons \\
+\code{exploitation.py} & bilans des calculs 2D (cônes, aspirateur, jets) \\
+\code{torche.py} & signaux, spectres, moyennes de phase et profils des calculs 3D \\
+\code{analyse3d.py} & écarts à la LDV et à la PIV, respiration, turbulence résolue, bilan des jets 3D \\
+\code{figures.py}, \code{style.py} & figures de l'article, style commun \\
+\code{animation.py} & animations de la torche (GIF et vidéo) \\
+\code{modele/} & gabarits OpenFOAM des cas stationnaires et instationnaires \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================================
+\begin{thebibliography}{99}
+
+\bibitem[Armfield et al.(1990)]{armfield1990}
+Armfield, S.W., Cho, N.-H. et Fletcher, C.A.J. (1990). Prediction of turbulence quantities for
+swirling flow in conical diffusers. \textit{AIAA Journal}, 28(3), 453--460.
+
+\bibitem[Benjamin(1962)]{benjamin1962}
+Benjamin, T.B. (1962). Theory of the vortex breakdown phenomenon. \textit{Journal of Fluid Mechanics},
+14(4), 593--629.
+
+\bibitem[Bosioc et al.(2012)]{bosioc2012}
+Bosioc, A.I., Susan-Resiga, R., Muntean, S. et Tanasa, C. (2012). Unsteady pressure analysis of a
+swirling flow with vortex rope and axial water injection in a discharge cone. \textit{Journal of Fluids
+Engineering}, 134(8), 081104.
+
+\bibitem[Bounous(2008)]{bounous2008}
+Bounous, O. (2008). \textit{Studies of the ERCOFTAC Conical Diffuser with OpenFOAM}. Research report
+\mbox{\NoAutoSpacing 2008:05}, Chalmers University of Technology, Göteborg.
+
+\bibitem[Celik et al.(2008)]{celik2008}
+Celik, I.B., Ghia, U., Roache, P.J., Freitas, C.J., Coleman, H. et Raad, P.E. (2008). Procedure for
+estimation and reporting of uncertainty due to discretization in CFD applications. \textit{Journal of
+Fluids Engineering}, 130(7), 078001.
+
+\bibitem[Ciocan et al.(2007)]{ciocan2007}
+Ciocan, G.D., Iliescu, M.S., Vu, T.C., Nennemann, B. et Avellan, F. (2007). Experimental study and
+numerical simulation of the FLINDT draft tube rotating vortex. \textit{Journal of Fluids Engineering},
+129(2), 146--158.
+
+\bibitem[Clausen et al.(1993)]{clausen1993}
+Clausen, P.D., Koh, S.G. et Wood, D.H. (1993). Measurements of a swirling turbulent boundary layer
+developing in a conical diffuser. \textit{Experimental Thermal and Fluid Science}, 6(1), 39--48.
+
+\bibitem[Decaix et al.(2021)]{decaix2021}
+Decaix, J., Müller, A., Favrel, A., Avellan, F. et Münch-Alligné, C. (2021). Investigation of the time
+resolution set up used to compute the full load vortex rope in a Francis turbine. \textit{Applied Sciences},
+11(3), 1168.
+
+\bibitem[ERCOFTAC(s.d.)]{ercoftac60}
+ERCOFTAC. \textit{Classic Collection Database, case 60: swirling boundary layer in conical diffuser}.
+\url{http://cfd.mace.manchester.ac.uk/ercoftac/doku.php?id=cases:case060}.
+
+\bibitem[Favrel et al.(2015)]{favrel2015}
+Favrel, A., Müller, A., Landry, C., Yamamoto, K. et Avellan, F. (2015). Study of the vortex-induced
+pressure excitation source in a Francis turbine draft tube by particle image velocimetry.
+\textit{Experiments in Fluids}, 56(12), 215.
+
+\bibitem[Foroutan et Yavuzkurt(2014a)]{foroutan2014a}
+Foroutan, H. et Yavuzkurt, S. (2014a). Flow in the simplified draft tube of a Francis turbine operating
+at partial load --- Part I: simulation of the vortex rope. \textit{Journal of Applied Mechanics}, 81(6),
+061010.
+
+\bibitem[Foroutan et Yavuzkurt(2014b)]{foroutan2014b}
+Foroutan, H. et Yavuzkurt, S. (2014b). Flow in the simplified draft tube of a Francis turbine operating
+at partial load --- Part II: control of the vortex rope. \textit{Journal of Applied Mechanics}, 81(6),
+061011.
+
+\bibitem[Greenshields(2025)]{greenshields2025}
+Greenshields, C. (2025). \textit{OpenFOAM v13 User Guide}. The OpenFOAM Foundation.
+\url{https://doc.cfd.direct/openfoam/user-guide-v13}.
+
+\bibitem[Iov\u{a}nel et al.(2020)]{iovanel2020}
+Iov\u{a}nel, R.G., Dunca, G., Bucur, D.M. et Cervantes, M.J. (2020). Numerical simulation of the flow in a
+Kaplan turbine model during transient operation from the best efficiency point to part load.
+\textit{Energies}, 13(12), 3129.
+
+\bibitem[Jafarzadeh Juposhti et al.(2021)]{jafarzadeh2021}
+Jafarzadeh Juposhti, H., Maddahian, R. et Cervantes, M.J. (2021). Optimization of axial water injection
+to mitigate the rotating vortex rope in a Francis turbine. \textit{Renewable Energy}, 175, 214--231.
+
+\bibitem[Launder et Spalding(1974)]{launder1974}
+Launder, B.E. et Spalding, D.B. (1974). The numerical computation of turbulent flows. \textit{Computer
+Methods in Applied Mechanics and Engineering}, 3(2), 269--289.
+
+\bibitem[Launder et al.(1975)]{launder1975}
+Launder, B.E., Reece, G.J. et Rodi, W. (1975). Progress in the development of a Reynolds-stress
+turbulence closure. \textit{Journal of Fluid Mechanics}, 68(3), 537--566.
+
+\bibitem[Li et al.(2026)]{li2026}
+Li, P., Zhou, J., Wang, Y., Qian, H. et Xiang, C. (2026). Energy dissipation mechanism of draft tube vortex
+rope suppression by self-driven jets from the discharge cone. \textit{Water}, 18(21), 2736.
+
+\bibitem[Mauri et al.(2004)]{mauri2004}
+Mauri, S., Kueny, J.-L. et Avellan, F. (2004). Werlé--Legendre separation in a hydraulic machine draft
+tube. \textit{Journal of Fluids Engineering}, 126(6), 976--980.
+
+\bibitem[McDonald et al.(1971)]{mcdonald1971}
+McDonald, A.T., Fox, R.W. et Van Dewoestine, R.V. (1971). Effects of swirling inlet flow on pressure
+recovery in conical diffusers. \textit{AIAA Journal}, 9(10), 2014--2018.
+
+\bibitem[Menter(1994)]{menter1994}
+Menter, F.R. (1994). Two-equation eddy-viscosity turbulence models for engineering applications.
+\textit{AIAA Journal}, 32(8), 1598--1605.
+
+\bibitem[Menter et al.(2003)]{menter2003}
+Menter, F.R., Kuntz, M. et Langtry, R. (2003). Ten years of industrial experience with the SST turbulence
+model. \textit{Turbulence, Heat and Mass Transfer 4}, Begell House, 625--632.
+
+\bibitem[Menter et Egorov(2010)]{menter2010}
+Menter, F.R. et Egorov, Y. (2010). The scale-adaptive simulation method for unsteady turbulent flow
+predictions. Part 1: theory and model description. \textit{Flow, Turbulence and Combustion}, 85(1),
+113--138.
+
+\bibitem[Nilsson et al.(2008)]{nilsson2008}
+Nilsson, H., Page, M., Beaudoin, M., Gschaider, B. et Jasak, H. (2008). The OpenFOAM turbomachinery
+working group, and conclusions from the turbomachinery session of the third OpenFOAM workshop.
+\textit{24th IAHR Symposium on Hydraulic Machinery and Systems}, Foz do Iguassu.
+
+\bibitem[OpenCFD(2010)]{opencfd2010}
+OpenCFD (2010). \textit{Corrected missing sqrt(2) in kOmegaSST models}. Correctif du 12~novembre 2010,
+dépôt OpenFOAM-1.7.x. \url{https://github.com/OpenCFD/OpenFOAM-1.7.x/commit/b7ffdd037}.
+
+\bibitem[RTE(2025)]{rte2025}
+RTE (2025). \textit{Bilan électrique 2024 : principaux résultats}. Réseau de transport d'électricité.
+\url{https://assets.rte-france.com/analyse-et-donnees/2025-09/BE2024%20-%20Principaux%20R%C3%A9sultats.pdf}.
+
+\bibitem[Shih et al.(1995)]{shih1995}
+Shih, T.-H., Liou, W.W., Shabbir, A., Yang, Z. et Zhu, J. (1995). A new k-$\varepsilon$ eddy viscosity
+model for high Reynolds number turbulent flows. \textit{Computers \& Fluids}, 24(3), 227--238.
+
+\bibitem[Shtern et Hussain(1999)]{shtern1999}
+Shtern, V. et Hussain, F. (1999). Collapse, symmetry breaking, and hysteresis in swirling flows.
+\textit{Annual Review of Fluid Mechanics}, 31, 537--566.
+
+\bibitem[Spalding(1961)]{spalding1961}
+Spalding, D.B. (1961). A single formula for the \og law of the wall\fg{}. \textit{Journal of Applied
+Mechanics}, 28(3), 455--458.
+
+\bibitem[Speziale et al.(1991)]{speziale1991}
+Speziale, C.G., Sarkar, S. et Gatski, T.B. (1991). Modelling the pressure--strain correlation of
+turbulence: an invariant dynamical systems approach. \textit{Journal of Fluid Mechanics}, 227,
+245--272.
+
+\bibitem[Susan-Resiga et al.(2006a)]{susanresiga2006}
+Susan-Resiga, R., Ciocan, G.D., Anton, I. et Avellan, F. (2006a). Analysis of the swirling flow
+downstream a Francis turbine runner. \textit{Journal of Fluids Engineering}, 128(1), 177--189.
+
+\bibitem[Susan-Resiga et al.(2006b)]{susanresiga2006b}
+Susan-Resiga, R., Ciocan, G.D., Muntean, S., Anton, I. et Avellan, F. (2006b). Numerical simulation and
+analysis of swirling flow in the draft tube cone of a Francis turbine. \textit{Proceedings of the 23rd
+IAHR Symposium on Hydraulic Machinery and Systems}, Yokohama, vol.~1, 1--13.
+
+\bibitem[Susan-Resiga et al.(2008)]{susanresiga2008}
+Susan-Resiga, R., Muntean, S., Stein, P. et Avellan, F. (2008). Axisymmetric swirling flow simulation
+of the draft tube vortex in Francis turbines at partial discharge. \textit{24th IAHR Symposium on
+Hydraulic Machinery and Systems}, Foz do Iguassu. Version revue : \textit{International Journal of
+Fluid Machinery and Systems}, 2(4), 295--302, 2009.
+
+\bibitem[Susan-Resiga et al.(2011)]{susanresiga2011}
+Susan-Resiga, R., Muntean, S., Avellan, F. et Anton, I. (2011). Mathematical modelling of swirling flow
+in hydraulic turbines for the full operating range. \textit{Applied Mathematical Modelling}, 35(10),
+4759--4773.
+
+\bibitem[T\u{a}nas\u{a} et al.(2013)]{tanasa2013}
+T\u{a}nas\u{a}, C., Susan-Resiga, R., Muntean, S. et Bosioc, A.I. (2013). Flow-feedback method for mitigating
+the vortex rope in decelerated swirling flows. \textit{Journal of Fluids Engineering}, 135(6), 061304.
+
+\bibitem[Weller et al.(1998)]{weller1998}
+Weller, H.G., Tabor, G., Jasak, H. et Fureby, C. (1998). A tensorial approach to computational
+continuum mechanics using object-oriented techniques. \textit{Computers in Physics}, 12(6), 620--631.
+
+\bibitem[Yakhot et al.(1992)]{yakhot1992}
+Yakhot, V., Orszag, S.A., Thangam, S., Gatski, T.B. et Speziale, C.G. (1992). Development of
+turbulence models for shear flows by a double expansion technique. \textit{Physics of Fluids A}, 4(7),
+1510--1520.
+
+\bibitem[Zaman et Dahl(1989)]{zaman1989}
+Zaman, K.B.M.Q. et Dahl, M.D. (1989). \textit{Some observations on transitory stall in conical
+diffusers}. NASA Technical Memorandum 102387 (AIAA Paper 90-0048).
+
+\end{thebibliography}
+
+\end{document}

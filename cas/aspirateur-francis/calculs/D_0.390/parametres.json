@@ -1,0 +1,8 @@
+{
+ "type": "cone",
+ "phi": 0.39,
+ "modele": "kEpsilon",
+ "nom": "D_0.390",
+ "mailles": 9000,
+ "S": 0.15462798555679133
+}

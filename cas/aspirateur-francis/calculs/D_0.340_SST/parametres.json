@@ -1,0 +1,8 @@
+{
+ "type": "cone",
+ "phi": 0.34,
+ "modele": "kOmegaSST",
+ "nom": "D_0.340_SST",
+ "mailles": 9000,
+ "S": 0.3461953948547178
+}

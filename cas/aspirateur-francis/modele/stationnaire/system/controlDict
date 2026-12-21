@@ -1,0 +1,40 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+solver          incompressibleFluid;
+
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         @NITER@;
+deltaT          1;
+writeControl    timeStep;
+writeInterval   @NITER@;
+purgeWrite      1;
+writeFormat     ascii;
+writePrecision  10;
+writeCompression off;
+timeFormat      general;
+runTimeModifiable false;
+
+functions
+{
+    // suivi de la convergence : pression moyenne d'entrée
+    pEntree
+    {
+        type            surfaceFieldValue;
+        libs            ("libfieldFunctionObjects.so");
+        select          patch;
+        patch           @PATCHES@;
+        fields          (p);
+        operation       areaAverage;
+        writeFields     no;
+        log             no;
+        writeControl    timeStep;
+        writeInterval   10;
+    }
+}

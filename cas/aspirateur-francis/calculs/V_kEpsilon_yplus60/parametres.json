@@ -1,0 +1,11 @@
+{
+ "type": "ercoftac",
+ "modele": "kEpsilon",
+ "d1": 0.0032,
+ "nom": "V_kEpsilon_yplus60",
+ "mailles": 16800,
+ "nr": 64,
+ "nz": 120,
+ "xs": 0.5022519540362261,
+ "Rs": 0.2185605706101345
+}

@@ -1,0 +1,13 @@
+{
+ "type": "ercoftac",
+ "modele": "kOmegaSST",
+ "coeffs": {
+  "b1": 0.0
+ },
+ "nom": "V_SST_sansLimiteur",
+ "mailles": 16800,
+ "nr": 64,
+ "nz": 120,
+ "xs": 0.5022519540362261,
+ "Rs": 0.2185605706101345
+}

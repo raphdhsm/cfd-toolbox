@@ -1,0 +1,22 @@
+{
+ "type": "flindt3d",
+ "f": 0.8,
+ "pas_deg": 6.0,
+ "images": 36,
+ "modele": "kOmegaSSTSAS",
+ "depuis": "T_SAS",
+ "tours": 24,
+ "t_moy": 6,
+ "ncoeurs": 3,
+ "jet": 0.08,
+ "rjet": 0.1701,
+ "nom": "T_J08",
+ "mailles": 194880,
+ "recalage_debit": 1.002387196463132,
+ "Q": 0.5132194288566467,
+ "vjet": 11.323566525071474,
+ "Tn": 0.08,
+ "dt": 0.0013333333333333333,
+ "npas": 1440,
+ "t_moy_tours": 6
+}

@@ -1,0 +1,13 @@
+# Pression pariétale en moyenne de phase, phi = 0,26, psi = 1,18, sans cavitation (sigma = 1,18)
+# Ciocan, Iliescu, Vu, Nennemann, Avellan (2007), J. Fluids Eng. 129:146-158, figures 10 et 11.
+# Valeurs LUES A L'OEIL sur les figures, incertitude de lecture +-0,05 ; Cp = (p - p moyen)/(rho Cm^2/2), Cm = Q/A_ref
+# niveau (Z/Rref), capteur, Cp min essai, Cp max essai
+1.50,amont,-0.45,0.45
+1.50,gauche,-0.43,0.31
+1.50,aval,-0.65,0.42
+1.50,droite,-0.65,0.62
+# niveau bas (figure 11, droite), agrandie : courbes bruitées = essai, lisses = calcul publié ; lecture +-0,05
+2.42,amont,-0.79,0.25
+2.42,gauche,-1.13,0.43
+2.42,aval,-1.31,0.48
+2.42,droite,-1.19,0.62

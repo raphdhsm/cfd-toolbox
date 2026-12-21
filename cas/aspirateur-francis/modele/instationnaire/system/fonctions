@@ -1,0 +1,135 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      fonctions;
+}
+
+// Pression pariétale : quatre capteurs à 90 degrés, aux deux cotes de l'essai FLINDT
+// (z = 1,50 et 2,42 rayons de référence), à chaque pas de temps.
+paroiHaut
+{
+    type            probes;
+    libs            ("libsampling.so");
+    writeControl    timeStep;
+    writeInterval   1;
+    fields          (p);
+    probeLocations
+    (
+@SONDES_HAUT@
+    );
+}
+
+paroiBas
+{
+    $paroiHaut;
+    probeLocations
+    (
+@SONDES_BAS@
+    );
+}
+
+interieur
+{
+    $paroiHaut;
+    fields          (p U);
+    probeLocations
+    (
+@SONDES_AXE@
+    );
+}
+
+// Pression d'entrée pondérée par le débit : charge à l'entrée de l'aspirateur
+pEntree
+{
+    type            surfaceFieldValue;
+    libs            ("libfieldFunctionObjects.so");
+    select          patch;
+    patch           entree;
+    fields          (p);
+    operation       average;
+    weightField     phi;
+    writeFields     no;
+    log             no;
+    writeControl    timeStep;
+    writeInterval   1;
+}
+
+// Énergie cinétique débitante, pression et k en sortie de domaine
+carreU
+{
+    type            magSqr;
+    libs            ("libfieldFunctionObjects.so");
+    field           U;
+    executeControl  timeStep;
+    executeInterval 1;
+    writeControl    none;
+}
+
+sortieEnergie
+{
+    $pEntree;
+    patch           sortie;
+    fields          (magSqr(U) p k);
+}
+
+entreeEnergie
+{
+    $pEntree;
+    fields          (magSqr(U) k);
+}
+@BUSE@
+CFL
+{
+    type            CourantNo;
+    libs            ("libfieldFunctionObjects.so");
+    executeControl  timeStep;
+    executeInterval 100;
+    writeControl    none;
+}
+
+moyennes
+{
+    type            fieldAverage;
+    libs            ("libfieldFunctionObjects.so");
+    startTime       @TMOY@;
+    executeControl  timeStep;
+    executeInterval 1;
+    writeControl    writeTime;
+    base            time;
+    mean            yes;
+    prime2Mean      yes;
+    fields          (U p);
+}
+
+// Coupes : méridienne, S1, S2, sortie de cône
+coupes
+{
+    type            surfaces;
+    libs            ("libsampling.so");
+    startTime       @TMOY@;
+    writeControl    timeStep;
+    writeInterval   @NIMG@;
+    surfaceFormat   vtk;
+    writeFormat     binary;
+    interpolationScheme cell;
+    fields          (U p k);
+    surfaces
+    {
+        meridienne { type cutPlane; planeType pointAndNormal; point (0 1e-5 0); normal (0 1 0); interpolate false; }
+        S1 { type cutPlane; planeType pointAndNormal; point (0 0 @ZS1@); normal (0 0 1); interpolate false; }
+        S2 { type cutPlane; planeType pointAndNormal; point (0 0 @ZS2@); normal (0 0 1); interpolate false; }
+        cone { type cutPlane; planeType pointAndNormal; point (0 0 @ZC@); normal (0 0 1); interpolate false; }
+    }
+}
+
+// Pression 3D sur la dernière période de torche (24 instants)
+pression3D
+{
+    type            writeObjects;
+    libs            ("libutilityFunctionObjects.so");
+    objects         (p);
+    startTime       @T3D@;
+    writeControl    timeStep;
+    writeInterval   @N3D@;
+}
