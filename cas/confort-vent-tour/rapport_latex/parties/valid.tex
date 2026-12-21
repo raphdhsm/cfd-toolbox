@@ -1,0 +1,146 @@
+% =====================================================================================
+\section{Validation}\label{sec-valid}
+
+\subsection{Choix du modèle de turbulence}\label{sec-choix}
+Les quatre modèles ont été calculés pour la tour, dans les trois directions, au maillage de production
+(tableau~\ref{tab-modeles}). Trois se tiennent de près : la corrélation avec les 360 mesures vaut 0,92,
+et l'erreur RMS sur le rapport de vitesse 0,13 à 0,14. Le $k$--$\omega$ SST décroche ($r = 0,84$) et ne
+converge pas. Les modèles se distinguent surtout par leur biais : tous sous-estiment la vitesse, le RNG
+deux fois moins que les deux autres $k$--$\varepsilon$ ($-0,052$ contre $-0,089$ et $-0,087$). C'est
+lui qui obtient le meilleur taux de réussite, $q = 84\,\%$ des mesures à moins de 25\,\% près (ou de
+$0,05$). Il est retenu pour la suite ; le $k$--$\varepsilon$ standard est conservé comme second modèle,
+pour mesurer la sensibilité des conclusions au modèle.
+
+\begin{table}[t]
+\caption{Modèles de turbulence : écart aux 360 mesures de la tour (vitesse scalaire, maillage de
+production) et longueurs de recirculation de la tour isolée (18 mailles par côté). Mesure : $X_F/b =
+1,42$, $X_R/b = 0,52$.}\label{tab-modeles}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Modèle & Biais & RMS & $q$ (\%) & $r$ & $X_F/b$ & $X_R/b$ \\
+\midrule
+\tableau{modeles}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Ce choix s'appuie sur les mesures de la tour, qui servent aussi à la valider : il avantage un peu le
+modèle retenu sur ce cas. La parcelle libre et l'immeuble de 20~m n'y ont pas servi ; leurs 720
+mesures forment la validation indépendante.
+
+\subsection{Vitesse aux 1080 points de mesure}\label{sec-vitesse}
+Sur l'ensemble des 1080 mesures, les quatre critères de vitesse sont tenus (tableau~\ref{tab-criteres}) :
+biais fractionnel de 0,10, NMSE de 0,048, 96\,\% des valeurs à un facteur 2 près, et taux de réussite
+de 73\,\% pour un seuil de 66\,\%. La corrélation vaut 0,88. Le calcul sous-estime la vitesse de
+$0,072$ en moyenne, soit 9,5\,\% (tableau~\ref{tab-validation}, Fig.~\ref{fig-nuages}). Sur les seules
+720 mesures de la parcelle libre et de l'immeuble, qui n'ont pas servi au choix du modèle, le taux de
+réussite descend à 67\,\% et la corrélation à 0,84 ; le critère~A4 y serait encore tenu, de peu.
+
+Les cartes de vitesse montrent où la tour accélère le vent (Fig.~\ref{fig-cartes}). Par vent de face, la
+rue au vent est la plus exposée, au pied de la façade. Par vent oblique, l'accélération passe sur les côtés
+de la tour. Le calcul et les points de mesure s'accordent sur ces zones.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/cartes.pdf}
+\caption{Rapport de vitesse à 2~m du sol autour de la tour de 40~m : calcul (fond) et 120 points de mesure
+(pastilles), à la même échelle de couleur. Flèches : sens du vent.}
+\label{fig-cartes}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/nuages.pdf}
+\caption{Rapport de vitesse calculé et mesuré aux 120 points, pour les trois états de la parcelle
+centrale et les trois directions de vent. Bande grise : écart de $\pm 25\,\%$.}
+\label{fig-nuages}
+\end{figure*}
+
+L'écart dépend de la direction plus que du bâti. Le vent à 0°, parallèle aux rues, est le moins bien
+rendu : le taux de réussite y tombe à 58--69\,\%, contre 64--92\,\% pour les vents obliques. Il
+dépend aussi du niveau de vitesse. Là où le vent est accéléré ($R \geq 1$, 199 mesures), l'erreur
+quadratique vaut 13\,\% de la vitesse mesurée, et le biais $-5\,\%$ : c'est l'ordre de grandeur de
+10\,\% rapporté par \citet{blocken2016}. Dans les zones abritées ($R < 0,5$), l'erreur relative double
+(27\,\%). La sous-estimation la plus nette, $-12\,\%$, porte sur les vitesses intermédiaires, qui
+font l'essentiel des rues.
+
+La définition de la vitesse comparée compte autant que le modèle. Comparée directement à la
+thermistance, la norme de la vitesse moyenne doublerait le biais ($-0,153$) et ferait tomber le taux de
+réussite à 56\,\%, sous le seuil. La borne $(U^2 + 2k)^{1/2}$ donnerait au contraire 76\,\%.
+
+\begin{table*}[t]
+\caption{Rapport de vitesse aux 120 points de mesure de chaque cas : moyennes mesurée et calculée, et
+indicateurs de validation (modèle retenu, maillage de production, vitesse scalaire).}\label{tab-validation}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccc@{}}
+\toprule
+Cas & Vent & $\overline{R}$ mesuré & $\overline{R}$ calculé & FB & NMSE & FAC2 & $q$ (\%) & $r$ \\
+\midrule
+\tableau{validation}
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Effet de la tour}\label{sec-effet}
+Comparer deux aménagements revient à calculer une différence. Le critère~D3 la valide directement :
+l'effet de la tour, c'est-à-dire l'écart de rapport de vitesse entre la tour et l'immeuble de 20~m,
+point par point et direction par direction (Fig.~\ref{fig-effet}). La corrélation entre effets calculé
+et mesuré vaut 0,85, pour un seuil de 0,70. Le signe est juste pour 90\,\% des points où l'effet
+mesuré dépasse 0,1. L'amplitude est en revanche exagérée : la pente vaut 1,24, et l'effet moyen
+calculé, $+0,18$, dépasse l'effet mesuré, $+0,12$. La raison tient à l'état de départ : le calcul
+sous-estime davantage la vitesse autour de l'immeuble (biais de $-0,11$) qu'autour de la tour
+($-0,05$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/effet.pdf}
+\caption{Effet de la tour sur le rapport de vitesse : écart entre la tour de 40~m et l'immeuble de
+20~m, calculé et mesuré, aux 120 points et pour les trois directions.}
+\label{fig-effet}
+\end{figure}
+
+Les petits effets sont moins bien rendus. Remplacer la parcelle libre par l'immeuble de 20~m, aussi
+haut que ses voisins, change peu le vent : la corrélation tombe à 0,69, et l'effet moyen calculé
+($-0,04$) n'a pas le signe de l'effet mesuré ($+0,02$). Pour les protections, qui ne sont pas mesurées,
+on retiendra donc qu'un calcul RANS classe bien les effets forts, avec une amplitude majorée d'environ un
+quart, et qu'un effet faible reste incertain jusque dans son signe.
+
+\subsection{De la vitesse à la classe de confort}\label{sec-decision}
+Appliquée aux mesures, la même climatologie donne une classe de confort en chacun des 120 points
+(Fig.~\ref{fig-classes}). Pour la tour, le calcul retrouve la classe mesurée en 76,7\,\% des points
+(critère D1, seuil de 70\,\%) et ne s'en écarte jamais de plus d'une classe (D2). Ses erreurs se
+compensent : 11,7\,\% des points sont classés trop favorablement, autant trop défavorablement, et le
+temps moyen au-dessus de 5~m/s vaut 5,73\,\% du temps, contre 5,87\,\% mesuré. Les trois quarts
+des confusions séparent les classes B et C, qui réunissent 92,5\,\% des points mesurés.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/classes.pdf}
+\caption{Classes de confort NEN~8100 dans le climat de Lille : carte calculée (fond) et classes déduites
+des mesures (points), pour les trois états de la parcelle centrale. Le titre donne la part des points
+où les deux classes coïncident.}
+\label{fig-classes}
+\end{figure*}
+
+Ce score se lit entre deux bornes. Vers le haut, les mesures sont elles-mêmes bruitées : 30~s
+d'enregistrement par point laissent un écart type de 0,042 sur $R$, estimé sur les paires de points
+symétriques. Un calcul parfait ne retrouverait la classe mesurée qu'en 93\,\% des points en moyenne,
+car une partie des points se trouve près d'une limite de classe. Vers le bas, la classe est une
+grandeur robuste : passer d'une classe à la suivante double le temps de dépassement, et ce temps
+varie ici comme la puissance~4 de la vitesse (médiane de $\mathrm{d}\ln P/\mathrm{d}\ln R$ sur les
+points de la tour). Une classe correspond donc à environ 18\,\% d'erreur sur la vitesse ; c'est
+pourquoi le critère D2 est facile à tenir.
+
+La corrélation ne suffit pas à juger le calcul. Le $k$--$\varepsilon$ standard suit mieux les
+variations du temps de dépassement d'un point à l'autre ($r = 0,89$ contre 0,84), mais ne retrouve
+la classe qu'en 61,7\,\% des points, et ses erreurs vont toutes dans le même sens : 38\,\% des points
+sont classés trop favorablement. Son biais de vitesse est en cause, $-0,089$ contre $-0,052$ : avec
+une élasticité de~4, 5\,\% de vitesse en moins font 20\,\% de temps de dépassement en moins. Pour
+décider, le biais compte davantage que la corrélation.
+
+Sur la parcelle libre et l'immeuble, les classes calculées coïncident avec les classes mesurées en 79
+et 77\,\% des points, et à une classe près en 99 et 98\,\%. Le calcul y penche vers l'optimisme : il
+classe trop favorablement 12,5 et 22\,\% des points, et trop sévèrement 8 et 2\,\%. Le temps moyen
+au-dessus de 5~m/s y vaut 2,8 et 2,4\,\%, contre 3,1 et 3,2\,\% mesurés. Le score de la tour se retrouve donc sur deux états que le choix du modèle n'a pas vus.

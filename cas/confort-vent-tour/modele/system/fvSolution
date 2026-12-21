@@ -1,0 +1,47 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      fvSolution;
+}
+
+solvers
+{
+    p
+    {
+        solver          GAMG;
+        smoother        GaussSeidel;
+        tolerance       1e-08;
+        relTol          0.05;
+    }
+
+    "(U|k|epsilon|omega)"
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-09;
+        relTol          0.1;
+    }
+}
+
+SIMPLE
+{
+    consistent      yes;                // SIMPLEC
+    nNonOrthogonalCorrectors 0;         // maillage orthogonal
+
+    residualControl
+    {
+        p               @RESP@;
+        U               @RESU@;
+        "(k|epsilon|omega)" @RESU@;
+    }
+}
+
+relaxationFactors
+{
+    equations
+    {
+        U               @RELAXU@;
+        ".*"            @RELAXT@;
+    }
+}

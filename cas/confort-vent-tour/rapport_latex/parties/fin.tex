@@ -1,0 +1,148 @@
+\section*{Reproductibilité}
+Tous les résultats se reproduisent avec OpenFOAM~13 et Python~3 (NumPy, SciPy, Matplotlib), sous WSL2,
+sur un ordinateur portable à 8 cœurs. La campagne compte 98 calculs et a demandé 56~heures de cœur ; le plus
+long en a pris un peu plus de quatre. Les mesures de l'AIJ \citep{nonomura2025,ishihara2025} et les
+observations de Météo-France \citep{meteofrance2026} sont publiques. Les scripts sont décrits dans le
+tableau~\ref{tab-fichiers} ; la campagne entière se rejoue ainsi :\par
+{\footnotesize
+\begin{verbatim}
+python3 outils/plan.py              # liste des calculs
+python3 outils/ordonnanceur.py calculs/plan.json
+python3 outils/analyse.py           # synthèse, tableaux
+python3 outils/figures.py           # figures du rapport
+python3 outils/controle_texte.py    # chiffres du texte
+
+python3 outils/cas.py creer NOM '{"angle": 45}'
+python3 outils/cas.py lancer NOM    # un calcul isolé
+\end{verbatim}
+}
+
+\begin{table}[t]
+\caption{Scripts de l'étude (dossier \code{outils/}).}\label{tab-fichiers}
+\small
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
+\toprule
+Fichier & Rôle \\
+\midrule
+\code{maillage.py} & maillage hexaédrique de l'îlot et des variantes, écrit en \code{polyMesh} \\
+\code{profil.py} & profils d'approche mesurés, conditions d'entrée \\
+\code{cas.py} & création et lancement d'un calcul, arrêt sur convergence \\
+\code{plan.py}, \code{ordonnanceur.py} & liste des calculs ; file sous budget de cœurs et de mémoire \\
+\code{champs.py} & lecture des champs, interpolation aux points \\
+\code{mesures.py} & mesures de l'AIJ, vitesse scalaire, scores de validation \\
+\code{validation.py} & comparaisons aux mesures, tour isolée \\
+\code{climat.py} & climatologie, transfert au site, symétries, classes NEN~8100 \\
+\code{confort.py} & cartes de confort, surfaces par classe \\
+\code{plafond.py} & bruit de mesure, score maximal accessible \\
+\code{convergence.py}, \code{gci.py} & convergence en maillage, GCI de \citet{celik2008} \\
+\code{yplus.py}, \code{suivi.py} & lois de paroi ; convergence itérative \\
+\code{analyse.py}, \code{figures.py} & synthèse chiffrée et tableaux ; figures \\
+\code{controle\_texte.py} & chiffres du rapport relus et comparés à la synthèse \\
+\code{test\_symetries.py} & contrôle de la reconstruction des 16 directions \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================================
+\begin{thebibliography}{99}
+\NoAutoSpacing      % titres anglais : pas d'espace ajoutée avant les deux-points
+
+\bibitem[Blocken et al.(2007)]{blocken2007}
+Blocken, B., Stathopoulos, T. et Carmeliet, J. (2007). CFD simulation of the atmospheric boundary layer:
+wall function problems. \textit{Atmospheric Environment}, 41(2), 238--252.
+
+\bibitem[Blocken et al.(2016)]{blocken2016}
+Blocken, B., Stathopoulos, T. et van Beeck, J.P.A.J. (2016). Pedestrian-level wind conditions around
+buildings: review of wind-tunnel and CFD techniques and their accuracy for wind comfort assessment.
+\textit{Building and Environment}, 100, 50--81.
+
+\bibitem[Celik et al.(2008)]{celik2008}
+Celik, I.B., Ghia, U., Roache, P.J., Freitas, C.J., Coleman, H. et Raad, P.E. (2008). Procedure for
+estimation and reporting of uncertainty due to discretization in CFD applications. \textit{Journal of
+Fluids Engineering}, 130(7), 078001.
+
+\bibitem[Di Sabatino et al.(2011)]{disabatino2011}
+Di Sabatino, S., Buccolieri, R., Olesen, H.R., Ketzel, M., Berkowicz, R., Franke, J., Schatzmann, M.
+et al. (2011). COST 732 in practice: the MUST model evaluation exercise. \textit{International Journal
+of Environment and Pollution}, 44(1--4), 403--418.
+
+\bibitem[Greenshields(2025)]{greenshields2025}
+Greenshields, C. (2025). \textit{OpenFOAM v13 User Guide}. The OpenFOAM Foundation.
+\url{https://doc.cfd.direct/openfoam/user-guide-v13}.
+
+\bibitem[Ishihara et al.(2025)]{ishihara2025}
+Ishihara, T., Hibi, K., Tominaga, Y., Kikumoto, H. et Okaze, T. (2025). \textit{AIJ UWE benchmark
+dataset -- Case A: wind tunnel experiment for flow around a 1:1:2 shape building model}. Zenodo,
+\url{https://doi.org/10.5281/zenodo.15050147}.
+
+\bibitem[Launder et Spalding(1974)]{launder1974}
+Launder, B.E. et Spalding, D.B. (1974). The numerical computation of turbulent flows.
+\textit{Computer Methods in Applied Mechanics and Engineering}, 3(2), 269--289.
+
+\bibitem[Meng et Hibi(1998)]{meng1998}
+Meng, Y. et Hibi, K. (1998). Turbulent measurements of the flow field around a high-rise building.
+\textit{Journal of Wind Engineering, JAWE}, 76, 55--64 (en japonais).
+
+\bibitem[Menter(1994)]{menter1994}
+Menter, F.R. (1994). Two-equation eddy-viscosity turbulence models for engineering applications.
+\textit{AIAA Journal}, 32(8), 1598--1605.
+
+\bibitem[Météo-France(2026)]{meteofrance2026}
+Météo-France (2026). \textit{Données climatologiques de base -- horaires}, département du Nord,
+station 59343001 Lille-Lesquin, consulté en décembre 2026. \url{https://www.data.gouv.fr}, Licence Ouverte 2.0.
+
+\bibitem[Nonomura et al.(2003)]{nonomura2003}
+Nonomura, Y., Kobayashi, N., Tominaga, Y. et Mochida, A. (2003). The cross comparison of CFD results for
+flow field around building models (part 3): the wind tunnel test for the verification models on the
+flowfield around building blocks. \textit{Japan Association for Wind Engineering}, 95, 83--84
+(en japonais).
+
+\bibitem[Nonomura et al.(2025)]{nonomura2025}
+Nonomura, Y., Tominaga, Y., Kikumoto, H. et Okaze, T. (2025). \textit{AIJ UWE benchmark dataset -- Case C:
+wind tunnel experiment for flow within simple building blocks}. Zenodo,
+\url{https://doi.org/10.5281/zenodo.15401791}.
+
+\bibitem[Roache(1994)]{roache1994}
+Roache, P.J. (1994). Perspective: a method for uniform reporting of grid refinement studies.
+\textit{Journal of Fluids Engineering}, 116(3), 405--413.
+
+\bibitem[Shih et al.(1995)]{shih1995}
+Shih, T.-H., Liou, W.W., Shabbir, A., Yang, Z. et Zhu, J. (1995). A new $k$--$\varepsilon$ eddy
+viscosity model for high Reynolds number turbulent flows. \textit{Computers \& Fluids}, 24(3),
+227--238.
+
+\bibitem[Tominaga et al.(2004)]{tominaga2004}
+Tominaga, Y., Mochida, A., Shirasawa, T., Yoshie, R., Kataoka, H., Harimoto, K. et Nozu, T. (2004).
+Cross comparisons of CFD results of wind environment at pedestrian level around a high-rise building
+and within a building complex. \textit{Journal of Asian Architecture and Building Engineering}, 3(1),
+63--70.
+
+\bibitem[Tominaga et al.(2008)]{tominaga2008}
+Tominaga, Y., Mochida, A., Yoshie, R., Kataoka, H., Nozu, T., Yoshikawa, M. et Shirasawa, T. (2008).
+AIJ guidelines for practical applications of CFD to pedestrian wind environment around buildings.
+\textit{Journal of Wind Engineering and Industrial Aerodynamics}, 96(10--11), 1749--1761.
+
+\bibitem[van Druenen et al.(2019)]{vandruenen2019}
+van Druenen, T., van Hooff, T., Montazeri, H. et Blocken, B. (2019). CFD evaluation of building
+geometry modifications to reduce pedestrian-level wind speed. \textit{Building and Environment}, 163,
+106293.
+
+\bibitem[Weller et al.(1998)]{weller1998}
+Weller, H.G., Tabor, G., Jasak, H. et Fureby, C. (1998). A tensorial approach to computational
+continuum mechanics using object-oriented techniques. \textit{Computers in Physics}, 12(6), 620--631.
+
+\bibitem[Wieringa(1986)]{wieringa1986}
+Wieringa, J. (1986). Roughness-dependent geographical interpolation of surface wind speed averages.
+\textit{Quarterly Journal of the Royal Meteorological Society}, 112(473), 867--889.
+
+\bibitem[Willemsen et Wisse(2007)]{willemsen2007}
+Willemsen, E. et Wisse, J.A. (2007). Design for wind comfort in The Netherlands: procedures, criteria and
+open research issues. \textit{Journal of Wind Engineering and Industrial Aerodynamics}, 95(9--11),
+1541--1550.
+
+\bibitem[Yakhot et al.(1992)]{yakhot1992}
+Yakhot, V., Orszag, S.A., Thangam, S., Gatski, T.B. et Speziale, C.G. (1992). Development of turbulence
+models for shear flows by a double expansion technique. \textit{Physics of Fluids A}, 4(7),
+1510--1520.
+
+\end{thebibliography}

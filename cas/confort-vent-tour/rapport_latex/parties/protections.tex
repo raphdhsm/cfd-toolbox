@@ -1,0 +1,127 @@
+% =====================================================================================
+\section{Quatre protections}\label{sec-protections}
+
+\subsection{Variantes}
+Le modèle validé sert à comparer quatre façons de protéger le pied de la tour
+(Fig.~\ref{fig-geometrie}) :
+\begin{itemize}
+\item abaisser la tour à 30~m, la mesure la plus radicale ;
+\item un auvent horizontal de 5~m de débord, à 5~m de hauteur, sur tout le pourtour ;
+\item un socle de 5~m de haut, débordant de 5~m de chaque côté ;
+\item des écrans verticaux de $5 \times 5$~m dans le prolongement des façades, aux quatre angles.
+\end{itemize}
+Les trois dernières visent le mécanisme : intercepter le courant descendant avant le sol, ou fermer les
+angles par où il s'échappe. Toutes les variantes partagent les lignes de maillage de la tour : seules
+changent les mailles retirées ou les faces bloquées.
+
+\begin{table}[t]
+\caption{Protections comparées (modèle retenu, maillage de production). Zone commune, 2700~m² : temps moyen
+au-dessus de 5~m/s, part de la surface en classes A--B et en classe D. Pied : temps moyen dans la couronne
+de 5~m qui borde la tour. $\Delta\overline{R}$ : écart à la tour de la vitesse moyenne des piétons dans la
+zone commune, pour les trois incidences.}\label{tab-protections}
+\small
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Zone commune (\%)} & Pied & \multicolumn{3}{c}{$\Delta\overline{R}$ (\%)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){6-8}
+Variante & $\overline{P}$ & A--B & D & $\overline{P}$ (\%) & 0° & 22,5° & 45° \\
+\midrule
+\tableau{protections}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/protections.pdf}
+\caption{Tour et protections dans le climat de Lille, nord en haut. En haut : classes de confort ; en bas :
+effet de la variante sur le temps passé au-dessus de 5~m/s (bleu : la variante améliore le confort). Tirets :
+emprise de l'auvent ; gris clair : socle ; traits noirs : écrans.}
+\label{fig-protections}
+\end{figure*}
+
+\subsection{Effet sur le confort}
+L'effet se mesure dans la zone commune à toutes les variantes : les 2700~m² de rues situés à plus de 5~m
+des façades de la tour, hors de l'emprise du socle (tableau~\ref{tab-protections},
+Fig.~\ref{fig-protections}). La tour y porte le temps moyen passé au-dessus de 5~m/s de 2,3\,\% (immeuble
+de 20~m) à 5,9\,\%, et ramène de 90 à 36\,\% la part des rues qui conviennent au séjour (classes A et B).
+Elle rend les rues inconfortables, mais pas dangereuses : au point le plus exposé, 15~m/s n'est dépassé
+que 0,02\,\% du temps, pour une limite de 0,3\,\%.
+
+Abaisser la tour de 10~m est de loin la mesure la plus efficace : le temps de dépassement tombe à
+3,3\,\%, et 82\,\% des rues retrouvent les classes A ou B. L'auvent et le socle viennent ensuite, presque à
+égalité, avec 4,5 et 4,3\,\% du temps, et 69 et 66\,\% des rues. Les écrans d'angle ne changent presque
+rien aux rues (5,6\,\%). Ils protègent en revanche le pied même de la tour : dans la couronne de 5~m qui la
+borde, le temps de dépassement passe de 5,0 à 0,9\,\%. Ils conviennent donc à une entrée ou à une
+terrasse, pas à une rue.
+
+Aucune protection n'agit sur les points les plus exposés de la zone commune. Ils restent aux carrefours
+nord-ouest et sud-est, où la vitesse dépasse 5~m/s de 12,6 à 13,9\,\% du temps, et ils s'y trouvent déjà
+avec l'immeuble de 20~m : la tour n'en est pas la cause.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/surfaces.pdf}
+\caption{Zone commune, sept aménagements. (a) Répartition de la surface des rues par classe de confort ;
+(b) temps moyen au-dessus de 5~m/s, réparti selon l'incidence du vent sur l'îlot (total en gras).}
+\label{fig-surfaces}
+\end{figure*}
+
+\subsection{Pourquoi l'auvent et le socle plafonnent}\label{sec-mecanisme}
+L'effet d'une protection dépend de l'incidence du vent (Fig.~\ref{fig-mecanisme}). Par vent de face, l'air
+descend le long de la façade et rejoint le sol juste devant elle. Abaisser la tour affaiblit ce courant à
+la source : $-27\,\%$ dans la rue au vent, à 10~m du sol. L'auvent et le socle le freinent peu ($-12$ et
+$-11\,\%$), mais ils l'arrêtent au-dessus des piétons et le détournent. L'excès de vitesse que la tour ajoute au sol diminue de moitié ($-53$ et
+$-50\,\%$), et le temps de dépassement dû à ces vents revient au niveau de l'immeuble de 20~m
+(Fig.~\ref{fig-surfaces}b).
+
+Par vent d'angle, le courant descendant se déplace. Il est moins intense (0,8~fois $\Uref$ au plus à 10~m
+du sol, au lieu de 1,4), mais plus étendu, et l'excès de vitesse au sol s'étire le long des deux façades
+sous le vent, puis en aval. Un débord de 5~m n'en couvre qu'une partie : l'auvent retire 16\,\% de cet
+excès et le socle 3\,\%, contre 40\,\% pour la tour abaissée, qui agit sur la cause. L'incidence de 22,5°
+donne un résultat intermédiaire : 22, 40 et 53\,\%.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/mecanisme.pdf}
+\caption{Pourquoi l'auvent protège par vent de face et peu par vent d'angle. (a, b) Coupe dans l'axe de la
+tour, vent de face : vitesse verticale et lignes de courant ; tirets orange : plan piéton à 2~m.
+(c à f) Excès de vitesse dû à la tour à 2~m du sol, c'est-à-dire l'écart de $R$ avec l'immeuble de 20~m ;
+flèche : sens du vent ; tirets noirs : emprise de l'auvent. Le pourcentage est la variation de cet excès
+là où la tour ajoute plus de 0,3.}
+\label{fig-mecanisme}
+\end{figure*}
+
+Or ces incidences ne pèsent pas toutes le même poids. Le vent de face souffle 26\,\% du temps, mais ne
+cause que 13\,\% du temps de dépassement autour de la tour ; les vents obliques causent le reste. C'est
+pourquoi un auvent qui efface presque la gêne due à la tour par vent de face ne retire, sur l'année, que
+1,4~point sur 5,9. Tourner l'îlot n'y change rien : quelle que soit son orientation, ce gain reste compris
+entre 1,35 et 1,42~point. Une protection jugée sur le seul vent de face serait donc nettement surestimée.
+
+\subsection{Robustesse du classement}\label{sec-robustesse}
+Le classement des variantes ne dépend ni du modèle de turbulence, ni du maillage
+(Fig.~\ref{fig-robustesse}). La comparaison porte sur les 96 points de mesure que le socle ne touche pas.
+La tour abaissée reste en tête ($-1,6$ à $-2,3$~points), devant le socle ($-1,0$ à $-1,3$) et l'auvent
+($-0,9$ à $-1,1$) ; les écrans n'ont pas d'effet mesurable ($0,0$ à $+0,1$). L'écart entre auvent et socle,
+0,03 à 0,16~point, est trop faible pour les départager : le choix relève d'autres critères, comme
+l'emprise au sol. Sur le maillage à 8 mailles par côté, deux calculs à 45° (tour et auvent, modèle RNG)
+oscillent sans converger, mais autour d'une moyenne stable (section~\ref{sec-iter}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/robustesse.pdf}
+\caption{Effet de chaque aménagement sur le temps moyen de dépassement, par rapport à la tour de 40~m, selon
+le modèle et le maillage (96 points de mesure communs). Trait noir : effet mesuré en soufflerie.}
+\label{fig-robustesse}
+\end{figure}
+
+Les deux états mesurés donnent l'ordre de grandeur de l'erreur. Remplacer la tour par l'immeuble de 20~m
+retire 2,3~points dans les essais, 3,1 dans le calcul de référence et 2,0 avec le $k$--$\varepsilon$
+standard. Pour la parcelle libre aussi, les deux modèles encadrent la mesure. L'effet réel des protections
+se trouve donc vraisemblablement entre leurs deux prédictions.
+
+Pour un immeuble isolé, \citet{vandruenen2019} calculent des auvents et des socles qui réduisent jusqu'à
+29\,\% la vitesse moyenne des piétons et jusqu'à 36\,\% la vitesse maximale, et d'autant plus qu'ils sont
+grands. Les réductions obtenues ici par vent de face, 17\,\% en moyenne et 13 à 14\,\% au maximum, restent
+en dessous, ce qui est cohérent avec un débord limité au quart de la largeur de la tour.

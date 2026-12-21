@@ -1,0 +1,99 @@
+% =====================================================================================
+\section{Vérification}\label{sec-verif}
+
+\subsection{Tour isolée : comparaison code-à-code}\label{sec-casA}
+Le cas~A de l'AIJ, une tour isolée de section $b \times b$ et de hauteur $2b$ \citep{meng1998}, sert de
+référence code-à-code : \citet{tominaga2004} y comparent les résultats publiés de nombreux codes et
+modèles. Le domaine, la rugosité et les profils d'entrée reprennent ceux de l'essai. Le maillage compte
+12 ou 18 mailles par côté de tour.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/casA.pdf}
+\caption{Tour isolée (cas~A de l'AIJ), maillage à 18 mailles par côté. (a) Vitesse longitudinale dans
+le plan de symétrie, calculée et mesurée ; (b) longueur de recirculation derrière la tour : calculs
+publiés recensés par \citet{tominaga2004} et présente étude ; losange creux : schéma d'ordre~1, à 12
+mailles par côté. La bande grise est l'étendue des huit calculs $k$--$\varepsilon$ standard publiés.}
+\label{fig-casA}
+\end{figure*}
+
+Le critère V1 n'est pas atteint. Le $k$--$\varepsilon$ standard place le recollement à
+$X_F = 3,05\,b$, au-delà des huit calculs publiés avec ce modèle (1,66 à $2,70\,b$) et deux fois plus
+loin que la mesure ($1,42\,b$) (Fig.~\ref{fig-casA}). La longueur varie peu avec le maillage ($3,13\,b$
+à 12 mailles par côté). Les trois autres modèles vont plus loin encore : $3,35\,b$ (RNG), $3,46\,b$
+(réalisable) et $4,19\,b$ (SST). Tous les calculs RANS stationnaires publiés surestiment aussi cette
+longueur : ils ne représentent pas le lâcher alterné de tourbillons, qui raccourcit le sillage moyen.
+
+Les calculs publiés ont utilisé un maillage imposé de $60 \times 45 \times 39$ mailles, avec un pas
+minimal de $0,07\,b$ \citep{tominaga2004}, proche du maillage à 12 mailles par côté ($0,083\,b$).
+La différence tient
+plutôt au schéma de convection, que chaque participant choisissait. Avec un schéma décentré d'ordre~1,
+sur le même maillage, le décollement disparaît du toit, comme dans tous les calculs $k$--$\varepsilon$
+standard publiés, et le recollement se rapproche de la tour, à $2,89\,b$. À l'ordre~2, le décollement
+de toit subsiste ($X_R = 0,32\,b$, mesuré à $0,52\,b$), bien que l'énergie turbulente au coin amont du
+toit soit surestimée d'un facteur 4,7, défaut connu de ce modèle. Un sol lisse ne change presque rien
+($X_F = 3,18\,b$). L'ordre~1 comble ainsi plus de la moitié de l'écart à la borne publiée ; le reste
+peut tenir aux schémas d'ordre intermédiaire et aux lois de paroi propres à chaque code. La diffusion
+numérique raccourcit le sillage moyen et rapproche le résultat de la mesure, sans que le modèle soit
+meilleur. Le critère reste manqué, mais rien n'y signale une erreur de mise en œuvre.
+
+Au niveau du sol ($z = 0,125\,b$, 65 points), la vitesse horizontale reste bien prédite : erreur RMS
+de $0,14\,U_H$ avec le $k$--$\varepsilon$ standard, $0,13\,U_H$ avec le RNG, corrélation de 0,90 à
+0,91. C'est la grandeur qui compte pour le confort.
+
+\subsection{Convergence itérative et lois de paroi}\label{sec-iter}
+Le calcul s'arrête quand le rapport de vitesse aux 120 points de mesure ne varie plus de plus de
+$10^{-3}$ en moyenne quadratique sur 100 itérations. Le critère porte sur la grandeur d'intérêt, et non
+sur les résidus : celui de la pression stagne entre $3\cdot10^{-5}$ et $5\cdot10^{-4}$ alors que les
+vitesses aux points ne bougent plus. Cinq calculs de la tour, poursuivis jusqu'à une variation de
+$2\cdot10^{-4}$, mesurent ce que vaut l'arrêt : quand la variation passe sous $10^{-3}$, l'écart
+restant à l'état final ne dépasse pas $5\cdot10^{-4}$ en moyenne quadratique, soit 0,06\,\% du
+rapport de vitesse moyen. Le critère V3 est vérifié sur les trois calculs de production
+(tableau~\ref{tab-criteres}) : sur leurs 200 dernières itérations, la variation ne dépasse pas 0,0028,
+pour un seuil de 0,005. Quand le critère d'arrêt n'est pas rempli au bout de 600 itérations ou plus, les
+champs sont moyennés sur les 200 dernières. Le $k$--$\omega$ SST ne converge pas : il oscille en cycle limite, avec
+des variations de 0,11 à 0,20 sur 200 itérations à 22,5° et 45°. Trois calculs $k$--$\varepsilon$ RNG
+oscillent aussi, tous à 45° : la tour et l'auvent au maillage grossier, et la tour à sol lisse. Leur moyenne reste
+stable d'une fenêtre de 200 itérations à la suivante, à 0,02 près point par point et à 0,001 près sur
+l'ensemble des 120 points.
+
+Avec le modèle retenu (section~\ref{sec-choix}), la distance adimensionnelle $y^+$ de la première
+maille tombe dans le domaine de validité des lois de paroi, de 30 à 300, sur 97 à 100\,\% des façades
+et 93 à 94\,\% des toits ; sa médiane vaut 145 à 216. Au sol, le centre de la première maille se
+trouve à 1,7~fois la longueur de rugosité $z_0$.
+
+\subsection{Convergence en maillage}\label{sec-gci}
+Le critère V4 n'est pas atteint : le GCI du maillage de production vaut 7,4\,\% sur l'ensemble des trois
+directions, pour un seuil de 5\,\% (tableau~\ref{tab-maillage}). L'écart entre maillages est pourtant
+faible : de $N = 12$ à $N = 16$, le rapport de vitesse moyen ne change que de 0,5\,\%. C'est
+l'irrégularité de la convergence qui coûte. Le GCI multiplie l'écart entre maillages par un coefficient de
+sécurité, pris ici égal à 1,25 si la convergence est monotone et si l'ordre observé reste à moins de
+50\,\% de l'ordre~2 du schéma, et à 3 sinon, la valeur prudente de \citet{roache1994}. Or l'ordre observé
+vaut 1,5 à 22,5°, 3,2 à 45° et 4,0 sur l'ensemble, et les valeurs oscillent à 0°. Le régime asymptotique
+n'est pas établi : la marge d'incertitude doit rester large.
+
+Un quatrième maillage, de 1,8~million de mailles ($N = 24$), a donc été calculé à 0°, la direction la
+plus irrégulière. Le rapport de vitesse moyen y descend à 0,633, soit 1,9\,\% de moins qu'au maillage de
+production. Point par point, l'écart quadratique entre ce dernier et le maillage le plus fin vaut 0,058 à
+0° et 0,034 aux deux autres directions. C'est moins de la moitié de l'écart entre calcul et mesures sur la
+tour (0,13).
+
+Sur la décision, l'effet du maillage reste modéré. De $N = 12$ à $N = 16$, 93\,\% des points gardent
+leur classe de confort, le temps moyen passé au-dessus de 5~m/s va de 5,73 à 5,89\,\%, et le taux de
+réussite face aux mesures de la tour reste à 84\,\%. Le maillage à 8 mailles par côté ne suffit pas :
+26\,\% des points y changent de classe par rapport au maillage à 16 mailles.
+
+\begin{table}[t]
+\caption{Convergence en maillage, tour, modèle retenu : rapport de vitesse moyen des 120 points selon
+le nombre $N$ de mailles par côté d'immeuble, ordre observé $p$, GCI du maillage de production
+\citep{celik2008} et écart quadratique point par point entre $N = 12$ et le maillage le plus fin.}\label{tab-maillage}
+\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+Vent & $N = 8$ & 12 & 16 & 24 & $p$ & GCI (\%) & RMS \\
+\midrule
+\tableau{maillage}
+\bottomrule
+\end{tabular*}
+\end{table}

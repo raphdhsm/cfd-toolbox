@@ -1,0 +1,17 @@
+# Résultats OpenFOAM (6 Go, régénérables) : seul le parametres.json de chaque calcul est versionné
+calculs/*/*
+!calculs/*/parametres.json
+calculs/_*
+calculs/*.out
+
+# Sorties régénérables
+rapport_latex/rapport.pdf
+rapport_latex/*.aux
+rapport_latex/*.fdb_latexmk
+rapport_latex/*.fls
+rapport_latex/*.log
+rapport_latex/*.out
+rapport_latex/*.synctex.gz
+
+# Python
+__pycache__/

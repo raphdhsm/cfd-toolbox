@@ -1,0 +1,115 @@
+% =====================================================================================
+\section{Introduction}
+
+Une tour plus haute que ses voisines intercepte en altitude un air rapide et le rabat vers le sol. Au
+pied, ce courant descendant s'échappe par les angles et accélère le vent dans les rues. Le phénomène
+est connu depuis longtemps, et l'étude d'impact au vent fait partie de la conception d'un immeuble de
+grande hauteur \citep{blocken2016}. La question posée au bureau d'études n'est pourtant pas une
+vitesse, mais une décision : cette rue convient-elle à la marche, à la promenade, à une terrasse ? La
+norme néerlandaise NEN~8100 y répond par une classe de confort, de A à E, selon le temps passé chaque
+année au-dessus de 5~m/s \citep{willemsen2007}.
+
+Le calcul RANS stationnaire est l'outil courant de ces études. Sa précision sur la vitesse est
+documentée : environ 10\,\% là où le vent est accéléré, nettement moins bonne là où il est faible
+\citep{blocken2016}. On sait moins ce que devient cette erreur une fois traduite en classe de confort,
+puis en choix entre deux aménagements.
+
+Cette étude pose donc deux questions : un calcul RANS classe-t-il correctement le confort ?
+Prédit-il correctement l'effet d'une modification du bâti ? Les essais en soufflerie du cas~C de
+l'Institut d'architecture du Japon (AIJ) permettent d'y répondre \citep{nonomura2003,nonomura2025} :
+ils portent sur un même îlot dont la parcelle centrale est libre, puis occupée par un immeuble de
+20~m, puis par une tour de 40~m, sous trois directions de vent. Comme l'îlot est symétrique, trois
+directions suffisent à en reconstruire seize, et la climatologie réelle d'un site peut s'appliquer
+aussi bien aux mesures qu'aux calculs. La classe de confort se valide alors comme une vitesse.
+
+La section~\ref{sec-cas} présente l'îlot, le climat et les critères d'acceptation, fixés avant le
+premier calcul. La section~\ref{sec-modele} décrit le modèle numérique, la section~\ref{sec-verif} sa
+vérification et la section~\ref{sec-valid} sa validation, de la vitesse à la décision. La
+section~\ref{sec-protections} applique le modèle à quatre protections ; la section~\ref{sec-limites}
+en discute les limites.
+
+% =====================================================================================
+\section{Cas étudié}\label{sec-cas}
+
+\subsection{L'îlot et les essais}
+L'îlot compte $3 \times 3$ parcelles carrées de côté $D = 20$~m, séparées par des rues de même largeur
+(Fig.~\ref{fig-geometrie}). Huit parcelles portent des immeubles cubiques de 20~m. La parcelle
+centrale prend trois états mesurés en soufflerie : libre, immeuble de 20~m, tour de 40~m. La maquette
+est au 1/100 ($D = 0,2$~m). Des thermistances mesurent la vitesse moyenne à 2~m du sol (grandeur
+réelle) en 120 points des rues centrales, pour des vents à 0°, 22,5° et 45° : soit
+$3 \times 3 \times 120 = 1080$ mesures. Le nombre de Reynolds, formé sur $D$ et sur la vitesse
+d'approche au niveau des toits, vaut environ $5\cdot10^4$ ($5,2\cdot10^4$ selon la documentation des
+essais, $4,9\cdot10^4$ dans le calcul).
+
+Toutes les vitesses sont rapportées à la vitesse d'approche à la même hauteur de 2~m,
+$U_\text{ref} = 2,434$~m/s en soufflerie. Le rapport de vitesse $R = U/U_\text{ref}$ dit donc combien
+de fois le bâti accélère ($R > 1$) ou abrite ($R < 1$) le piéton.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/geometrie.pdf}
+\caption{L'îlot étudié. (a) Plan, avec les 120 points de mesure (points bleus), la zone d'étude
+(tirets) et les trois directions de vent ; (b) à (f) élévations de la tour et des quatre protections,
+en coupe par l'axe de la tour ; (g) écrans d'angle vus en plan.}
+\label{fig-geometrie}
+\end{figure*}
+
+\subsection{Climat et critère de confort}
+Le site est placé dans le climat de Lille. La climatologie repose sur quinze années d'observations
+horaires de la station de Lille-Lesquin, de 2010 à 2024 : 131\,375 heures où la force et la direction
+du vent à 10~m sont toutes deux connues \citep{meteofrance2026}. Le vent moyen y vaut 4,2~m/s ; les
+secteurs sud à ouest dominent, avec un secteur secondaire au nord-est (Fig.~\ref{fig-rose}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/rose.pdf}
+\caption{Rose des vents de Lille-Lesquin, 2010--2024 : fréquence par direction d'origine et par force
+(observations par pas de 10°).}
+\label{fig-rose}
+\end{figure}
+
+Le vent de la station est transporté au site par la hauteur de mélange, $h_m = 60$~m, au-dessus de
+laquelle la rugosité locale n'agit plus \citep{wieringa1986} :
+\begin{equation}
+\frac{U_\text{2 m, site}}{U_{10}} = \frac{\ln(h_m/z_s)}{\ln(10/z_s)}\,
+\frac{U_a(\text{2 m})}{U_a(h_m)} = 0,639,
+\label{eq-transfert}
+\end{equation}
+où $z_s = 0,03$~m est la rugosité d'un aérodrome et $U_a$ le profil d'approche mesuré en soufflerie.
+La probabilité annuelle de dépasser un seuil $U_s$ en un point s'obtient en sommant les seize secteurs
+de vent $i$ :
+\begin{equation}
+P(U > U_s) = \sum_{i=1}^{16} P_i\!\left(U_{10} > \frac{U_s}{0,639\,R_i}\right),
+\label{eq-depassement}
+\end{equation}
+où $P_i$ est la fréquence observée dans le secteur $i$ et $R_i$ le rapport de vitesse du point pour ce
+secteur. La norme NEN~8100 en tire cinq classes, avec $U_s = 5$~m/s : A sous 2,5\,\% du temps, B
+jusqu'à 5\,\%, C jusqu'à 10\,\%, D jusqu'à 20\,\% et E au-delà \citep{willemsen2007}. Les classes A et
+B conviennent au séjour, C à la promenade et D au seul passage rapide. Un second critère définit le
+danger : 15~m/s dépassés plus de 0,3\,\% du temps.
+
+\subsection{De trois directions à seize}\label{sec-symetrie}
+L'îlot est inchangé par les huit symétries du carré. Une direction de vent quelconque, prise par pas de
+22,5°, est donc l'image de l'une des trois directions étudiées, et le champ correspondant s'obtient en
+appliquant la même symétrie. Les 120 points de mesure forment eux aussi un ensemble invariant : la
+reconstruction s'applique aux mesures sans aucune interpolation. Sur des champs analytiques, elle est
+exacte à la précision machine.
+
+\subsection{Critères fixés avant calcul}
+Onze critères ont été écrits avant le premier calcul et n'ont pas été modifiés ensuite
+(tableau~\ref{tab-criteres}). Les critères V portent sur la vérification, les critères A sur la
+vitesse, avec les seuils usuels de la dispersion atmosphérique et de l'action COST~732
+\citep{disabatino2011}, et les critères D sur la décision.
+
+\begin{table*}[t]
+\caption{Critères d'acceptation, fixés avant le premier calcul, et résultats (modèle retenu, maillage de
+production, sauf V1).}\label{tab-criteres}
+\small
+\begin{tabularx}{\textwidth}{@{}lYlll@{}}
+\toprule
+Critère & Grandeur & Seuil & Résultat & Verdict \\
+\midrule
+\tableau{criteres}
+\bottomrule
+\end{tabularx}
+\end{table*}

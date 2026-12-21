@@ -1,0 +1,86 @@
+% =====================================================================================
+\section{Modèle numérique}\label{sec-modele}
+
+\subsection{Équations et modèles de turbulence}
+Les équations de Navier--Stokes moyennées (RANS), incompressibles et stationnaires, sont résolues sous
+OpenFOAM~13 \citep{weller1998,greenshields2025}, avec le module \code{incompressibleFluid} de
+\code{foamRun}. Quatre modèles de turbulence à deux équations sont comparés : $k$--$\varepsilon$
+standard \citep{launder1974}, $k$--$\varepsilon$ RNG \citep{yakhot1992}, $k$--$\varepsilon$ réalisable
+\citep{shih1995} et $k$--$\omega$ SST \citep{menter1994}. Le tableau~\ref{tab-numerique} résume les
+réglages.
+
+\begin{table}[t]
+\caption{Paramètres du modèle numérique.}\label{tab-numerique}
+\small
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
+\toprule
+Paramètre & Valeur \\
+\midrule
+Logiciel & OpenFOAM 13 (Foundation), \code{foamRun}, module \code{incompressibleFluid} \\
+Échelle & celle de la soufflerie (1/100), $\nu = 1,5\cdot10^{-5}$ m²/s \\
+Couplage & SIMPLEC ; relaxation 0,9 ($\mathbf{u}$) et 0,8 (turbulence) \\
+Convection & ordre 2 : \code{linearUpwind} ($\mathbf{u}$), \code{limitedLinear} ($k$, $\varepsilon$, $\omega$) \\
+Diffusion & \code{Gauss linear corrected} \\
+Domaine & 10$D$ en amont de l'îlot, 20$D$ en aval, 10 à 20$D$ sur les côtés, 10$D$ de haut \\
+Maillage & hexaèdres orthogonaux, 12 mailles par côté d'immeuble \\
+Entrée & profils mesurés de $U$ et $k$ ; $\varepsilon$ par équilibre production--dissipation \\
+Sol & loi de paroi rugueuse, $z_0 = 1,2$~mm (0,12~m réel) \\
+Façades, toits & loi de paroi lisse \\
+Sommet, côtés & glissement ; plan de symétrie à 0° \\
+Sortie & pression imposée \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Domaine et maillage}
+Le maillage est un produit tensoriel d'hexaèdres orthogonaux, écrit directement par un générateur
+propre à l'étude (Fig.~\ref{fig-maillage}). Les bâtiments sont des mailles retirées ; l'auvent et les
+écrans sont des parois sans épaisseur. Toutes les variantes d'un même niveau partagent donc exactement
+les mêmes lignes de grille : un écart entre deux aménagements ne peut pas venir du maillage.
+
+Au niveau de production, un côté d'immeuble compte $N = 12$ mailles, uniformes dans tout l'îlot. Le
+plan piéton se trouve dans la cinquième maille au-dessus du sol ; le guide de l'AIJ en demande au moins
+trois et recommande dix mailles par côté \citep{tominaga2008}. Le domaine compte 470\,000 mailles, ou
+220\,000 à 0°, où un demi-domaine suffit. La raison de croissance reste inférieure à 1,22.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/maillage.pdf}
+\caption{Maillage de production ($N = 12$ mailles par côté d'immeuble) autour de la tour.}
+\label{fig-maillage}
+\end{figure}
+
+\subsection{Profil d'approche et sol rugueux}\label{sec-profil}
+L'entrée reçoit le profil de vitesse mesuré en soufflerie et l'énergie turbulente déduite de
+l'écart type mesuré, $k = \sigma_u^2$. Cette règle de l'AIJ a été contrôlée sur le cas~A, où les trois
+composantes sont mesurées : $k/\sigma_u^2$ y vaut 0,85 à 1,0 sur l'essentiel de la hauteur. La
+dissipation suit l'équilibre local, $\varepsilon = C_\mu^{1/2}\, k\, \mathrm{d}U/\mathrm{d}z$.
+
+Un profil imposé à l'entrée se déforme avant d'atteindre l'îlot si la rugosité du sol ne lui
+correspond pas \citep{blocken2007}. Un calcul préalable en domaine vide a donc servi de réglage
+(Fig.~\ref{fig-profil}). Avec la rugosité déduite du profil mesuré ($z_0 = 0,44$~mm), le vent à 2~m
+dépasse la mesure de 10,7\,\% au droit de la tour ; avec $z_0 = 1,2$~mm, l'écart tombe à 1,3\,\%.
+Cette valeur est retenue pour tous les calculs. L'énergie turbulente s'écarte davantage : de
+$+14\,\%$ à 2~m et de $-19\,\%$ à 20~m.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/profil.pdf}
+\caption{Profils d'approche de la vitesse et de l'énergie turbulente : mesurés, imposés à l'entrée, et
+calculés en domaine vide au droit de la tour pour deux rugosités de sol.}
+\label{fig-profil}
+\end{figure}
+
+\subsection{Comparer la même vitesse}\label{sec-scalaire}
+Une thermistance ne connaît pas la direction du vent : elle mesure la moyenne de la norme de la vitesse
+instantanée, $\langle|\mathbf{u}|\rangle$, turbulence comprise. Le calcul RANS donne la norme de la
+moyenne, $U = |\langle\mathbf{u}\rangle|$, et $k$. L'écart est faible dans un vent établi, mais
+important dans un sillage, où la vitesse moyenne est presque nulle et l'air agité. Pour des
+fluctuations gaussiennes isotropes d'écart type $s = (2k/3)^{1/2}$, le passage est exact :
+\begin{equation}
+\langle|\mathbf{u}|\rangle = s\sqrt{\tfrac{2}{\pi}}\;e^{-U^2/2s^2}
+ + \left(U + \frac{s^2}{U}\right)\operatorname{erf}\!\left(\frac{U}{s\sqrt{2}}\right).
+\label{eq-scalaire}
+\end{equation}
+Cette formule, contrôlée par tirage aléatoire, sert à toutes les comparaisons.
+\citet{tominaga2004} utilisent dans le même but la borne supérieure $(U^2 + 2k)^{1/2}$.

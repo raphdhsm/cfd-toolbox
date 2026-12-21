@@ -1,0 +1,54 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+solver          incompressibleFluid;
+
+libs            ("libatmosphericModels.so");    // loi de paroi rugueuse (z0)
+
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         @NITER@;
+deltaT          1;                              // stationnaire : 1 pas = 1 itération SIMPLEC
+
+writeControl    timeStep;
+writeInterval   @NITER@;
+purgeWrite      1;
+writeFormat     binary;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+runTimeModifiable true;
+
+functions
+{
+    // vitesse et énergie turbulente aux points de mesure : suivi de la convergence
+    sondes
+    {
+        type            probes;
+        libs            ("libsampling.so");
+        writeControl    timeStep;
+        writeInterval   10;
+        fields          (U k);
+        #include        "points_sondes"
+    }
+
+    // moyenne sur la fin du calcul : un éventuel cycle limite ne biaise pas le résultat
+    moyenne
+    {
+        type            fieldAverage;
+        libs            ("libfieldFunctionObjects.so");
+        startTime       @NMOY@;
+        writeControl    writeTime;
+        fields
+        (
+            U { mean on; prime2Mean off; base iteration; }
+            k { mean on; prime2Mean off; base iteration; }
+            p { mean on; prime2Mean off; base iteration; }
+        );
+    }
+}

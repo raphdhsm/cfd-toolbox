@@ -1,0 +1,18 @@
+{
+  "fige_le": "2026-12-20, avant le premier calcul",
+  "objet": "Confort au vent des piétons au pied d'une tour de 40 m dans un îlot de 3 x 3 immeubles de 20 m",
+  "criteres": [
+    {"id": "V1", "nature": "vérification code-à-code", "grandeur": "longueur de recirculation X_F/b derrière la tour isolée 2:1:1 (AIJ cas A), modèle k-epsilon standard", "seuil": "dans l'étendue des huit calculs publiés : 1,66 à 2,70", "source": "Tominaga et al. (2004), tableau 1"},
+    {"id": "V2", "nature": "vérification", "grandeur": "profil incident à l'emplacement de l'îlot, domaine vide : écart de U à z = 0,1 D par rapport au profil mesuré", "seuil": "5 %"},
+    {"id": "V3", "nature": "vérification", "grandeur": "convergence itérative : variation RMS du rapport de vitesse aux 120 points sur les 200 dernières itérations", "seuil": "0,005"},
+    {"id": "V4", "nature": "vérification", "grandeur": "GCI du maillage de production sur le rapport de vitesse moyen des 120 points", "seuil": "5 %"},
+    {"id": "A1", "nature": "validation", "grandeur": "biais fractionnel |FB| du rapport de vitesse, 1080 mesures (AIJ cas C)", "seuil": "0,30", "source": "COST 732"},
+    {"id": "A2", "nature": "validation", "grandeur": "NMSE", "seuil": "4", "source": "COST 732"},
+    {"id": "A3", "nature": "validation", "grandeur": "FAC2", "seuil": "0,50", "source": "COST 732"},
+    {"id": "A4", "nature": "validation", "grandeur": "taux de réussite q (D = 0,25 ; W = 0,05)", "seuil": "66 %", "source": "VDI 3783-9"},
+    {"id": "D1", "nature": "validation de la décision", "grandeur": "part des 120 points où la classe de confort calculée (NEN 8100) est la classe déduite des mesures, pour la tour", "seuil": "70 %"},
+    {"id": "D2", "nature": "validation de la décision", "grandeur": "part des 120 points où l'écart de classe ne dépasse pas une classe", "seuil": "95 %"},
+    {"id": "D3", "nature": "validation de la décision", "grandeur": "corrélation entre l'effet mesuré et l'effet calculé de la tour (1D vers 2D) sur le rapport de vitesse, 3 directions x 120 points", "seuil": "r >= 0,70"}
+  ],
+  "regle": "Les seuils ne sont pas modifiés après coup ; un critère non atteint est rapporté comme tel."
+}

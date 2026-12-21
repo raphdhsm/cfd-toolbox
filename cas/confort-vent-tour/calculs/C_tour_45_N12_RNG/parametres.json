@@ -1,0 +1,20 @@
+{
+ "geom": "ilot",
+ "config": "tour",
+ "N": 12,
+ "angle": 45,
+ "modele": "RNGkEpsilon",
+ "niter": 1000,
+ "nmoy": 700,
+ "init": null,
+ "sol": "rugueux",
+ "fact_k": 1.0,
+ "fact_eps": 1.0,
+ "relaxU": 0.9,
+ "relaxT": 0.8,
+ "resP": 1e-06,
+ "resU": 1e-07,
+ "domaine": null,
+ "z0": 0.0012,
+ "ncell": 470448
+}

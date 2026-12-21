@@ -1,0 +1,89 @@
+% =====================================================================================
+\section{Limites et perspectives}\label{sec-limites}
+La chaîne est validée de la vitesse jusqu'à la classe, mais sur un seul îlot et pour un seul modèle de
+calcul. Le tableau~\ref{tab-limites} résume les limites qui en découlent.
+
+\begin{table*}[t]
+\caption{Limites de l'étude, conséquences et pistes d'amélioration.}\label{tab-limites}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}YY@{}}
+\toprule
+Limite & Conséquence & Piste d'amélioration \\
+\midrule
+RANS stationnaire & pas de lâcher tourbillonnaire : sillage moyen trop long (deux fois derrière la
+tour isolée), vitesse sous-estimée dans les zones abritées & simulation des grandes échelles (LES) sur
+les configurations retenues \\\addlinespace[2pt]
+Îlot idéalisé, essai unique & neuf parcelles carrées, rues de largeur égale à la hauteur : une
+géométrie favorable au maillage orthogonal & reprendre la chaîne sur un quartier réel mesuré
+\\\addlinespace[2pt]
+Choix du modèle sur les mesures de la tour & léger avantage au modèle retenu sur ce cas & validation
+indépendante sur les 720 autres mesures (faite) ; second modèle conservé \\\addlinespace[2pt]
+Sol de la maquette & la documentation des mesures ne décrit pas le sol entre les immeubles ; supposé
+rugueux ici. Un sol lisse réduit le biais de vitesse sur la tour ($-0,022$ contre $-0,052$), mais porte le
+temps de dépassement aux 120 points à 6,6\,\%, contre 5,7\,\% avec un sol rugueux et
+5,9\,\% mesurés & essai documenté jusqu'à
+l'état de surface \\\addlinespace[2pt]
+Protections non mesurées & leur effet n'est validé qu'indirectement, par l'effet de la tour et par la
+stabilité du classement entre modèles et maillages & essais en soufflerie des variantes \\\addlinespace[2pt]
+Climat transféré d'une station & la rugosité de la station déplace le temps moyen de dépassement de
+$-13$ à $+23\,\%$ & rugosité de la station tirée de ses propres mesures de rafales ; mât sur le site
+\\\addlinespace[2pt]
+Variabilité d'une année à l'autre & temps de dépassement de 4,6 à 8,4\,\% selon l'année & quinze
+années de données (fait) \\\addlinespace[2pt]
+Vitesse moyenne seule & le critère de confort porte sur la vitesse moyenne horaire ; les rafales et le
+critère de danger reposent sur la même vitesse moyenne & facteur de rafale tiré de $k$, à valider \\\addlinespace[2pt]
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table}[t]
+\caption{Sensibilité de l'évaluation de la tour (zone commune, 2700~m²) : temps moyen et maximal au-dessus
+de 5~m/s, part de la surface en classes C à E et en classes D à E. Référence : $k$--$\varepsilon$ RNG, $N = 12$,
+$z_s = 0,03$~m, années 2010 à 2024.}\label{tab-sensibilites}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}Ycccc@{}}
+\toprule
+Hypothèse & $\overline{P}$ (\%) & $P_\text{max}$ (\%) & C--E (\%) & D--E (\%) \\
+\midrule
+\tableau{sensibilites}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Deux limites pèsent plus que les autres. La première est le modèle lui-même. Le RANS stationnaire sous-estime
+la vitesse de 9,5\,\% en moyenne. Aux 120 points, le temps de dépassement est sous-estimé de 2\,\% (tour)
+à 26\,\% (immeuble), et 12,5 à 22\,\% des points sont classés trop favorablement sur la parcelle libre
+et l'immeuble. Un résultat RANS penche donc vers l'optimisme ; une classe limite mérite d'être lue comme la
+classe suivante. La seconde est le climat. Sur la tour, la rugosité attribuée à la station déplace le temps
+moyen de dépassement de $-13$ à $+23\,\%$, autant que le choix du modèle de turbulence ($-23\,\%$ avec
+le $k$--$\varepsilon$ standard), plus que l'état du sol dans l'îlot ($+15\,\%$ s'il est lisse) et bien plus
+que le maillage ($-5\,\%$ avec $N = 8$, $+1\,\%$ avec $N = 16$) (tableau~\ref{tab-sensibilites}). D'une année à l'autre, ce temps varie de 4,6 à 8,4\,\%, et la part de
+la zone en classe~D de 0,2 à 31\,\%. Le confort au vent dépend donc autant des données météorologiques
+que de la mécanique des fluides : un calcul validé ne suffit pas sans une climatologie longue et un
+transfert au site justifié.
+
+% =====================================================================================
+\section{Conclusion}
+Un calcul RANS stationnaire classe-t-il correctement le confort au vent au pied d'une tour ? Sur l'îlot du
+cas~C de l'AIJ, oui, à une classe près. Le $k$--$\varepsilon$ RNG retrouve la classe mesurée en 77\,\% des
+points autour de la tour et ne s'en écarte jamais de plus d'une classe. Le score tient sur deux états du bâti
+qui n'ont pas servi à choisir le modèle (79 et 77\,\%), mais les erreurs y penchent vers l'optimisme.
+
+Prédit-il l'effet d'une modification du bâti ? Oui pour les effets forts : celui de la tour est retrouvé avec
+une corrélation de 0,85 et le bon signe en 90\,\% des points où il dépasse 0,1, mais avec une amplitude
+exagérée d'environ un quart. Les effets faibles restent incertains jusque dans leur signe.
+
+Neuf des onze critères fixés avant calcul sont tenus. Les deux autres relèvent de la vérification : le
+sillage de la tour isolée est plus long que dans les calculs publiés, ce que l'ordre du schéma de convection
+explique pour plus de la moitié, et l'indice de convergence en maillage vaut 7,4\,\% pour un seuil de 5\,\%.
+
+Parmi les quatre protections, abaisser la tour à 30~m est de loin la plus efficace : le temps passé
+au-dessus de 5~m/s tombe de 5,9 à 3,3\,\%, et 82\,\% des rues retrouvent les classes A ou B. Un auvent ou un
+socle de 5~m en retire environ un quart, et des écrans d'angle ne protègent que le pied de la tour. L'auvent
+et le socle suppriment presque la gêne due à la tour par vent de face, mais 87\,\% du temps de dépassement
+vient des vents obliques.
+
+Trois règles en découlent pour un projet : juger une protection sur toutes les directions pondérées par le
+climat, et non sur le seul vent de face ; lire une classe limite comme la classe suivante ; traiter les
+données de vent avec autant de soin que le calcul, car elles pèsent autant sur le résultat.
