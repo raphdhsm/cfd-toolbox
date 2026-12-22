@@ -1,0 +1,10 @@
+\textbf{Résumé :} Un foil de wing se juge sur l'eau par sa vitesse de décollage, sa traînée et la place où il faut appuyer
+sur la planche. Cette étude relie ces grandeurs à la géométrie par une chaîne automatique : tableur FreeCAD, maillage SALOME,
+calcul RANS OpenFOAM~13, équilibre du pratiquant. La chaîne est validée sur une aile tractée en bassin par la NACA
+\citep{wadlin1955}, à deux distances de la surface. La pente de portance calculée s'écarte des mesures de
+\ecartPenteA{} et \ecartPenteB\,\%, et l'effet de la surface est retrouvé. La traînée est surestimée de
+\excesMin{} à \excesMax\,\%, ce qui fait manquer deux des sept critères fixés avant calcul : la couche limite, turbulente
+partout dans le calcul, est en partie laminaire sur l'aile polie. Appliquée à un foil de 800~cm$^2$ pour un pratiquant de
+81,5~kg équipé, la chaîne prédit un décollage dès \vMini~m/s, une traînée de \DHuit~N à 8~m/s, d'environ \DbasHuit~N si le
+foil est lisse, et la cavitation vers \caviteAile~m/s. Le calage du stab commande la position des appuis : à $-1,5$°, elle
+recule de \reculAppuis~cm entre 5 et 12~m/s ; à $-3,5$°, elle ne varie que de \reculAppuisAlt~cm.

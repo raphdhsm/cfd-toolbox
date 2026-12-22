@@ -1,0 +1,16 @@
+{
+ "aile_S": 96.0,
+ "aile_b": 80.0,
+ "aile_cma": 120.0,
+ "aire_bout": 1.0,
+ "amont": 1200.0,
+ "aval": 3000.0,
+ "bassin": 1,
+ "cote": 40.0,
+ "echelle": 1.0,
+ "fond": 1300.0,
+ "immersion": 1300.0,
+ "nu": 1.1e-06,
+ "stab_calage": 0.0,
+ "vitesse": 8.0
+}

@@ -1,0 +1,28 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      nut;
+}
+
+dimensions      [0 2 -1 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    "(entree|sortie|lointain|surface)"
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    "(aile|stab|fuselage|mat)"
+    {
+        type            nutUSpaldingWallFunction;   // loi de Spalding : valable quel que soit y+
+        value           uniform 0;
+    }
+    symetrie
+    {
+        type            symmetryPlane;
+    }
+}

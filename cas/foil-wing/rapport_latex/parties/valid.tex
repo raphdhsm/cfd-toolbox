@@ -1,0 +1,83 @@
+% =====================================================================================
+\section{Validation sur les essais en bassin}\label{sec-valid}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/essais.pdf}
+\caption{Aile d'allongement 4 : calculs et mesures de \citet{wadlin1955}. Cercles creux : essais à 30~pieds par seconde ;
+petits points : autres vitesses, de 15 à 35~pieds par seconde. Les courbes grises ajoutent la traînée induite théorique à la
+traînée du profil selon NeuralFoil, couche limite turbulente ou transition naturelle.}
+\label{fig-essais}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Critères de validation fixés avant calcul.}\label{tab-criteres}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}lYYYc@{}}
+\toprule
+& Grandeur & Seuil & Écart obtenu & Tenu \\
+\midrule
+\lignes{criteres}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table*}[t]
+\caption{Aile d'essai : calculs et mesures. La portance mesurée est lue sur la droite de portance à la même incidence, la
+traînée mesurée sur la polaire à la même portance.}\label{tab-points}
+\centering\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+Immersion & Incidence & \multicolumn{3}{c}{$C_L$} & \multicolumn{3}{c}{$C_D$} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+(cordes) & (°) & calcul & essai & écart & calcul & essai & écart \\
+\midrule
+\lignes{points}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Portance}
+La pente de portance calculée vaut \penteA{} par degré à 3,09~cordes d'immersion et \penteB{} à 0,59~corde, soit
+\ecartPenteA\,\% et \ecartPenteB\,\% par rapport aux essais (tableau~\ref{tab-criteres}, Fig.~\ref{fig-essais}a). Approcher
+l'aile de la surface lui retire \perte\,\% de sa pente, contre \perteEssai\,\% à l'essai. C'est l'effet le plus propre aux
+foils, et il justifie de traiter la surface comme un plan à pression imposée. Sur les six points
+(tableau~\ref{tab-points}), l'écart quadratique moyen est de \rmsCL{} sur $C_L$, pour une dispersion des mesures de
+\dispersionCL.
+
+La théorie potentielle, résolue ici par une nappe d'anneaux tourbillonnaires et son image au-dessus de l'eau
+\citep{katz2001}, donne \penteTheorieA{} et \penteTheorieB{} par degré, soit \ecartTheorieCalculA{} et
+\ecartTheorieCalculB\,\% de moins que le calcul, et une perte de pente de \perteTheorie\,\%. Calcul et théorie s'accordent
+donc sur l'effet de la surface ; c'est la pente mesurée loin d'elle qui les dépasse tous les deux.
+
+\subsection{Traînée}\label{sec-trainee}
+Les deux critères de traînée sont manqués : à portance égale, le calcul dépasse la mesure de \excesMin{} à \excesMax\,\%. Le
+régime de la couche limite explique \partTransitionPct\,\% de cet écart en moyenne.
+
+La traînée a deux origines. La première, dite induite, est le prix de la portance sur une aile d'envergure finie ; la théorie
+potentielle la donne. La seconde est celle du profil : frottement et forme. À 4° et 3,09~cordes, la part induite retirée, il
+reste \quatreProfil{} par le calcul et \quatreProfilEssai{} à l'essai. NeuralFoil \citep{sharpe2025}, un réseau de neurones
+entraîné sur XFOIL \citep{drela1989}, donne \quatreTurbulent{} pour une couche limite turbulente dès 5\,\% de la corde et
+\quatreNaturel{} pour une transition naturelle, avec le niveau de perturbation retenu par \citet{day2019} pour un bassin de
+traction ($N_{crit} = 4$). Sur toute la plage, la mesure suit la courbe naturelle à \ecartMesureTheorieMax{} près, tandis que
+le calcul longe la courbe turbulente (Fig.~\ref{fig-essais}b et c). L'aile d'essai, polie, est donc en partie laminaire, ce
+qu'un calcul turbulent partout ne peut pas représenter.
+
+Retirer à chaque calcul la différence entre les deux régimes ramène l'écart à la mesure entre \corrigeMin{} et
+\corrigeMax\,\%, \corrigeMoyen\,\% en moyenne (losanges creux). La même correction, au Reynolds de chaque pièce, donnera plus
+loin une estimation de la traînée d'un foil lisse. Il reste un excès de traînée de profil. À portance presque nulle, le calcul donne \basCalcul{}, contre \basNeuralfoil{} selon
+NeuralFoil et \basHoerner{} selon les formules de \citet{hoerner1965} : c'est \excesHoerner{} à \excesNeuralfoil\,\% de trop.
+Affiner le maillage ne le réduit pas (section~\ref{sec-gci}). C'est l'incertitude propre à la méthode sur la traînée de profil.
+
+\subsection{Incidence donnée par l'eau}
+L'aile à 1° dans une eau inclinée de 3°, sans fond ni murs, porte et traîne comme l'aile à 4° dans son bassin, à \eauCL\,\% et
+\eauCD\,\% près. L'artifice employé pour le foil ne change donc pas les conclusions.
+
+\subsection{Ce que la validation autorise}
+La portance est prédite à \rmsCL{} près sur $C_L$, l'équivalent de \equivalentAlpha° d'incidence : l'assiette et la vitesse de
+décollage du foil sont donc fiables. La traînée calculée est
+celle d'un foil à couche limite turbulente : une surface rugueuse, encrassée ou une eau agitée. Celle d'un foil lisse en eau
+calme est plus faible ; elle est estimée avec la correction précédente, qui reste de \corrigeMoyenAbs\,\% en moyenne au-dessus des
+mesures sur l'aile d'essai. Le moment de tangage n'a pas été mesuré en bassin : la position des appuis repose sur la seule
+répartition calculée des efforts.

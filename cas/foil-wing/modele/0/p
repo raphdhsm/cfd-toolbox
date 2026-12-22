@@ -1,0 +1,36 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      p;
+}
+
+// p est la pression motrice divisée par rho (la gravité n'apparaît pas)
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    "(entree|sortie|lointain)"
+    {
+        type            freestreamPressure;
+        freestreamValue uniform 0;
+    }
+    surface
+    {
+        // Surface de l'eau à grand nombre de Froude : pression constante sur un plan fixe.
+        // (Fr = U/sqrt(g*corde) vaut 7,5 à 8 m/s : la gravité n'a pas le temps d'agir)
+        type            fixedValue;
+        value           uniform 0;
+    }
+    "(aile|stab|fuselage|mat)"
+    {
+        type            zeroGradient;
+    }
+    symetrie
+    {
+        type            symmetryPlane;
+    }
+}

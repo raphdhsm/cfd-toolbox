@@ -1,0 +1,113 @@
+% =====================================================================================
+\section{Introduction}
+Un foil de wing est une petite voilure immergée sous une planche : une aile avant qui porte, un stab qui équilibre, un
+fuselage qui les relie et un mât qui traverse la surface. Trois questions décident de son dessin. À partir de quelle
+vitesse porte-t-il son pratiquant ? Combien traîne-t-il ? Où faut-il pousser sur la planche pour le tenir en équilibre ?
+Le calcul y répond avant de fabriquer un moule, à condition de savoir ce qu'il vaut.
+
+C'est l'objet de cette étude. Une chaîne automatique relie un modèle FreeCAD à un maillage SALOME et à un calcul
+OpenFOAM~13. Elle est d'abord jugée sur les essais d'une aile en bassin de traction publiés par
+\citet{wadlin1955}, avec la même méthode de maillage, le même modèle et les mêmes schémas que pour le foil. Elle est
+ensuite appliquée à un foil complet, du décollage à la vitesse où l'eau commence à caviter.
+
+% =====================================================================================
+\section{Cas étudiés}\label{sec-cas}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/geometrie.pdf}
+\caption{Le foil étudié, à 50~cm d'immersion. La partie émergée du mât et la planche ne sont pas calculées.}
+\label{fig-geometrie}
+\end{figure*}
+
+\subsection{Le foil}
+Le foil est dessiné pour un pratiquant confirmé de 70~kg, soit 81,5~kg avec le matériel, en vent moyen et sur eau plate
+(Fig.~\ref{fig-geometrie}). L'aile avant a une surface de 800~cm$^2$, un allongement de 7 et un profil NACA~2412. Le stab,
+de profil NACA~0012, fait 143~cm$^2$, soit 18\,\% de l'aile ; il est placé 65~cm plus loin et calé à $-1,5$° par rapport à
+elle. Le mât a une corde de 12~cm, un profil NACA~0013 et un bord de fuite de 1,2~mm. Le cahier des charges demande de
+voler à 5~m/s, soit 10~nœuds.
+
+À 8~m/s, le nombre de Reynolds de l'aile vaut $8,5\cdot10^5$ sur sa corde moyenne, celui du stab $3,5\cdot10^5$ et celui du
+mât $8,7\cdot10^5$. L'eau est à 16~°C ($\nu = 1,1\cdot10^{-6}$~m$^2$/s).
+
+\subsection{Les essais de référence}\label{sec-essais}
+\citet{wadlin1955} ont tracté au centre Langley de la NACA une aile rectangulaire d'allongement 4, de 20,3~cm de corde et
+81,3~cm d'envergure, en acier poli. Son profil est un NACA~64$_1$A412. Le cas retenu est tracté à 9,14~m/s
+(30~pieds par seconde), soit un Reynolds de $1,74\cdot10^6$, à deux immersions : 3,09~cordes, où la surface compte peu, et
+0,59~corde, où elle retire près d'un cinquième de la pente de portance. L'immersion du foil étudié, 4,3 cordes moyennes, est
+proche du premier cas. La traînée du support a été mesurée à part et retranchée par les auteurs.
+
+Le rapport donne les cotes du profil en tableau et les efforts en figures. Les points de mesure ont été relevés sur ces
+figures, chaque symbole étant repéré par rapport à la grille du graphique. Ce relevé est exact à une livre près en portance,
+un dixième de livre en traînée et quelques centièmes de degré. Les auteurs ne donnent pas d'incertitude. À 30~pieds par
+seconde, l'écart type des points autour de la droite de portance vaut \dispersionCL{} sur $C_L$, et la pente mesurée
+varie de $\pm$\dispersionPente{} selon la vitesse.
+
+\subsection{Critères fixés avant calcul}\label{sec-criteres}
+Sept critères ont été écrits avant le premier résultat et n'ont pas été modifiés ensuite (tableau~\ref{tab-criteres}).
+Le critère V6 devait être difficile à tenir : l'aile d'essai est polie, donc en partie laminaire, alors que le calcul est
+turbulent partout.
+
+% =====================================================================================
+\section{Modèle numérique}\label{sec-modele}
+
+\subsection{Une chaîne sans intervention}
+Le foil est défini par un tableur FreeCAD : surface, allongement, profils, calages, longueurs. Un script exporte les pièces ;
+SALOME construit le domaine, reconnaît chaque face par sa position et maille ; un convertisseur écrit directement le maillage
+au format d'OpenFOAM ; un lanceur enchaîne les incidences et arrête chaque calcul quand la portance et la traînée varient de
+moins de 0,2\,\% sur 100 itérations. Changer une case du tableur suffit à relancer l'ensemble. L'aile d'essai suit le même
+chemin, à partir des cotes publiées de son profil.
+
+\subsection{Domaine et surface de l'eau}\label{sec-surface}
+Le demi-foil est placé dans un domaine qui s'étend à 10~cordes en amont, 26 en aval, 13 sur le côté et 11 en dessous. Pour
+l'aile d'essai, les parois du bassin (5,5~m de large, 1,8~m de fond) sont représentées par des plans glissants.
+
+La surface de l'eau est un plan fixe où la pression est imposée. C'est la limite d'un grand nombre de Froude : à 8~m/s, il
+vaut 7,5 sur la corde et 3,6 sur l'immersion, et la gravité n'a pas le temps d'agir sur l'écoulement autour du foil. À 5~m/s, il
+tombe à 4,7 et 2,3 : l'hypothèse y est plus grossière. Les vagues et les embruns ne sont donc pas calculés. C'est aussi l'hypothèse de la théorie de \citet{wadlin1955}, où la surface équivaut à une
+aile image de même circulation, placée symétriquement au-dessus de l'eau.
+
+L'incidence du foil est donnée en inclinant l'eau et non le foil : un seul maillage suffit à toute une polaire. L'eau traverse
+alors légèrement le plan de la surface. Cet artifice est contrôlé sur l'aile d'essai, elle-même inclinée dans son bassin
+(critère V7).
+
+\subsection{Équations et schémas}
+Les équations de Navier--Stokes moyennées, stationnaires et incompressibles, sont résolues par le module
+\code{incompressibleFluid} d'OpenFOAM~13 \citep{weller1998,greenshields2025}. Le modèle $k$--$\omega$ SST \citep{menter1994} est
+actif partout : la couche limite est turbulente dès le bord d'attaque. La paroi est traitée par la loi unique de
+\citet{spalding1961}. Tous les schémas sont d'ordre~2 pour la vitesse ; leur choix est justifié en
+section~\ref{sec-bande}. Le tableau~\ref{tab-modele} résume les réglages.
+
+\begin{table}[t]
+\caption{Paramètres du modèle numérique.}\label{tab-modele}
+\small
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
+\toprule
+Paramètre & Valeur \\
+\midrule
+Logiciels & FreeCAD, SALOME~9.16 (NETGEN), OpenFOAM~13 (Foundation) \\
+Couplage & SIMPLEC ; relaxation 0,7 ($p$), 0,8 ($\mathbf{u}$), 0,7 (turbulence) \\
+Convection & \code{linearUpwind} sur $\mathbf{u}$, gradient non limité ; \code{limitedLinear} sur $k$ et $\omega$ \\
+Turbulence & $k$--$\omega$ SST, sans transition ; intensité amont de 0,5\,\% \\
+Paroi & loi de Spalding, $y^+$ moyen de \yplusFoil{} sur l'aile \\
+Couches & 7 couches de prismes, raison 1,28, première maille de 0,22~mm \\
+Volume & tétraèdres, resserrés dans les sillages \\
+Mailles & \maillesMoyen{} millions pour le demi-foil (production) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/maillage.pdf}
+\caption{Maillage de production autour de l'aile avant.}
+\label{fig-maillage}
+\end{figure*}
+
+\subsection{Maillage}
+La surface est couverte de triangles par NETGEN \citep{schoberl1997}, resserrés au bord d'attaque selon le rayon de courbure et au bord de fuite selon son
+épaisseur. Sept couches de prismes couvrent la couche limite, puis des tétraèdres remplissent le reste
+(Fig.~\ref{fig-maillage}). Un mailleur automatique laisse toujours quelques tétraèdres écrasés, et un seul suffit à faire
+échouer le contrôle de qualité d'OpenFOAM : le convertisseur les repère avec les mêmes critères et les fusionne avec une
+maille voisine, ce qu'OpenFOAM accepte puisqu'il traite des polyèdres quelconques. Trois niveaux, de \maillesGrossier{} à
+\maillesFin{}~millions de mailles pour le demi-foil, servent à l'étude de convergence.

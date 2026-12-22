@@ -12,6 +12,7 @@ Python, une validation chiffrée contre les mesures, une étude de convergence e
 - [classy_blocks](https://github.com/damogranlabs/classy_blocks) : maillages structurés paramétrés en Python
 - [foamlib](https://github.com/gerlero/foamlib) : pilotage des cas en Python (clonage, paramètres, lancement)
 - [pyvista](https://github.com/pyvista/pyvista) : post-traitement automatisé
+- [FreeCAD](https://www.freecad.org) et [SALOME](https://www.salome-platform.org) : géométrie paramétrique et maillage non structuré
 - ParaView : visualisation
 
 ## Cas
@@ -24,3 +25,4 @@ Python, une validation chiffrée contre les mesures, une étude de convergence e
 | [Hydrolienne à aile oscillante (Kinsey & Dumas, 2008)](cas/hydrolienne-aile-oscillante) | Énergies marines / hydrodynamique instationnaire | η = 33,6 % ± 1,4 pt contre ≈ 34 % publié ; bilan d'incertitude complet (maillage, pas de temps, cycles, domaine) sur maillage mobile |
 | [Confort au vent au pied d'une tour (AIJ, cas C)](cas/confort-vent-tour) | Bâtiment / vent urbain | classe de confort NEN 8100 exacte en 77 % des points mesurés autour de la tour, jamais plus d'une classe d'écart ; vitesse sous-estimée de 9,5 % sur 1080 mesures ; quatre protections comparées : abaisser la tour de 40 à 30 m ramène le temps au-dessus de 5 m/s de 5,9 à 3,3 %, un auvent ou un socle de 5 m à 4,5 et 4,3 % ; 9 critères tenus sur 11 |
 | [Aspirateur de turbine Francis (FLINDT)](cas/aspirateur-francis) | Hydroélectricité / turbomachines | diffuseur ERCOFTAC 60 : récupération de pression à 0,5 % des mesures, GCI 0,3 % ; torche de charge partielle en 3D (SST-SAS) : fréquence 0,33 n contre 0,30 n, trajectoire à 0,06 R de la PIV, pulsations 2 à 3 fois trop faibles ; sur 195 000 mailles, elle s'éteint si l'intégration en temps est plus précise ; sur 389 000, elle tient ; jet axial de 8 % du débit : pulsations divisées par 6 à 9 sur les deux maillages, sans gain de rendement |
+| [Foil de wing complet : de la CAO au vol](cas/foil-wing) | Naval / hydrofoil | chaîne automatique FreeCAD → SALOME → OpenFOAM ; aile d'essai de la NACA (1955) : pente de portance à 3,4 % des mesures loin de la surface et à 0,1 % près d'elle ; traînée surestimée de 22 à 56 %, car le calcul est turbulent partout ; foil de 800 cm² pour 81,5 kg : décollage dès 4,7 m/s, 83 N de traînée à 8 m/s (environ 62 N s'il est lisse), cavitation vers 17 m/s ; 5 critères tenus sur 7 |

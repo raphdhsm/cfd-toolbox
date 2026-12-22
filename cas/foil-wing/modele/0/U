@@ -1,0 +1,29 @@
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+
+#include "../system/parametres"
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform $vecU;
+
+boundaryField
+{
+    "(entree|sortie|lointain|surface)"
+    {
+        type            freestreamVelocity;     // valeur imposée si l'eau entre, gradient nul si elle sort
+        freestreamValue uniform $vecU;
+    }
+    "(aile|stab|fuselage|mat)"
+    {
+        type            noSlip;
+    }
+    symetrie
+    {
+        type            symmetryPlane;
+    }
+}

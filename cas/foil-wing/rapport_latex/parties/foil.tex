@@ -1,0 +1,102 @@
+% =====================================================================================
+\section{Le foil complet}\label{sec-foil}
+
+\subsection{Polaire}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/polaire.pdf}
+\caption{Polaire du foil complet à 8~m/s, stab calé à $-1,5$°.}
+\label{fig-polaire}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/pression.pdf}
+\caption{Coefficient de pression à 4° d'incidence.}
+\label{fig-pression}
+\end{figure*}
+
+La portance croît presque linéairement, de \penteFoil{} par degré, jusqu'à $C_L = \CLdix$ à 10° (Fig.~\ref{fig-polaire}).
+Aucun décollement n'apparaît sur l'aile ni sur le stab dans cette plage. À 2°, le calcul donne \calculDeux~N de traînée, contre \mainDeux~N pour une estimation à la main : plaque plane
+turbulente, facteurs de forme et culots de \citet{hoerner1965}, plus la traînée induite. La finesse culmine à \finesseMax{} vers \finesseMaxAlpha°. Le stab déporte aux faibles incidences et porte
+au-delà de \alphaStabNul° : il tire vers le bas à grande vitesse et participe à la portance au décollage. Sur les deux voilures, la
+pression la plus basse suit le bord d'attaque (Fig.~\ref{fig-pression}).
+
+\subsection{Portance le long de l'envergure}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/charge.pdf}
+\caption{Portance par unité d'envergure à 8~m/s. La théorie potentielle est celle de l'aile seule, sans mât ni fuselage.}
+\label{fig-charge}
+\end{figure*}
+
+Sur la moitié extérieure de l'aile, la portance calculée suit la théorie potentielle à \chargeBoutMax\,\% près
+(Fig.~\ref{fig-charge}a). Près du plan de symétrie, elle lui est inférieure : la théorie ne connaît ni le fuselage ni le mât,
+qui ralentit l'eau au-dessus de l'aile. Sur l'aile entière, l'écart est de \chargeTheorieQuatre\,\% à 4°. La portance du stab change
+de signe entre 2 et 8° ; à 4°, il ne porte presque rien (Fig.~\ref{fig-charge}b).
+
+\subsection{En vol}\label{sec-vol}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/vol.pdf}
+\caption{Vol en ligne droite d'un pratiquant de 81,5~kg équipé. (c) Le calcul est turbulent partout ; l'estimation basse
+retire la différence de traînée de profil entre couches limites turbulente et naturelle.}
+\label{fig-vol}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Équilibre en vol, stab calé à $-1,5$°. La traînée du foil lisse est l'estimation en transition naturelle ; finesse et
+puissance correspondent à la traînée calculée. Appuis : distance de leur milieu au bord d'attaque du mât, vers
+l'avant.}\label{tab-vol}
+\centering\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Vitesse, m/s (nœuds) & Incidence (°) & Traînée (N) & Foil lisse (N) & Finesse & Puissance (W) & Appuis (cm) \\
+\midrule
+\lignes{vol}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+À chaque vitesse, l'incidence est celle où la portance équilibre le poids. La traînée visqueuse est corrigée du nombre de
+Reynolds par une loi en $Re^{-0,155}$, valable pour une couche limite turbulente ; un calcul direct à 5~m/s et 8,5° donne
+\controleCinq~N, contre \controleCinqModele~N par cette loi à la même portance.
+
+Le foil porte son pratiquant à partir de \vMini~m/s, soit \vMiniNoeuds~nœuds, à 10° d'incidence : le cahier des charges est
+tenu. La traînée reste presque constante jusqu'à 6~m/s, où la baisse de la traînée induite compense la hausse du frottement
+(tableau~\ref{tab-vol}, Fig.~\ref{fig-vol}). Elle atteint \DHuit~N à 8~m/s et \DDouze~N à 12~m/s. À 8~m/s, le mât en fait
+\partMatHuit\,\% et l'aile \partAileHuit\,\% ; la traînée induite par la portance n'en représente que \partInduiteHuit\,\%. L'estimation en transition naturelle est plus basse de \baisseLisseHuit~N à 8~m/s, soit
+\baisseLisseHuitPct\,\%.
+
+\subsection{Position des appuis et calage du stab}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/appuis.pdf}
+\caption{(a) Où doit pousser le milieu des appuis pour que le foil soit en équilibre, selon le calage du stab. (b) Pression
+minimale en vol et nombre de cavitation, stab calé à $-1,5$° : l'eau cavite quand les courbes se croisent.}
+\label{fig-appuis}
+\end{figure*}
+
+La force du pratiquant, somme de son poids et de la traction de la wing, doit passer par le même axe que celle de l'eau. Le
+point où cet axe perce le pont donne la position des appuis (Fig.~\ref{fig-appuis}a). Avec un stab à $-1,5$°, ce point passe de \appuisCinq{} à \appuisDouze~cm devant le mât entre 5 et 12~m/s : le
+pratiquant doit charger de plus en plus son pied arrière. À $-3,5$°, le stab déporte davantage et compense le moment piqueur de
+l'aile, qui croît avec la vitesse : la position reste entre \appuisAltMin{} et \appuisAltMax~cm. La contrepartie est de
+\surcoutStab~N à 8~m/s. Le calage du stab règle donc surtout la sensation de conduite, et peu la traînée.
+
+\subsection{Cavitation}
+L'eau cavite quand la pression la plus basse descend sous la pression de vapeur, c'est-à-dire quand $-C_{p,min}$ dépasse
+le nombre de cavitation $\sigma = (p_{atm} + \rho g h - p_v)/(\tfrac{1}{2}\rho U^2)$. Avec un stab à $-1,5$°, l'aile
+l'atteint la première, à \caviteAile~m/s, soit \caviteNoeudsAile~nœuds (Fig.~\ref{fig-appuis}b). À $-3,5$°, c'est le stab, à
+\caviteAltStab~m/s : plus il déporte, plus sa face inférieure se met en dépression. Ces vitesses dépassent de loin l'usage prévu,
+mais un calage aussi fort ne conviendrait pas à un foil de vitesse.
+
+\subsection{Où gagner}\label{sec-gains}
+Trois pistes se dégagent, à 8~m/s.
+\begin{itemize}
+\item \textit{L'état de surface.} C'est le premier levier : jusqu'à \baisseLisseHuit~N entre une couche limite turbulente et une
+transition naturelle.
+\item \textit{Le bord de fuite du mât.} La tranche 2D (section~\ref{sec-bande}) chiffre à environ \gainBordNewton~N le passage de
+1,2 à 0,3~mm, pour une pièce à la fabrication et à la tenue plus délicates.
+\item \textit{La surface de l'aile.} À 8~m/s, le foil vole à $C_L = \CLvolHuit$, loin de sa finesse maximale (\finesseMax, à
+\finesseMaxAlpha°). Une aile plus petite traînerait moins, au prix d'un décollage plus tardif.
+\end{itemize}

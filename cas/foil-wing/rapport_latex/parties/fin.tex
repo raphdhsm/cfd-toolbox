@@ -1,0 +1,147 @@
+% =====================================================================================
+\section{Limites et perspectives}\label{sec-limites}
+Le tableau~\ref{tab-limites} résume ce que l'étude ne dit pas.
+
+\begin{table*}[t]
+\caption{Limites de l'étude, conséquences et pistes d'amélioration.}\label{tab-limites}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}YY@{}}
+\toprule
+Limite & Conséquence & Piste d'amélioration \\
+\midrule
+Couche limite turbulente partout & traînée surestimée sur une surface lisse ; l'effet est chiffré par une méthode de profil, pas
+par le calcul 3D & modèle de transition sur un maillage résolu jusqu'à la paroi ; essai du foil lisse puis rugueux
+\\\addlinespace[2pt]
+Traînée de profil & sur l'aile d'essai, \excesHoerner{} à \excesNeuralfoil\,\% de plus que deux estimations turbulentes, quelle
+que soit la finesse du maillage & couche limite résolue jusqu'à la paroi, sans loi de paroi \\\addlinespace[2pt]
+Surface plane à pression imposée & pas de vagues, pas d'embruns autour du mât : la traînée de percée de la surface manque &
+calcul à deux fluides (VOF) avec le mât seul \\\addlinespace[2pt]
+Pas de ventilation & l'air qui descend le long du mât ou d'un bout d'aile émergé fait décrocher un foil bien avant la
+cavitation & essais sur l'eau ; calcul à deux fluides \\\addlinespace[2pt]
+Foil rigide, en ligne droite & ni flexion de l'aile et du mât, ni dérapage, ni gîte & calcul de structure avec les pressions
+obtenues ici ; polaires en dérapage \\\addlinespace[2pt]
+Cavitation déduite de la pression & le seuil suppose que l'eau cavite dès la pression de vapeur ; un défaut de surface la
+déclenche plus tôt & état de surface soigné au bord d'attaque \\\addlinespace[2pt]
+Une seule aile d'essai & rectangulaire, sans mât, fuselage ni stab, à un Reynolds deux fois plus élevé & seconde validation
+sur un foil complet mesuré \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+La première est la plus lourde. Elle ne touche pas la portance, mais elle laisse sur la traînée une incertitude de l'ordre de
+\baisseLisseHuitPct\,\% que seul un essai du foil réel, ou un calcul de transition validé, peut lever.
+
+% =====================================================================================
+\section{Conclusion}
+Une chaîne automatique mène du tableur FreeCAD d'un foil de wing à son comportement sur l'eau. Validée sur une aile
+d'essai de la NACA, elle retrouve la pente de portance à quelques pour cent près, y compris l'effet de la surface de l'eau. Elle surestime
+la traînée d'une aile lisse, parce qu'elle la suppose turbulente partout ; l'écart est expliqué et chiffré. Cinq des sept critères
+fixés avant calcul sont tenus.
+
+La vérification a aussi corrigé la chaîne elle-même. Le schéma d'origine, un choix courant, était responsable de
+\bandeGainSchema\,\% de la traînée d'une tranche de mât, et d'autant sur le foil en croisière. Une tranche 2D, calculée en deux
+minutes, a suffi à le voir.
+
+Pour ce foil de 800~cm$^2$, le décollage est possible dès \vMini~m/s, la traînée à 8~m/s va d'environ
+\DbasHuit{} à \DHuit~N selon l'état de surface, et la cavitation est hors d'atteinte en usage normal. Le calage du stab déplace les appuis sans
+coûter beaucoup de traînée. La prochaine étape est un essai : tracter le foil, ou mesurer l'assiette et la position des appuis à
+vitesse connue.
+
+\clearpage      % les figures passent avant les références
+\makeatletter\global\@colht\textheight\global\@colroom\textheight\global\vsize\textheight\makeatother      % sinon la colonne garde la hauteur réduite par les figures
+\section*{Reproductibilité}
+Les calculs tournent avec FreeCAD~26.3, SALOME~9.16, OpenFOAM~13 et Python~3. La campagne compte \nbCalculs{} calculs 3D. Sur
+deux cœurs, un maillage de production demande 3 à 7~minutes et un point de polaire 5 à 15~minutes ; le maillage le plus fin,
+20~minutes et une heure. Le modèle FreeCAD du foil n'est
+pas publié ; la validation se rejoue entièrement sans lui, à partir des cotes de l'aile d'essai. Les scripts sont décrits dans
+le tableau~\ref{tab-fichiers}.\par
+{\footnotesize
+\begin{verbatim}
+outils/validation/bande.sh      # choix du schéma
+outils/validation/campagne.sh   # aile d'essai
+outils/foilforge.sh tout        # foil complet
+python3 outils/etude/profils.py # traînée 2D
+python3 outils/etude/synthese.py
+python3 outils/etude/figures.py
+\end{verbatim}
+}
+
+\begin{center}
+\captionof{table}{Scripts de l'étude (dossier \code{outils/}).}\label{tab-fichiers}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
+\toprule
+Fichier & Rôle \\
+\midrule
+\code{foilforge.sh} & toute la chaîne en une commande \\
+\code{cao/exporter.py} & tableur et solides FreeCAD vers STEP \\
+\code{maillage/mailler.py} & domaine, groupes de faces et maillage SALOME \\
+\code{maillage/vers\_openfoam.py} & conversion en \code{polyMesh}, réparation des mailles écrasées \\
+\code{calcul/lancer.py} & polaire OpenFOAM, arrêt sur convergence \\
+\code{analyse/equilibre.py} & des coefficients au vol : assiette, traînée, appuis \\
+\code{analyse/estimation.py} & traînée à la main, selon Hoerner \\
+\code{validation/} & aile d'essai, tranche de mât, référence 2D \\
+\code{etude/tourbillons.py} & théorie potentielle avec surface libre \\
+\code{etude/profils.py} & traînée des profils, turbulente ou naturelle \\
+\code{etude/synthese.py} & tous les nombres et tableaux du rapport \\
+\code{etude/figures.py} & figures du rapport et de la page \\
+\code{etude/animation.py} & animation de la page \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% =====================================================================================
+\begin{thebibliography}{99}
+\NoAutoSpacing      % titres anglais : pas d'espace ajoutée avant les deux-points
+
+\bibitem[Celik et al.(2008)]{celik2008}
+Celik, I.B., Ghia, U., Roache, P.J., Freitas, C.J., Coleman, H. et Raad, P.E. (2008). Procedure for
+estimation and reporting of uncertainty due to discretization in CFD applications. \textit{Journal of
+Fluids Engineering}, 130(7), 078001.
+
+\bibitem[Day et al.(2019)]{day2019}
+Day, A.H., Cocard, M. et Troll, M. (2019). Experimental measurement and simplified prediction of T-foil performance for
+monohull dinghies. \textit{23rd Chesapeake Sailing Yacht Symposium}, Annapolis.
+
+\bibitem[Drela(1989)]{drela1989}
+Drela, M. (1989). XFOIL: an analysis and design system for low Reynolds number airfoils. Dans \textit{Low Reynolds Number
+Aerodynamics}, Lecture Notes in Engineering, 54, Springer, 1--12.
+
+\bibitem[Eça et Hoekstra(2014)]{eca2014}
+Eça, L. et Hoekstra, M. (2014). A procedure for the estimation of the numerical uncertainty of CFD calculations based on grid
+refinement studies. \textit{Journal of Computational Physics}, 262, 104--130.
+
+\bibitem[Greenshields(2025)]{greenshields2025}
+Greenshields, C. (2025). \textit{OpenFOAM v13 User Guide}. The OpenFOAM Foundation.
+\url{https://doc.cfd.direct/openfoam/user-guide-v13}.
+
+\bibitem[Hoerner(1965)]{hoerner1965}
+Hoerner, S.F. (1965). \textit{Fluid-Dynamic Drag}. Édité par l'auteur, Brick Town, New Jersey.
+
+\bibitem[Katz et Plotkin(2001)]{katz2001}
+Katz, J. et Plotkin, A. (2001). \textit{Low-Speed Aerodynamics}, 2\ieme{} édition. Cambridge University Press.
+
+\bibitem[Menter(1994)]{menter1994}
+Menter, F.R. (1994). Two-equation eddy-viscosity turbulence models for engineering applications.
+\textit{AIAA Journal}, 32(8), 1598--1605.
+
+\bibitem[Schöberl(1997)]{schoberl1997}
+Schöberl, J. (1997). NETGEN: an advancing front 2D/3D-mesh generator based on abstract rules. \textit{Computing and
+Visualization in Science}, 1(1), 41--52.
+
+\bibitem[Sharpe et Hansman(2025)]{sharpe2025}
+Sharpe, P. et Hansman, R.J. (2025). NeuralFoil: an airfoil aerodynamics analysis tool using physics-informed machine
+learning. \textit{arXiv}:2503.16323.
+
+\bibitem[Spalding(1961)]{spalding1961}
+Spalding, D.B. (1961). A single formula for the ``law of the wall''. \textit{Journal of Applied Mechanics}, 28(3), 455--458.
+
+\bibitem[Wadlin et al.(1955)]{wadlin1955}
+Wadlin, K.L., Shuford, C.L. et McGehee, J.R. (1955). \textit{A theoretical and experimental investigation of the lift and drag
+characteristics of hydrofoils at subcritical and supercritical speeds}. NACA Report 1232.
+
+\bibitem[Weller et al.(1998)]{weller1998}
+Weller, H.G., Tabor, G., Jasak, H. et Fureby, C. (1998). A tensorial approach to computational
+continuum mechanics using object-oriented techniques. \textit{Computers in Physics}, 12(6), 620--631.
+
+\end{thebibliography}

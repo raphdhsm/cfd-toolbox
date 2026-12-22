@@ -1,0 +1,9 @@
+// Écrit par calcul/lancer.py. SEUL fichier qui change d'un calcul à l'autre.
+Uinf            8;                  // vitesse [m/s]
+incidence       2;                  // assiette du foil [deg]
+vecU            (7.99513 0 0.27920);  // Uinf*(cos, 0, sin) : on tourne l'eau, pas le maillage
+kinf            0.0024;             // 1.5*(Uinf*0.5 %)^2
+omegainf        727;                // kinf/(3 nu) : viscosite turbulente amont = 3 nu
+nuEau           1.1e-06;            // eau à 16 °C [m2/s]
+Umax            24;                 // plafond de vitesse, voir fvConstraints [m/s]
+nIterations     600;

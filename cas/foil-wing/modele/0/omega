@@ -1,0 +1,31 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      omega;
+}
+
+#include "../system/parametres"
+
+dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform $omegainf;
+
+boundaryField
+{
+    "(entree|sortie|lointain|surface)"
+    {
+        type            inletOutlet;
+        inletValue      uniform $omegainf;
+        value           uniform $omegainf;
+    }
+    "(aile|stab|fuselage|mat)"
+    {
+        type            omegaWallFunction;
+        value           uniform $omegainf;
+    }
+    symetrie
+    {
+        type            symmetryPlane;
+    }
+}

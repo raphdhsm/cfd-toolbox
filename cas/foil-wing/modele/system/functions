@@ -1,0 +1,91 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      functions;
+}
+
+// OpenFOAM 13 lit ce fichier tout seul, sans #include dans controlDict.
+// Efforts pièce par pièce (demi-foil : à multiplier par 2), puis peau du foil en fin de calcul.
+
+forces_aile
+{
+    type            forces;
+    libs            ("libforces.so");
+    patches         (aile);
+    rho             rhoInf;
+    rhoInf          1000;           // [kg/m3]
+    CofR            (0 0 0);        // quart de corde de l'aile, à l'emplanture
+    writeControl    timeStep;
+    writeInterval   5;
+    log             no;
+}
+
+forces_stab
+{
+    type            forces;
+    libs            ("libforces.so");
+    patches         (stab);
+    rho             rhoInf;
+    rhoInf          1000;           // [kg/m3]
+    CofR            (0 0 0);        // quart de corde de l'aile, à l'emplanture
+    writeControl    timeStep;
+    writeInterval   5;
+    log             no;
+}
+
+forces_fuselage
+{
+    type            forces;
+    libs            ("libforces.so");
+    patches         (fuselage);
+    rho             rhoInf;
+    rhoInf          1000;           // [kg/m3]
+    CofR            (0 0 0);        // quart de corde de l'aile, à l'emplanture
+    writeControl    timeStep;
+    writeInterval   5;
+    log             no;
+}
+
+forces_mat
+{
+    type            forces;
+    libs            ("libforces.so");
+    patches         (mat);
+    rho             rhoInf;
+    rhoInf          1000;           // [kg/m3]
+    CofR            (0 0 0);        // quart de corde de l'aile, à l'emplanture
+    writeControl    timeStep;
+    writeInterval   5;
+    log             no;
+}
+
+yPlus
+{
+    type            yPlus;
+    libs            ("libfieldFunctionObjects.so");
+    writeControl    writeTime;
+}
+wallShearStress
+{
+    type            wallShearStress;
+    libs            ("libfieldFunctionObjects.so");
+    writeControl    writeTime;
+}
+peau
+{
+    type            surfaces;
+    libs            ("libsampling.so");
+    writeControl    writeTime;
+    surfaceFormat   vtk;
+    writeFormat     ascii;
+    interpolationScheme cell;
+    fields          (p wallShearStress yPlus);
+    surfaces
+    {
+        aile        { type patch; patches (aile);     interpolate false; triangulate false; }
+        stab        { type patch; patches (stab);     interpolate false; triangulate false; }
+        fuselage    { type patch; patches (fuselage); interpolate false; triangulate false; }
+        mat         { type patch; patches (mat);      interpolate false; triangulate false; }
+    }
+}

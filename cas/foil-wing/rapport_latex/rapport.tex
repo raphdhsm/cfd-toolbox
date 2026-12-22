@@ -1,0 +1,71 @@
+% Foil de wing complet : de la CAO au comportement sur l'eau. Chaîne FreeCAD -> SALOME -> OpenFOAM, validée sur des
+% essais en bassin de traction (NACA TR 1232), puis appliquée à un foil complet.
+% Compilation (pdfLaTeX) : latexmk -pdf rapport.tex
+% Chiffres et figures : python3 outils/etude/synthese.py, puis python3 outils/etude/figures.py
+\input{parties/preambule}
+\input{chiffres}
+\hypersetup{
+  pdfauthor={Raphaël Duhesme},
+  pdftitle={Foil de wing complet : de la CAO au comportement sur l'eau},
+  pdfkeywords={hydrofoil, wing foil, FreeCAD, SALOME, OpenFOAM, RANS, bassin de traction, validation, cavitation}}
+
+% --- mise en page : titres, paragraphes, listes, en-têtes
+\titleformat{\section}{\normalfont\centering}{\thesection.}{0.5em}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .3ex}{0.8ex plus .2ex}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.4ex plus .4ex minus .2ex}{0.3ex}
+\titleformat{\paragraph}[runin]{\normalfont\itshape}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0.6ex plus .3ex}{0.7em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6ex plus 0.3ex minus 0.1ex}
+\emergencystretch=1.5em
+\setlist{itemsep=1pt,parsep=0pt,topsep=2pt,leftmargin=1.4em}
+\setlength{\bibsep}{1.5pt}
+\raggedbottom
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.5}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dbltopfraction}{0.85}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
+\setcounter{totalnumber}{4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\itshape R. Duhesme / Foil de wing complet : de la CAO au comportement sur l'eau (2026)}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\code}[1]{\texttt{#1}}
+\makeatletter\newcommand{\lignes}[1]{\@@input tableaux/#1.tex }\makeatother      % corps de tableau écrit par synthese.py
+
+\begin{document}
+
+\twocolumn[%
+\begin{center}
+{\LARGE\bfseries Foil de wing complet :\\[3pt]
+de la CAO au comportement sur l'eau\par}
+\vspace{9pt}
+{\large\bfseries Raphaël Duhesme\par}
+\vspace{3pt}
+{\itshape Ingénieur CFD indépendant, France\par}
+\vspace{11pt}
+\begin{minipage}{0.84\textwidth}
+\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+\setlength{\parskip}{4pt}
+\input{parties/resume}\par
+\textit{Mots-clés :} hydrofoil, wing foil, OpenFOAM, SALOME, FreeCAD, RANS, bassin de traction, validation, cavitation.\par
+\vspace{2pt}\rule{\linewidth}{0.4pt}
+\end{minipage}
+\end{center}
+\vspace{10pt}]
+\thispagestyle{plain}
+
+\input{parties/methode}
+\input{parties/verif}
+\input{parties/valid}
+\input{parties/foil}
+\input{parties/fin}
+
+\end{document}

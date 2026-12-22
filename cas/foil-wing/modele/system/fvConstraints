@@ -1,0 +1,21 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      fvConstraints;
+}
+
+#include "parametres"
+
+// Garde-fou : dans une maille minuscule, la vitesse peut s'emballer pendant les premières
+// itérations et faire diverger tout le calcul. On la plafonne à 3 fois la vitesse du foil.
+// L'écoulement réel ne dépasse pas 2 fois : à convergence, le plafond n'agit plus que dans une
+// à six mailles de moins de 0,3 mm3, au-dessus des couches, sans effet sur les efforts.
+limiteU
+{
+    type            limitMag;
+    libs            ("libfvConstraints.so");
+    cellZone        all;
+    field           U;
+    max             $Umax;
+}

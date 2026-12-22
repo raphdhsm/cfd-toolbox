@@ -1,0 +1,56 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      fvSolution;
+}
+
+solvers
+{
+    p
+    {
+        solver          GAMG;
+        smoother        GaussSeidel;
+        tolerance       1e-08;
+        relTol          0.05;
+    }
+    Phi
+    {
+        $p;
+        relTol          0.01;
+    }
+    "(U|k|omega)"
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-10;
+        relTol          0.1;
+    }
+}
+potentialFlow
+{
+    nNonOrthogonalCorrectors 5;
+}
+SIMPLE
+{
+    consistent      yes;            // SIMPLEC
+    nNonOrthogonalCorrectors 0;
+    residualControl
+    {
+        p               1e-6;
+        U               1e-6;
+        "(k|omega)"     1e-6;
+    }
+}
+relaxationFactors                   // lancer.py les baisse (0.3 / 0.6 / 0.5) pendant les 60 premières itérations
+{
+    fields
+    {
+        p               0.7;
+    }
+    equations
+    {
+        U               0.8;
+        "(k|omega)"     0.7;
+    }
+}

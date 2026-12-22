@@ -1,0 +1,16 @@
+# À copier en « outils.conf », puis décommenter les lignes utiles.
+# (./foilforge.sh outils  affiche ce qui est trouvé automatiquement)
+
+# --- FreeCAD : AppImage, commande installée, ou version Windows
+#FREECAD="$HOME/FreeCAD_1.0.2-conda-Linux-x86_64-py311.AppImage"
+#FREECAD="/mnt/c/Program Files/FreeCAD 1.0/bin/freecadcmd.exe"
+
+# --- SALOME : le lanceur « salome » du dossier décompressé
+#SALOME="$HOME/SALOME-9.16.0-native-UB24.04-SRC/salome"
+
+# --- OpenFOAM : son fichier bashrc
+#OPENFOAM="/opt/openfoam13/etc/bashrc"
+
+# --- réglages par défaut
+#COEURS=6
+#MAILLAGE=moyen

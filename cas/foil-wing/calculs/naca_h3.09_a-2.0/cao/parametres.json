@@ -1,0 +1,17 @@
+{
+ "aile_S": 1651.6096,
+ "aile_b": 812.8,
+ "aile_cma": 203.2,
+ "aire_bout": 6000.0,
+ "alpha_geometrie": -2.0,
+ "amont": 2100.0,
+ "aval": 5250.0,
+ "bassin": 1,
+ "cote": 2743.2000000000003,
+ "echelle": 1.75,
+ "fond": 1200.9120000000003,
+ "immersion": 627.8879999999999,
+ "nu": 1.06838496e-06,
+ "stab_calage": 0.0,
+ "vitesse": 9.144
+}

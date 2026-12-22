@@ -1,0 +1,31 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+
+#include "../system/parametres"
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform $kinf;
+
+boundaryField
+{
+    "(entree|sortie|lointain|surface)"
+    {
+        type            inletOutlet;
+        inletValue      uniform $kinf;
+        value           uniform $kinf;
+    }
+    "(aile|stab|fuselage|mat)"
+    {
+        type            kqRWallFunction;
+        value           uniform $kinf;
+    }
+    symetrie
+    {
+        type            symmetryPlane;
+    }
+}

@@ -1,0 +1,21 @@
+# Résultats des calculs et maillages (régénérables) : seuls les parametres.json sont versionnés
+calculs/*/*
+!calculs/*/cao/
+calculs/*/cao/*
+!calculs/*/cao/parametres.json
+calculs/_*
+
+# Chemins propres à chaque machine
+outils/outils.conf
+
+# Sorties LaTeX
+rapport_latex/rapport.pdf
+rapport_latex/*.aux
+rapport_latex/*.fdb_latexmk
+rapport_latex/*.fls
+rapport_latex/*.log
+rapport_latex/*.out
+rapport_latex/*.synctex.gz
+
+# Python
+__pycache__/

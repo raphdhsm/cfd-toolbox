@@ -1,0 +1,84 @@
+% =====================================================================================
+\section{Vérification}\label{sec-verif}
+
+\subsection{Choix du schéma : une tranche de mât}\label{sec-bande}
+Le premier calcul de l'aile d'essai, mené avec les réglages d'origine de la chaîne, donnait une traînée de pression plus forte
+que la théorie ne le permet. La cause a été cherchée loin des mesures de validation, sur un écoulement dont la réponse est
+connue : une tranche de 4~cm du mât entre deux plans glissants, donc un écoulement 2D, maillée avec les mêmes outils et les
+mêmes tailles que le foil. Un profil symétrique sans incidence n'a pas de traînée induite : tout ce qui dépasse la traînée de
+profil vient du calcul.
+
+Les réglages d'origine limitaient deux fois la correction d'ordre~2. Le schéma \code{linearUpwindV} borne l'extrapolation
+de la vitesse par l'écart entre mailles voisines, et le gradient qu'il utilise était lui aussi limité. Ces limiteurs évitent
+les dépassements, mais ils écrêtent aussi les vrais gradients, près du bord d'attaque et dans la couche limite : ils ajoutent de
+la dissipation. Remplacer \code{linearUpwindV} par \code{linearUpwind} retire \bandeGainV\,\% de la traînée de la tranche ;
+libérer aussi le gradient porte le gain à \bandeGainSchema\,\%, de \bandeVieux{} à \bandeNeuf{} (Fig.~\ref{fig-bande}).
+L'essentiel est gagné sur la pression. La figure~\ref{fig-pertes} montre la même chose sur l'aile d'essai. La pression
+totale devrait se conserver hors de la couche limite et du sillage ; au-dessus de l'aile, sa perte moyenne passe de
+\perteVieux{} à \perteNeuf\,\% de la pression dynamique.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/bande.pdf}
+\caption{Traînée d'une tranche du mât selon le schéma de convection et l'épaisseur du bord de fuite. Référence : maillage structuré en C du
+cas \code{naca0012} du même dépôt, à $y^+ = 35$.}
+\label{fig-bande}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/pertes.pdf}
+\caption{Perte de pression totale autour de l'aile d'essai, à 4° et 3,09~cordes d'immersion : schéma
+d'origine et schéma retenu, sur le même maillage.}
+\label{fig-pertes}
+\end{figure}
+
+Tous les résultats de cette étude utilisent ce dernier réglage. Il a été adopté après le premier point de validation, mais sur
+la foi de cette tranche et non des mesures ; les critères sont restés les mêmes.
+
+La tranche renseigne aussi sur le mât. Son bord de fuite de 1,2~mm coûte cher : ramené à 0,3~mm, il fait encore baisser la
+traînée de \bandeGainBord\,\%, à \bandeFin. Le maillage structuré donne \bandeRef{} pour un bord de fuite pointu, NeuralFoil
+\citep{sharpe2025} \bandeTheorie{} en régime turbulent, et les formules de \citet{hoerner1965} \bandeHoerner{} avec un bord de
+0,3~mm. Le calcul se place juste au-dessus de cette fourchette.
+
+\subsection{Convergence en maillage}\label{sec-gci}
+Trois points sont calculés sur trois maillages chacun : l'aile d'essai à 4°, le foil à 2° et à 8°
+(tableau~\ref{tab-convergence}, Fig.~\ref{fig-convergence}). L'incertitude du maillage de production est
+donnée par l'indice de convergence (GCI) de \citet{celik2008} quand la convergence est monotone et l'ordre observé compris entre
+1 et 3 ; sinon, par trois fois l'étendue des trois valeurs, la règle prudente d'\citet{eca2014} pour les convergences
+irrégulières.
+
+\begin{table*}[t]
+\caption{Convergence en maillage. Portance et traînée de l'aile ou du foil entiers ; incertitude du maillage moyen, celui
+de la production.}\label{tab-convergence}
+\centering\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Cas & Grandeur & grossier & moyen & fin & moyen / fin & incertitude \\
+\midrule
+\lignes{convergence}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/convergence.pdf}
+\caption{Écart au maillage le plus fin.}
+\label{fig-convergence}
+\end{figure}
+
+Du maillage moyen au maillage fin, la portance change de \ecartFinPortance\,\% au plus et la traînée de
+\ecartFinTrainee\,\%. Aucune des six grandeurs ne converge régulièrement. Chaque niveau est un maillage non structuré différent, et sa première
+maille s'amincit avec lui : le $y^+$ moyen de l'aile passe de \yplusGrossier{} à \yplusFin, ce qui fait monter le frottement.
+L'incertitude retenue atteint \incertPortance\,\% en portance et \incertTrainee\,\% en traînée. Le moment du foil change aussi
+d'un maillage à l'autre, mais l'effet sur la position des appuis reste sous \appuisMaillage~mm.
+
+\subsection{Convergence itérative}
+Chaque calcul s'arrête quand la portance et la traînée ont varié de moins de 0,2\,\% sur les 100 dernières itérations. Les
+efforts retenus sont des moyennes sur cette fenêtre. Il a fallu de \iterMin{} à \iterMax{} itérations par
+calcul, en partant du champ d'un calcul voisin.
+
+La vitesse est plafonnée à trois fois celle du foil, pour passer le démarrage. À convergence, ce plafond n'agit plus que dans
+une maille du maillage moyen à 2° et dans six du maillage fin : moins de 0,3~mm$^3$ chacune, au-dessus des couches de prismes du
+stab, sans trace sur sa pression.
