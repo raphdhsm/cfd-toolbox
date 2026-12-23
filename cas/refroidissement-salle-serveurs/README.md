@@ -106,7 +106,7 @@ la CFD à 0,8 K près, sert à dimensionner la réserve d'eau glacée.
 
 Le réglage fait l'essentiel du gain : −50 % même sans porte. En changeant dix hypothèses du modèle une à une, dans trois
 climats, le gain va de 40 à 61 % avec la porte et de 48 à 72 % en confinement
-complet ; le classement ne change jamais.
+complet. Dans les 33 combinaisons, le confinement complet reste premier et la porte seule deuxième.
 
 ## Limites
 
