@@ -1,0 +1,31 @@
+\section{Limites}\label{sec-limites}
+
+Le tableau~\ref{tab-limites} rassemble les limites de l'étude. La plus importante pour l'usage est la première : un
+diaphragme réel est souvent monté après un coude ou une vanne, et l'écoulement qui l'aborde n'est ni établi, ni
+axisymétrique.
+
+\begin{table*}[t]
+\caption{Limites de l'étude, effet connu ou attendu, et moyen de les lever.}\label{tab-limites}
+\small\centering
+\begin{tabularx}{\textwidth}{@{}p{0.27\textwidth}YY@{}}
+\toprule
+Limite & Effet & Pour la lever \\
+\midrule
+Écoulement amont établi et axisymétrique & Un coude, une vanne ou un décentrage de la plaque déplacent $C$ ; rien n'en est dit ici & Calcul 3D avec la tuyauterie amont \\
+\addlinespace[2pt]
+Modèle \sst{} près de la transition & Écart avec la norme jusqu'à \nb{6B-iso-1e4}\,\% à $\ReD = 10^4$ et $\beta = 0,742$ & Simulation des grandes échelles, ou essai \\
+\addlinespace[2pt]
+Jet laminaire calculé en axisymétrique & Stationnaire dans le calcul, mais sans perturbation non axisymétrique ni transition : de $\ReD \approx 2\,000$ à 5\,000, $C$ n'est sûr qu'à \nb{raccord-ecart}\,\% près & Calcul 3D instationnaire, ou essai \\
+\addlinespace[2pt]
+Arête parfaitement vive ($r = 0$) & Une arête vive au sens de la norme ($r \leq 0,0004\,d$) donne jusqu'à \nb{usure-0p0004}\,\% de plus sur $C$ & Rayon de l'arête mesuré sur la plaque \\
+\addlinespace[2pt]
+Longueur d'alésage des plaques du NIST inconnue & \nb{e-effet-nist} & Cote sur les plaques d'essai \\
+\addlinespace[2pt]
+Norme et essais du NIST non indépendants & L'accord avec l'une n'ajoute presque rien à l'accord avec les autres & Essais hors de la base de la norme \\
+\addlinespace[2pt]
+Air : maillage $f = 1/2$, gaz parfait, paroi adiabatique & \nb{air-maillage} & Maillage plus fin sur toute la série \\
+\addlinespace[2pt]
+Cavitation, rugosité, encrassement et usure irrégulière & Non traités. Avec de l'eau à 20~°C, $\dpr$ dépasse 20~bar à $\ReD = 10^6$ dans la plaque de référence : la cavitation est probable & Calcul diphasique, essai \\
+\bottomrule
+\end{tabularx}
+\end{table*}

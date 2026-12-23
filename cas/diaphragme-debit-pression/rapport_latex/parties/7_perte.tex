@@ -1,0 +1,38 @@
+\section{Perte de charge permanente}\label{sec-perte}
+
+Une partie de $\dpr$ est récupérée quand le jet se recolle ; le reste est perdu. La part perdue passe de
+\nb{part-1B}\,\% de $\dpr$ pour le plus petit trou à \nb{part-6B}\,\% pour le plus grand
+(tableau~\ref{tab-perte}).
+
+La norme définit la perte entre une section située à $D$ en amont et une autre à $6\,D$ en aval, frottement de la
+conduite compris. Avec cette définition, le calcul suit sa formule à \nb{perte-max-065}\,\% près jusqu'à
+$\beta = 0,649$ (figure~\ref{fig-perte}). À $\beta = 0,742$, l'écart va de \nb{perte-6B-min} à
+\nb{perte-6B-max}\,\%. La formule d'Idel'cik \citep{idelcik} s'éloigne de celle de la norme de \nb{idelcik-min} à
+\nb{idelcik-max}\,\% entre $\beta = 0,2$ et 0,75.
+
+\begin{table}[t]
+\caption{Perte de charge près de $\ReD = 10^5$. $K$ (norme) : de $D$ en amont à $6\,D$ en aval, frottement compris.
+$K$ : frottement de la conduite déduit. Perdu : part de $\dpr$ qui n'est pas récupérée.}\label{tab-perte}
+\small\centering
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{$K$ (norme)} & & Perdu \\
+\cmidrule(lr){3-5}
+Plaque & $\beta$ & calcul & formule & écart (\%) & $K$ & (\%) \\
+\midrule
+\nb{table-perte}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/perte_charge.pdf}
+\caption{Coefficient de perte de charge au sens de la norme, et écart avec sa formule.}\label{fig-perte}
+\end{figure}
+
+Pour un calcul de réseau, c'est le coefficient $K$ sans frottement qu'il faut ajouter à la perte de la conduite. Il est
+plus petit que celui de la norme, de \nb{double-5B}\,\% à $\beta = 0,649$ et de \nb{double-6B}\,\% à
+$\beta = 0,742$ : additionner la perte de la norme et le frottement de toute la conduite compterait deux fois les
+$7\,D$ qui entourent la plaque.

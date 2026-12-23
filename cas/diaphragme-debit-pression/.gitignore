@@ -1,0 +1,21 @@
+# résultats OpenFOAM (plusieurs Go) : seuls les paramètres de chaque calcul sont versionnés
+calculs/*/*
+!calculs/*/parametres.json
+calculs/_*
+calculs/*.out
+calculs/*.log
+# rapport compilé (la version publiée est rapport_diaphragme_debit_pression.pdf) et fichiers auxiliaires de LaTeX
+rapport_latex/rapport.pdf
+rapport_latex/*.aux
+rapport_latex/*.fdb_latexmk
+rapport_latex/*.fls
+rapport_latex/*.log
+rapport_latex/*.out
+rapport_latex/*.synctex.gz
+# images intermédiaires et vidéos de l'animation
+figures/_images/
+figures/*.mp4
+figures/*.webm
+figures/regimes_affiche.png
+figures/site_diaphragme.png
+__pycache__/

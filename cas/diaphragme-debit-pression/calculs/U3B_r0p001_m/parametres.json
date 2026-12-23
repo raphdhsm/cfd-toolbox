@@ -1,0 +1,33 @@
+{
+ "solveur": "incompressible",
+ "beta": 0.49468,
+ "e": 0.02,
+ "Re": 220000.0,
+ "modele": "kOmegaSST",
+ "f": 1.0,
+ "Lam": 4.0,
+ "Lav": 25.0,
+ "angle": 5.0,
+ "schema": "linearUpwind",
+ "nmax": 5000,
+ "nmin": 600,
+ "rayon": 0.001,
+ "de": 6.18e-05,
+ "init": "T3B_2p2e5_m",
+ "ncell": 74980,
+ "ni": 490,
+ "nj": 162,
+ "i0": 120,
+ "i1": 170,
+ "j0": 74,
+ "base": [
+  74,
+  88,
+  120,
+  50,
+  320
+ ],
+ "dw": 0.00010255472378446287,
+ "dp": 6.18e-05,
+ "f_conduite": 0.015255608166
+}

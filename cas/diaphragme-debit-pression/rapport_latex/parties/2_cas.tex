@@ -1,0 +1,72 @@
+\section{Cas et références}\label{sec-cas}
+
+\subsection{Géométrie}
+
+La configuration (figure~\ref{fig-config}) reprend un banc du NIST : une conduite lisse de diamètre
+$D = 102,67$~mm et six plaques, de rapport d'ouverture $\beta = d/D$ compris entre 0,217 et 0,742
+(tableau~\ref{tab-plaques}). La plaque 3B, $\beta = 0,4947$, sert de référence. L'arête amont est vive et
+l'alésage a une longueur $e = 0,02\,D$, la plus grande qu'admette la norme. Le rapport du NIST donne
+l'épaisseur des plaques (3,175~mm, soit $0,031\,D$), mais pas celle de l'alésage après chanfreinage ; la
+section~\ref{sec-geometrie} mesure l'effet de cette inconnue.
+
+La pression différentielle se lit en trois endroits : prises à $D$ et $D/2$, prises à la bride
+(25,4~mm de part et d'autre de la plaque, celles des essais) et prises dans les angles.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/configuration.pdf}
+\caption{Configuration, plaque $\beta = 0,495$ à $\ReD = 10^5$. À gauche, moitié haute : vitesse et lignes de
+courant calculées (tireté : recirculation) ; moitié basse : maillage, une ligne sur quatre. Ronds et
+carrés : prises de pression. À droite : maillage complet autour de l'arête.}\label{fig-config}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Plaques d'essai du NIST dans la conduite PE-5, essais retenus et domaine de la norme.}\label{tab-plaques}
+\small\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccrr@{}}
+\toprule
+Plaque & $\beta$ & Essais & \multicolumn{1}{c}{$\ReD$ des essais} & $\ReD$ min. ISO \\
+\midrule
+\nb{table-plaques}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Grandeurs}
+
+Le coefficient de décharge $C$ relie le débit massique à la pression différentielle :
+\begin{equation}
+q_m = \frac{C\,\varepsilon}{\sqrt{1-\beta^4}}\;\frac{\pi d^2}{4}\,\sqrt{2\,\rho_1\,\dpr},\label{eq-debit}
+\end{equation}
+où $\varepsilon$, le facteur de détente, vaut 1 pour un liquide. À $\dpr$ donné, une erreur de 1\,\% sur
+$C$ est une erreur de 1\,\% sur le débit. Le régime se repère par $\ReD = VD/\nu$, avec $V$ la vitesse
+débitante, ou par $\Red = \ReD/\beta$, construit sur l'orifice. La perte de charge permanente
+$\Delta\varpi$, frottement de la conduite déduit, s'exprime par $K = 2\Delta\varpi/(\rho V^2)$.
+
+\subsection{Références}
+
+\paragraph{Norme.} L'équation de Reader-Harris/Gallagher donne $C(\beta, \ReD)$ pour les trois jeux de prises,
+avec une incertitude élargie de 0,5\,\% pour $0,2 \le \beta \le 0,6$, puis de $(1,667\,\beta - 0,5)\,\%$.
+La norme donne aussi la perte de charge et le facteur de détente. Ses formules, tirées ici de la littérature, ont été
+recoupées avec une source secondaire qui cite l'édition de 2022.
+
+\paragraph{Essais.} \citet{whetstone1989} ont pesé l'eau débitée par chaque plaque à cinq paliers de débit.
+On retient l'essai central de chaque triplet, soit \nb{n-essais} points. Le coefficient recalculé à partir des mesures
+brutes redonne la valeur publiée à 0,05\,\% près, ce qui contrôle la transcription. L'incertitude
+totale annoncée va de 0,55\,\% à la plus faible pression différentielle à 0,1\,\% à la plus forte.
+Ces essais appartiennent à la base d'où vient l'équation de la norme : les deux références ne sont donc
+pas indépendantes.
+
+\paragraph{Essais en régime laminaire.} \citet{golijanek2023} ont mesuré à l'huile hydraulique, de $\ReD = 120$ à
+920, un orifice cylindrique plus épais : $\beta = 0,5$, longueur égale au diamètre, prises dans les angles, conduite
+de 50~mm. Leurs 36~points, donnés à 2\,\% près, servent à valider la branche laminaire. L'article ne décrit pas le
+profil de vitesse amont ; deux profils extrêmes l'encadrent ici, l'un établi, l'autre plat.
+
+\paragraph{Limite rampante.} Quand $\ReD$ tend vers zéro, l'écoulement à travers un trou de rayon $a$ et de
+longueur $e$, percé dans une paroi infinie, a une solution analytique, exacte quand l'épaisseur est nulle
+\citep{sampson1891,dagan1982} :
+\begin{equation}
+\Delta\varpi = \frac{\mu Q}{a^3}\left(3 + \frac{8}{\pi}\,\frac{e}{a}\right).\label{eq-rampant}
+\end{equation}
+La pression différentielle y est proportionnelle au débit, et $C$ à $\sqrt{\ReD}$.

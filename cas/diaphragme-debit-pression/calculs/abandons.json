@@ -1,0 +1,5 @@
+{
+ "M3B_v2f_m": "diverge : exception en virgule flottante à l'itération 144, champs k et v2 de l'ordre de 1e70 à 1e120",
+ "M3B_SSG_loi_m": "profil d'entrée non convergé en conduite périodique (frottement de -0,6 à 0,17) ; diverge en 20 à 70 itérations",
+ "M3B_LRR_loi_m": "profil d'entrée non convergé en conduite périodique (frottement de 0,09 à 0,22) ; diverge en 23 à 180 itérations"
+}

@@ -1,0 +1,87 @@
+\section{Sous le domaine de la norme}\label{sec-bas}
+
+\subsection{Validation du calcul laminaire}
+
+L'orifice cylindrique essayé à l'huile par \citet{golijanek2023} est recalculé à sept nombres de Reynolds
+(figure~\ref{fig-laminaire}). Avec un profil d'entrée établi, le calcul s'écarte des mesures de \nb{lam-min} à
+\nb{lam-max}\,\%, dans la tolérance de 2\,\% des auteurs. Avec un profil plat, $C$ baisse de \nb{plat-min} à
+\nb{plat-max}\,\% : la longueur droite amont, qu'il faut très grande en laminaire pour établir le profil, est
+donc la première incertitude de mesure.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/validation_laminaire.pdf}
+\caption{Validation du calcul laminaire sur un orifice cylindrique de longueur $L = d$, essayé à l'huile
+\citep{golijanek2023}.}\label{fig-laminaire}
+\end{figure}
+
+\subsection{Forme de la courbe}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/coefficient_reynolds.pdf}
+\caption{Coefficient de décharge aux prises $D$ et $D/2$. À gauche : plaque de référence. À droite : les six plaques,
+selon le nombre de Reynolds de l'orifice.}\label{fig-coefficient}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/champs.pdf}
+\caption{Module de la vitesse et lignes de courant, plaque $\beta = 0,495$ (échelle radiale doublée ; tireté :
+recirculation).}\label{fig-champs}
+\end{figure*}
+
+Quand $\ReD$ diminue, le coefficient de décharge monte, passe par un maximum, puis s'effondre
+(figure~\ref{fig-coefficient}). \citet{hollingshead2011} décrivent la même allure, par l'essai et par le calcul. Pour
+$\beta = 0,495$, trois régimes se succèdent.
+
+\paragraph{En dessous de $\ReD \approx 5$,} la viscosité domine. Le courant contourne l'arête sans décoller loin
+(figure~\ref{fig-champs}), $\dpr$ est proportionnelle au débit, et $C$ à $\sqrt{\ReD}$. La solution
+analytique~\eqref{eq-rampant} donne $C$ à \nb{dagan-1}\,\% près à $\ReD = 1$.
+
+\paragraph{De $\ReD \approx 20$ à 250,} un jet laminaire se forme, long et peu contracté. La section contractée vaut
+\nb{Cc-200} fois celle du trou à $\ReD = 200$, contre \nb{Cc-1e5} à $10^5$. Le coefficient plafonne à
+\nb{C-max-3B}, soit \nb{C-max-gain}\,\% de plus qu'à $\ReD = 10^5$.
+
+\paragraph{Au-delà de $\Red \approx 500$,} soit $\ReD \approx 250$ ici, le calcul stationnaire ne converge plus : $\dpr$
+y oscille de quelques pour cent d'une itération à l'autre. Repris en instationnaire jusqu'à $\ReD = \nb{inst-Re-max}$, le
+même écoulement s'amortit et devient stationnaire : l'oscillation venait de la méthode itérative, non d'une instabilité du
+jet. La moyenne des itérations sous-estimait $C$ de \nb{inst-ecart-min} à \nb{inst-ecart-max}\,\% ; le
+tableau~\ref{tab-bas} et la figure~\ref{fig-coefficient} retiennent le calcul instationnaire. Le coefficient redescend
+vers la valeur du régime turbulent sans la rejoindre : \nb{C-2000} à $\ReD = 2\,000$ en laminaire, \nb{C-3000} à 3\,000
+avec le modèle SST.
+
+Le calcul est axisymétrique : il ne représente ni les perturbations non axisymétriques d'un jet réel, ni la transition.
+Qu'il soit stationnaire ne prouve donc pas que le jet réel le soit. De $\ReD \approx 2\,000$ à 5\,000, l'écoulement
+amont devient turbulent et le jet transitionnel ; aucune des deux branches n'y est sûre, et leur écart, \nb{raccord-ecart}\,\%,
+donne l'ordre de grandeur de l'incertitude sur $C$.
+
+La corrélation de \citet{wu2002}, établie pour les orifices des circuits hydrauliques, a la même allure, mais un maximum
+plus bas (\nb{wu-max}) et plus précoce. Elle ne peut pas servir de référence pour un diaphragme de cette géométrie.
+
+\subsection{Conséquences pratiques}
+
+Prolongée sous son domaine ($\ReD \geq 5\,000$ ici), la formule de l'ISO~5167 suit encore le calcul turbulent à
+$\ReD = 3\,000$ (écart de \nb{3B-iso-3000}\,\%). Plus bas, elle s'en écarte vite : \nb{iso-prol-500}\,\% à $\ReD = 500$,
+\nb{iso-prol-200}\,\% à 200, et son coefficient dépasse 1 sous $\ReD \approx \nb{iso-un}$. Elle ne croise la courbe laminaire que par hasard, vers $\ReD = 1\,000$. Sous
+$\ReD = 2\,000$, un diaphragme s'étalonne ou se calcule ; le tableau~\ref{tab-bas} en donne l'ordre de grandeur.
+
+\begin{table}[t]
+\caption{Coefficient $C$ calculé aux prises $D$ et $D/2$, régime laminaire. Astérisque : calcul instationnaire,
+devenu stationnaire. Entre parenthèses : moyenne des itérations d'un calcul stationnaire qui oscille.}\label{tab-bas}
+\small\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{6}{c}{$\beta$} \\
+\cmidrule(l){2-7}
+$\ReD$ & 0,217 & 0,371 & 0,495 & 0,557 & 0,649 & 0,742 \\
+\midrule
+\nb{table-bas}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Le tableau~\ref{tab-bas} donne le coefficient des six plaques. Le maximum augmente avec $\beta$ : \nb{Cmax-1B} pour
+le plus petit trou, \nb{Cmax-6B} pour le plus grand. Un seul nombre de Reynolds ne suffit donc pas à superposer les
+courbes, sauf sous $\Red \approx 10$.

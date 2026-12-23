@@ -1,0 +1,40 @@
+\section*{Reproductibilité}
+Tous les résultats se reproduisent avec OpenFOAM~13 et Python~3 (NumPy, SciPy, Matplotlib), sous WSL2, sur un
+ordinateur portable à 8~cœurs. Les \nb{n-calculs}~calculs ont pris environ \nb{heures-cpu}~heures de processeur. Chaque
+calcul se décrit par un seul fichier, \code{parametres.json}. Les nombres du texte et des tableaux sont écrits par un
+script à partir des résultats, sans recopie. Les scripts sont décrits dans le tableau~\ref{tab-fichiers} ; la campagne
+se lance et se dépouille ainsi :\par
+{\footnotesize
+\begin{verbatim}
+python3 outils/plan.py
+./outils/lancer_file.sh
+python3 outils/analyse.py
+python3 outils/figures.py
+python3 outils/nombres.py
+python3 outils/debit.py --beta 0.4947 --D 0.10267 \
+        --dp 8000 --rho 970 --nu 380e-6
+\end{verbatim}
+}
+
+\begin{table}[t]
+\caption{Scripts et données.}\label{tab-fichiers}
+\small\centering
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
+\toprule
+Fichier & Rôle \\
+\midrule
+\code{maillage.py} & maillages emboîtés, au format OpenFOAM \\
+\code{cas.py} & création et lancement d'un calcul \\
+\code{compressible.py} & variante pour l'air \\
+\code{plan.py} & liste des calculs \\
+\code{ordonnanceur.py} & file de calculs, reprise après arrêt \\
+\code{depouille.py} & $C$, $K$, recollement d'un calcul \\
+\code{reference.py} & norme, essais, solution analytique \\
+\code{gci.py}, \code{analyse.py} & convergence, synthèse \\
+\code{figures.py}, \code{nombres.py} & figures et nombres du rapport \\
+\code{debit.py} & débit pour une pression lue, ou l'inverse \\
+\code{donnees/} & essais transcrits, avec leur source \\
+\code{resultats/} & coefficients calculés (CSV, JSON) \\
+\bottomrule
+\end{tabularx}
+\end{table}

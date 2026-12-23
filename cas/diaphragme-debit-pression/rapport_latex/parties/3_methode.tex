@@ -1,0 +1,51 @@
+\section{Méthode numérique}\label{sec-methode}
+
+\subsection{Modèle}
+
+L'écoulement est supposé axisymétrique, incompressible et stationnaire. Il est calculé en variables
+réduites ($D = V = \rho = 1$, $\nu = 1/\ReD$) sur un secteur de 5°. Un seul calcul vaut donc pour tout
+fluide et tout diamètre au même $\ReD$ et au même $\beta$. Deux branches couvrent la courbe : un calcul
+laminaire de $\ReD = 1$ à 2\,000, puis les équations RANS avec le modèle \sst{} \citep{menter2003}, résolu
+jusqu'à la paroi, de 3\,000 à $10^6$. Onze autres modèles sont comparés au point de référence.
+
+\subsection{Maillage}
+
+Le maillage est structuré et écrit directement par un script. Au niveau de référence ($f = 1$), il compte
+\nb{mailles-ref} mailles au point $\ReD = 10^5$ : $2\cdot10^{-4}\,D$ à l'arête, soit 20~\textmu m à
+l'échelle du banc, $y^+ \approx 0,5$ au centre de la première maille de conduite, et 32~mailles le long
+de l'alésage. Loin de la plaque, les lignes resserrées sur le jet s'ouvrent en éventail. Sans cela, une
+bande de mailles très fines court jusqu'à la sortie, et la perte de charge met dix fois plus
+d'itérations à converger.
+
+Un facteur $f$ multiplie le nombre de mailles dans chaque direction. Les maillages $f = 1/2$, 1 et 2
+sont exactement emboîtés : tout nœud du plus grossier appartient au plus fin. Les points turbulents
+des six plaques et les points laminaires de la plaque de référence sont calculés à $f = 1/2$, puis à $f = 1$ ; l'écart
+donne l'incertitude de maillage du point. En laminaire, cet écart est si faible que les autres plaques sont calculées à
+$f = 1/2$, avec quatre contrôles à $f = 1$.
+
+\subsection{Conditions aux limites}
+
+Le profil d'entrée, à $4\,D$ en amont, est celui de l'écoulement établi. Il vient d'un calcul séparé en
+conduite périodique avec le même modèle de turbulence. Son frottement s'écarte de la loi de Prandtl pour
+les conduites lisses de \nb{f-1e5}\,\% à $\ReD = 10^5$ et de \nb{f-1e6}\,\% à $10^6$, mais de
+\nb{f-3e3}\,\% à 3\,000, où le modèle ne décrit pas la transition. La sortie est à $25\,D$, et jusqu'à
+$250\,D$ en laminaire, où le jet se recolle très loin.
+
+\subsection{Résolution}
+
+OpenFOAM~13 \citep{greenshields2025} résout le système par l'algorithme SIMPLEC, avec des schémas du
+second ordre. Un calcul s'arrête quand $\dpr$ varie de moins de 0,01\,\% et la perte de charge de moins de
+0,05\,\% sur 400~itérations. Sur les maillages les plus fins, la couche de cisaillement issue de
+l'arête bat légèrement : on retient alors la moyenne sur au moins 800~itérations. Au-dessus de $\ReD = 10^5$, un calcul
+lancé de zéro peut s'enfermer dans une oscillation numérique ; chaque point part donc du champ calculé au Reynolds voisin.
+
+Pour l'air, l'algorithme stationnaire transsonique perdait de la masse dans les mailles minces de paroi. Il
+est remplacé par une marche en pas de temps local, jusqu'à l'état stationnaire.
+
+En laminaire, au-delà de $\Red \approx 500$, le calcul stationnaire oscille sans converger. Ces points sont repris en
+instationnaire : algorithme PIMPLE, schéma en temps du second ordre, deux corrections de pression par pas, et pas de temps
+réglé pour un nombre de Courant de 2 au plus. Avec une seule correction par pas, la pression amont oscillait de plus de
+50\,\% de $\dpr$.
+
+La campagne compte \nb{n-calculs}~calculs. Quatre à la fois, ils avancent plus vite que huit : la
+mémoire du poste, et non le nombre de cœurs, fixe la cadence.

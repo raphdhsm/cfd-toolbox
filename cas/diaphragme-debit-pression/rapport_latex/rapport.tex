@@ -1,0 +1,39 @@
+\input{preambule}
+
+\begin{document}
+
+\twocolumn[%
+\begin{center}
+{\LARGE\bfseries Courbe débit-pression d'un diaphragme :\\[3pt]
+calcul du régime rampant à $\mathbf{Re = 10^6}$, norme et essais\par}
+\vspace{9pt}
+{\large\bfseries Raphaël Duhesme\par}
+\vspace{3pt}
+{\itshape Ingénieur CFD indépendant, France\par}
+\vspace{11pt}
+\begin{minipage}{0.84\textwidth}
+\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+\setlength{\parskip}{4pt}
+\input{parties/0_resume}
+\vspace{2pt}\rule{\linewidth}{0.4pt}
+\end{minipage}
+\end{center}
+\vspace{10pt}]
+\thispagestyle{plain}
+
+\input{parties/1_introduction}
+\input{parties/2_cas}
+\input{parties/3_methode}
+\input{parties/4_verification}
+\input{parties/5_validation}
+\InputIfFileExists{parties/6_bas_reynolds}{}{}
+\input{parties/7_perte}
+\InputIfFileExists{parties/8_sensibilites}{}{}
+\InputIfFileExists{parties/9_air}{}{}
+\InputIfFileExists{parties/10_usage}{}{}
+\InputIfFileExists{parties/11_limites}{}{}
+\InputIfFileExists{parties/12_conclusion}{}{}
+\InputIfFileExists{parties/13_reproductibilite}{}{}
+\input{parties/99_bibliographie}
+
+\end{document}

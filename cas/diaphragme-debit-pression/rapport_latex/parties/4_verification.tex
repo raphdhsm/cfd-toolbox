@@ -1,0 +1,60 @@
+\section{Vérification}\label{sec-verification}
+
+\subsection{Maillage}
+
+Au point de référence ($\beta = 0,495$, $\ReD = 10^5$), cinq maillages, de \nb{mailles-g} à
+\nb{mailles-f}~mailles, donnent un coefficient $C$ compris entre \nb{C-min5} et \nb{C-max5}
+(figure~\ref{fig-maillage}, à gauche). L'étendue n'est que de \nb{C-etendue5}\,\%, mais la variation n'est pas
+monotone : on ne peut en tirer ni ordre de convergence, ni extrapolation. La procédure de \citet{eca2014}, prévue pour
+ces suites irrégulières, donne alors une incertitude de trois fois l'étendue des trois maillages les plus fins, soit
+$\pm\nb{U-eca}\,\%$.
+
+La maille d'arête explique ce comportement (à droite). Quand elle seule change, $C$ monte de
+\nb{de4-C}\,\% entre $4\cdot10^{-4}$ et $2\cdot10^{-4}\,D$, puis de \nb{de1-C}\,\% entre $2\cdot10^{-4}$ et
+$10^{-4}\,D$. La couche limite de la face amont s'amincit jusqu'à l'arête, et une arête parfaitement vive
+n'offre aucune longueur à résoudre : la convergence y est lente. Sur les maillages grossiers, l'erreur du
+reste du domaine, de signe contraire, masque cet effet.
+
+Prolongée jusqu'à une maille nulle, la suite ajouterait environ \nb{de-extra}\,\% à $C$. Un contrôle à
+$\ReD = 2,2\cdot10^5$, avec une maille d'arête cinq fois plus fine que celle de la campagne, n'ajoute que \nb{vive-ctrl}\,\%.
+On retient donc une
+incertitude numérique de $\pm0,2\,\%$ sur $C$, le calcul étant plutôt trop bas, et de $\pm0,3\,\%$ sur $K$.
+Affiner davantage aurait peu de sens : la maille de référence a déjà la taille du plus grand rayon d'arête que
+la norme tolère, $0,0004\,d$, soit $2\cdot10^{-4}\,D$.
+
+Ailleurs sur les courbes, l'écart entre les deux maillages de la campagne ne dépasse pas \nb{U-sst-max}\,\% sur
+$C$ en turbulent et \nb{U-lam-max}\,\% en laminaire. Six points repris à $f = 2$ changent de \nb{f2-max}\,\%
+au plus. À $\ReD = 10^6$, la couche de cisaillement bat de $\pm$0,8\,\% sur $\dpr$ : la moyenne n'y est sûre qu'à 0,1\,\%
+près.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/maillage.pdf}
+\caption{Sensibilité au maillage du coefficient $C$, à $\beta = 0,495$ et $\ReD = 10^5$. À gauche : finesse de
+tout le maillage. À droite : maille d'arête seule. Bande grise : incertitude retenue.}\label{fig-maillage}
+\end{figure}
+
+\subsection{Autres réglages}
+
+Le tableau~\ref{tab-reglages} donne l'effet de chaque réglage sur le point de référence. Aucun n'atteint celui
+de la maille d'arête.
+
+\begin{table}[t]
+\caption{Effet d'un changement de réglage au point de référence (\%).}\label{tab-reglages}
+\small\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Réglage changé & $C$ & $K$ \\
+\midrule
+\nb{table-reglages}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Solution analytique}
+
+Aux très petits nombres de Reynolds ($\Red = 0,05$), le calcul se compare à la solution
+analytique~\eqref{eq-rampant}, établie pour une paroi infinie, donc pour un trou petit devant la conduite. À $\beta = 0,05$,
+la perte de charge calculée s'en écarte de \nb{ramp-g}\,\% à $f = 1/2$ et de \nb{ramp-m}\,\% à $f = 1$ : diviser la
+maille par deux divise l'écart par deux. Quand le trou grandit, la paroi de la conduite guide l'écoulement et la
+résistance baisse, de \nb{ramp-0p5}\,\% à $\beta = 0,5$ et de \nb{ramp-0p7}\,\% à $\beta = 0,7$.

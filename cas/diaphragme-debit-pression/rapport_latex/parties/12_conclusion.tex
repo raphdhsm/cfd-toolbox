@@ -1,0 +1,27 @@
+\section{Conclusion}\label{sec-conclusion}
+
+L'étude répond ainsi aux cinq questions de l'introduction.
+\begin{enumerate}
+\item \textbf{Précision.} Le calcul $k$-$\omega$ SST à sous-couche résolue retrouve les \nb{n-valid}~essais du NIST à
+\nb{ecart-rms}\,\% en moyenne quadratique, tous dans l'incertitude de la norme. Il sous-estime le débit de
+\nb{ecart-moyen-abs}\,\% en moyenne, autant que son incertitude numérique (\nb{U-eca}\,\%).
+\item \textbf{Sous la norme.} Quand $\ReD$ baisse, $C$ monte jusqu'à \nb{C-max-3B} vers $\ReD = 200$, soit
+\nb{C-max-gain}\,\% de plus qu'en turbulent, puis s'effondre comme $\sqrt{\ReD}$. Prolongée, la formule de la norme
+surestime $C$ de \nb{iso-sur-500}\,\% à $\ReD = 500$ et de \nb{iso-sur-200}\,\% à 200. La plage de $\ReD \approx 2\,000$ à
+5\,000, où le jet transite, reste la moins sûre : environ \nb{raccord-ecart}\,\%.
+\item \textbf{Perte de charge.} Prise de $D$ à l'amont à $6\,D$ à l'aval, frottement compris, la perte permanente suit
+la formule de la norme à \nb{perte-max-065}\,\% près jusqu'à $\beta = 0,649$. À $\beta = 0,742$, l'écart atteint
+\nb{perte-6B-min} à \nb{perte-6B-max}\,\%.
+\item \textbf{Géométrie et modèle.} Une arête arrondie au rayon $0,001\,d$ augmente $C$ d'environ 0,5\,\%, au rayon
+$0,01\,d$ de \nb{usure-min-0p01} à \nb{usure-max-0p01}\,\% : la règle de l'ISO/TR~12767 vaut pour les trois plaques
+calculées. Dans le domaine admis par la norme, la longueur de l'alésage change $C$ de moins de 0,25\,\% ; un alésage de
+$0,1\,D$ le change de \nb{ep-0p1}\,\%. Des \nb{mod-conv}~autres modèles de turbulence qui convergent,
+\nb{mod-n-proches} restent à \nb{mod-proches}\,\% des essais ; le $k$-$\varepsilon$ standard et le $k$-$\omega$ de 1998
+surestiment $C$ d'environ 4\,\%, faute de borner la turbulence produite en amont de l'arête. Le choix du modèle pèse
+donc plus que le maillage.
+\item \textbf{Air.} Jusqu'à $\dpr/p_1 = \nb{air-dpmax}$, le facteur de détente calculé s'écarte de celui de la norme
+de \nb{air-max}\,\% au plus, dans son incertitude.
+\end{enumerate}
+
+Là où la norme se tait (bas Reynolds, arête usée, alésage long), un calcul axisymétrique bien vérifié tient donc lieu
+d'étalonnage, à quelques dixièmes de pour cent près en turbulent et à 1 ou 2\,\% en laminaire.

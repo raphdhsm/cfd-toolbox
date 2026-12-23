@@ -1,0 +1,27 @@
+\section{De l'eau à l'air}\label{sec-air}
+
+Dans un gaz, la pression chute dans le jet, le gaz se détend et sa masse volumique baisse : à $\dpr$ donné, le débit
+massique est plus faible que pour un liquide. La norme en tient compte par le facteur de détente $\varepsilon$ de
+l'équation~\eqref{eq-debit}, tiré d'essais. Le calcul le donne comme le rapport de deux coefficients : $C\varepsilon$,
+calculé dans l'air (gaz parfait, $\kappa = 1,4$, paroi adiabatique), et $C$, calculé en incompressible au même nombre de
+Reynolds sur le même maillage. Le maillage est commun, son erreur se retranche donc en grande partie. \nb{air-maillage}. Les calculs vont de
+$\ReD = \nb{air-Re-min}$ à \nb{air-Re-max}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/detente.pdf}
+\caption{Facteur de détente de l'air, prises à $D$ et $D/2$. Traits : formule de l'ISO~5167-2, pointillés au-delà de son
+domaine ($p_2/p_1 < 0,75$).}\label{fig-detente}
+\end{figure}
+
+Dans le domaine de la norme, le calcul reste sous la formule, d'autant plus que la détente est forte
+(figure~\ref{fig-detente}) : de \nb{air-0p1}\,\% à $\dpr/p_1 = 0,1$, et de \nb{air-max}\,\% à \nb{air-dpmax}. La
+formule elle-même est donnée à $3,5\,\dpr/(\kappa\,p_1)$\,\% près, soit $\pm$\nb{air-U}\,\% à cette détente : l'écart y
+reste inclus. Le nombre de Mach du jet y atteint \nb{air-Ma}. Pour $\beta = 0,217$, l'écart vaut \nb{air-1B-0p1}\,\% à
+$\dpr/p_1 = 0,1$ et \nb{air-1B-0p25}\,\% à 0,25. Pour $\beta = 0,742$, la marche en pas de temps local n'a pas convergé, avec
+trois réglages : la pression amont y oscille de plusieurs pour cent, et ce point est écarté.
+
+Au-delà du domaine, à $\dpr/p_1 = \nb{air-hors-dp}$, l'écart atteint \nb{air-hors}\,\% et le nombre de Mach du jet
+\nb{air-hors-Ma} : prolongée, la formule surestime le débit.
+
+Pour l'air, il suffit donc de multiplier le coefficient calculé dans l'eau par le facteur de la norme, dans son domaine.

@@ -1,0 +1,32 @@
+{
+ "solveur": "incompressible",
+ "beta": 0.49468,
+ "e": 0.02,
+ "Re": 20.0,
+ "modele": "laminaire",
+ "f": 1.0,
+ "Lam": 4.0,
+ "Lav": 25.0,
+ "angle": 5.0,
+ "schema": "linearUpwind",
+ "nmax": 8000,
+ "nmin": 600,
+ "init": "L3B_20_g",
+ "ncell": 31160,
+ "ni": 320,
+ "nj": 100,
+ "i0": 94,
+ "i1": 114,
+ "j0": 58,
+ "base": [
+  58,
+  42,
+  94,
+  20,
+  206
+ ],
+ "de": 0.0005,
+ "dw": 0.004,
+ "dp": 0.0005,
+ "f_conduite": 3.2
+}

@@ -1,0 +1,21 @@
+\section{Introduction}
+
+Un diaphragme est une plaque percée d'un trou, montée en travers d'une conduite. Il sert à mesurer un
+débit, à partir de la pression différentielle $\dpr$ qu'il crée, ou à le limiter en détruisant de la
+pression. Dans les deux cas, il faut connaître la même chose : sa courbe débit-pression.
+
+La norme ISO~5167-2 \citep{iso5167} donne cette courbe par l'équation de Reader-Harris/Gallagher
+\citep{readerharris1996}, avec une incertitude de 0,5\,\% sur le débit pour les plaques les plus
+courantes. Mais elle s'arrête à $\ReD = 5\,000$, et suppose une plaque neuve : arête vive, alésage
+mince, chanfrein à l'aval. En dessous de ce Reynolds, ou avec une arête émoussée, elle ne dit plus rien.
+Ces cas sont pourtant courants : huiles, eau glycolée froide, petits débits, plaques anciennes.
+
+Cette étude calcule la courbe entière, de $\ReD = 1$ à $10^6$, avec le code libre OpenFOAM, et la
+confronte aux essais de référence du NIST \citep{whetstone1989}. Elle répond à cinq questions :
+\begin{enumerate}
+\item à quelle précision un calcul RANS retrouve-t-il le débit mesuré ?
+\item que devient la courbe sous le domaine de la norme ?
+\item quelle est la perte de charge permanente ?
+\item que changent une arête usée, une autre épaisseur de plaque ou un autre modèle de turbulence ?
+\item que faut-il corriger pour passer de l'eau à l'air ?
+\end{enumerate}

@@ -1,0 +1,11 @@
+# Variation du coefficient de décharge avec la longueur de l'alésage droit (E_e/D), plaque beta = 0,5, conduite de 150 mm.
+# Relevé à la main sur la figure 2 de l'ISO/TR 12767:1998 (essais de Husain et Teyssandier), page agrandie quatre fois ;
+# incertitude de lecture : environ 0,001 sur E_e/D et 0,03 point sur la variation. Seuls les points de beta = 0,5 sont relevés.
+Ee_D,variation_C_pourcent
+0.021,0.00
+0.033,0.16
+0.042,0.16
+0.064,0.25
+0.085,0.58
+0.106,0.89
+0.127,1.16

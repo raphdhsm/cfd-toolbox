@@ -1,0 +1,86 @@
+\section{Sensibilités}\label{sec-sensibilites}
+
+\subsection{Arête émoussée}\label{sec-usure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/arete_usee.pdf}
+\caption{Effet du rayon de l'arête amont sur le coefficient de décharge, rapporté à l'arête vive. Tireté : règle de
+l'ISO/TR~12767, pointillés au-delà de $r/d = 0,01$.}\label{fig-usee}
+\end{figure}
+
+Une arête amont émoussée guide le courant : le jet décolle moins brusquement, se contracte moins, et $C$ augmente. Le
+rayon $r$ de l'arête est maillé, à $\ReD = 2,2\cdot10^5$, soit $\Red = 4,4\cdot10^5$ pour la plaque de référence. C'est
+le domaine de la règle que l'ISO/TR~12767 \citep{isotr12767} tire des essais : $C$ augmente de 0,5\,\% pour
+$r/d = 0,001$ et d'environ 5\,\% pour $r/d = 0,01$, à peu près linéairement. Le calcul la retrouve
+(figure~\ref{fig-usee}) : \nb{usure-0p001}\,\% et \nb{usure-3B-0p01}\,\%. La section contractée passe de
+\nb{Cc-vive} fois celle du trou, pour l'arête vive, à \nb{Cc-r-max} pour $r/d = \nb{r-max}$.
+
+Une arête encore vive au sens de la norme, de rayon $0,0004\,d$, augmente déjà $C$ de \nb{usure-0p0004}\,\%, près de
+la moitié de l'incertitude de la norme. Pour un trou de 50~mm, ce rayon ne vaut que 20~\textmu m : il faut le mesurer pour
+savoir si une plaque est neuve.
+
+Pour les deux autres plaques, la règle tient aussi à $r/d = 0,001$ : \nb{usure-1B-0p001}\,\% pour $\beta = 0,217$, et
+\nb{usure-6B-0p001}\,\% pour $\beta = 0,742$, au-delà du domaine qu'elle annonce ($\beta < 0,7$). À $r/d = 0,01$, les
+trois plaques donnent de $+$\nb{usure-min-0p01} à $+$\nb{usure-max-0p01}\,\%, autour des 5\,\% de la règle. Une plaque
+usée sous-estime donc toujours le débit, et la règle de l'ISO/TR suffit à corriger une arête dont on a mesuré le rayon.
+
+\subsection{Longueur de l'alésage et chanfrein}\label{sec-geometrie}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/epaisseur.pdf}
+\caption{Effet de la longueur de l'alésage droit sur $C$, rapporté à $e = 0,02\,D$ ; $\ReD = 10^5$ pour $\beta = 0,495$ et
+$6,8\cdot10^4$ pour $\beta = 0,217$. Cercles : essais relevés dans l'ISO/TR~12767 ($\beta = 0,5$, conduite de
+150~mm).}\label{fig-epaisseur}
+\end{figure}
+
+La norme admet un alésage droit de 0,005 à $0,02\,D$, et une plaque plus épaisse si elle est chanfreinée à l'aval. Dans ce
+domaine, le calcul ne voit presque rien : de $e = 0,02$ à $0,005\,D$, $C$ change de \nb{ep-0p005}\,\% pour $\beta = 0,495$
+et de \nb{ep1B-0p005}\,\% pour $\beta = 0,217$ (figure~\ref{fig-epaisseur}). Au-delà, $C$ augmente : \nb{ep-0p031}\,\% à
+$0,031\,D$, \nb{ep-0p05}\,\% à $0,05\,D$ et \nb{ep-0p1}\,\% à $0,1\,D$. Les essais relevés dans l'ISO/TR~12767 donnent
+\nb{ep-iso-0p031}, \nb{ep-iso-0p05} et \nb{ep-iso-0p1}\,\% aux mêmes longueurs, valeurs lues sur la figure de la norme.
+Un alésage de $0,01\,D$ suivi d'un chanfrein à 45° jusqu'à $0,031\,D$ donne \nb{ep-0p01-ch}\,\% : le chanfrein supprime
+l'effet de l'épaisseur.
+
+L'alésage réel des plaques du NIST n'est pas connu (section~\ref{sec-cas}). S'il occupe toute l'épaisseur, $C$ augmente de
+\nb{ep-0p031}\,\% ; s'il est court et chanfreiné, il varie de \nb{ep-0p01-ch}\,\%. Cette inconnue pèse donc de l'ordre
+de 0,1\,\% sur la validation, moins que l'écart moyen de \nb{ecart-moyen-abs}\,\% aux essais.
+
+\subsection{Modèle de turbulence}\label{sec-modeles}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/modeles.pdf}
+\caption{Écart (\%) du coefficient de décharge aux essais du NIST et de la perte de charge à la norme, au point de
+référence ($\beta = 0,495$, $\ReD = 10^5$), pour les modèles qui convergent. En bleu : le modèle de l'étude. Symboles
+pleins : sous-couche résolue ; creux : lois de paroi.}\label{fig-modeles}
+\end{figure}
+
+Onze autres modèles d'OpenFOAM~13 sont essayés au point de référence. Cinq résolvent la sous-couche visqueuse, sur le
+maillage du \sst{} : $k$-$\omega$ de 1998 et de 2006, $k$-$\varepsilon$ de Launder et Sharma, Spalart-Allmaras et
+$v^2$-$f$. Six s'appuient sur des lois de paroi, avec une première maille à $y^+ \approx 40$ : $k$-$\varepsilon$
+standard, RNG et réalisable, \sst{}, et deux modèles aux tensions de Reynolds, SSG et LRR. Chacun reçoit le profil
+d'entrée qu'il donne lui-même en conduite périodique.
+
+Les \nb{mod-conv}~modèles qui convergent s'écartent des essais de \nb{mod-min} à \nb{mod-max}\,\%
+(figure~\ref{fig-modeles}), contre \nb{mod-R3B_1e5}\,\% pour le \sst{} résolu : le modèle pèse bien plus que le
+maillage (\nb{U-eca}\,\%). Le $k$-$\varepsilon$ standard et le $k$-$\omega$ de 1998 s'écartent des essais de
+\nb{mod-kEpsilon_loi} et \nb{mod-kOmega}\,\%. Là où le courant accélère vers l'arête, ils produisent beaucoup trop de
+turbulence, défaut connu de ces modèles près d'un point d'arrêt \citep{durbin1996} : la viscosité turbulente y vaut
+\nb{modnut-kEpsilon_loi} et \nb{modnut-kOmega} fois la viscosité moléculaire, contre \nb{modnut-R3B_1e5} avec le
+\sst{}, qui borne cette production. Le jet se mélange plus vite, se contracte moins et se recolle à
+\nb{modx-kEpsilon_loi} et \nb{modx-kOmega}\,$D$ de la plaque, au lieu de \nb{modx-R3B_1e5}\,$D$ ; la perte de charge
+s'écarte de la norme de \nb{modK-kEpsilon_loi} et \nb{modK-kOmega}\,\%, contre \nb{modK-R3B_1e5}\,\% pour le \sst{}.
+
+Les \nb{mod-n-proches}~autres, Spalart-Allmaras, $k$-$\varepsilon$ RNG et réalisable, et \sst{} à lois de paroi, restent à
+\nb{mod-proches}\,\% des essais. Chacun limite à sa façon la turbulence produite par un courant qui accélère sans
+tourner : production fondée sur la vorticité pour Spalart-Allmaras, coefficient $C_\mu$ variable pour le réalisable,
+terme supplémentaire dans l'équation de $\varepsilon$ pour le RNG. En amont de l'arête, leur viscosité turbulente ne
+dépasse pas \nb{modnut-SpalartAllmaras} fois la viscosité moléculaire. Les lois de paroi, elles, changent peu de
+chose : le \sst{} y donne \nb{mod-kOmegaSST_loi}\,\%.
+
+Les autres n'ont pas convergé. Le $k$-$\omega$ de 2006 oscille sans fin, même parti du champ \sst{} ; le
+$k$-$\varepsilon$ de Launder et Sharma et le $v^2$-$f$ divergent ; pour SSG et LRR, c'est déjà le calcul de conduite
+périodique qui ne converge pas. Ces échecs tiennent au réglage du solveur autant qu'aux modèles : ils ne disent rien de
+leur précision, seulement qu'ils demandent plus de soin.

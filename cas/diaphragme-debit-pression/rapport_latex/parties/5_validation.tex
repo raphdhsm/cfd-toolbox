@@ -1,0 +1,71 @@
+\section{Dans le domaine de la norme}\label{sec-validation}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/courbe_debit_pression.pdf}
+\caption{Plaque $\beta = 0,495$. À gauche : courbe débit-pression dans l'eau à 20~°C. À droite : écart sur le débit
+par rapport à l'ISO~5167-2 ; barres : écart entre les deux maillages de la campagne, multiplié par
+1,25.}\label{fig-courbe}
+\end{figure*}
+
+\subsection{Plaque de référence}
+
+La figure~\ref{fig-courbe} donne la courbe débit-pression de la plaque $\beta = 0,495$ dans l'eau à 20~°C. Elle
+couvre six ordres de grandeur en débit et onze en pression. De $\ReD = 5\,000$ à $10^6$, le débit calculé à
+$\dpr$ donné s'écarte de la norme de \nb{3B-iso-min} à \nb{3B-iso-max}\,\%, pour une incertitude annoncée de
+0,5\,\%.
+
+\subsection{Famille de plaques}
+
+\begin{table}[t]
+\caption{Écart sur $C$ entre le calcul et les essais du NIST, prises à la bride (\%). ISO : écart de l'équation de la
+norme aux mêmes essais. $U$ : incertitude de la norme.}\label{tab-validation}
+\small\centering
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lccrlrc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Calcul} & \multicolumn{1}{c}{ISO} & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-6}
+Plaque & $\beta$ & Points & moyen & min. à max. & moyen & $U$ \\
+\midrule
+\nb{table-validation}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Les \nb{n-valid}~points calculés aux nombres de Reynolds des essais tombent tous dans l'incertitude de la norme
+(tableau~\ref{tab-validation}, figure~\ref{fig-famille}). L'écart quadratique moyen avec les essais est de
+\nb{ecart-rms}\,\%, et le plus grand de \nb{ecart-max}\,\%. L'équation de la norme fait mieux, avec
+\nb{iso-rms}\,\%, mais ces essais ont servi à l'établir.
+
+En moyenne, le débit calculé est trop bas de \nb{ecart-moyen-abs}\,\%. Cet écart a le signe et la taille de
+l'erreur de maillage à l'arête (section~\ref{sec-verification}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/famille.pdf}
+\caption{Écart sur $C$ entre le calcul et les essais du NIST, pour les six plaques.}\label{fig-famille}
+\end{figure}
+
+La limite du modèle apparaît à $\ReD = 10^4$ pour les grands trous. L'écart avec la norme y atteint
+\nb{5B-iso-1e4}\,\% à $\beta = 0,649$ et \nb{6B-iso-1e4}\,\% à $\beta = 0,742$, plus que l'incertitude de la norme.
+Plus le trou est grand, plus le profil de vitesse amont compte ; or le modèle surestime déjà de
+\nb{f-1e4-abs}\,\% le frottement de la conduite à ce Reynolds.
+
+\subsection{Position des prises}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/pression_parietale.pdf}
+\caption{Pression à la paroi de la conduite, rapportée à $\dpr$, pour $\ReD$ voisin de $10^5$. Traits verticaux : prises
+à $D$ et $D/2$.}\label{fig-pression}
+\end{figure}
+
+L'effet de la position des prises est moins bien reproduit que le coefficient lui-même. Des prises d'angle aux
+prises à $D$ et $D/2$, la norme applique deux corrections de signes contraires : \nb{prise-am-iso}\,\% à l'amont et
+\nb{prise-av-iso}\,\% à l'aval. Le calcul trouve \nb{prise-am}\,\% et \nb{prise-av}\,\%. La dépression qui se creuse
+à la paroi derrière la plaque (figure~\ref{fig-pression}) est donc trop faible.
+
+La recirculation est aussi trop longue : le jet se recolle à \nb{xrecol-3B}\,$D$, contre $2,65\,D$ mesurés par
+\citet{morrison1993} à $\beta = 0,50$ et $\ReD = 91\,100$. Le modèle mélange trop lentement le jet avec le
+fluide qui l'entoure. L'effet sur $C$ reste inférieur à 0,3\,\%, car les deux erreurs se compensent en partie.

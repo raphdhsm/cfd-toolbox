@@ -1,0 +1,29 @@
+\section{Utilisation}\label{sec-usage}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/abaque.pdf}
+\caption{À gauche : courbes débit-pression des six plaques dans l'eau à 20~°C, conduite DN~100. À droite : coefficient $C$ selon
+$Re_\Delta$, équation~\eqref{eq-redelta}, prises à $D$ et $D/2$. Entre $\Red \approx 500$ et le domaine de la norme, seule la
+plaque $\beta = 0,495$ est calculée ; les autres en suivent la forme.}\label{fig-abaque}
+\end{figure*}
+
+La figure~\ref{fig-abaque} donne à gauche les six courbes dans l'eau. Pour un autre fluide ou une autre conduite, le débit
+se déduit de la pression lue sans itération, car le nombre
+\begin{equation}
+Re_\Delta = \frac{\beta^2 D}{\nu\sqrt{1-\beta^4}}\,\sqrt{\frac{2\,\dpr}{\rho}} = \frac{\ReD}{C}\label{eq-redelta}
+\end{equation}
+ne dépend que de grandeurs connues :
+\begin{enumerate}
+\item calculer $Re_\Delta$ avec la pression lue ;
+\item lire $C$ sur la figure~\ref{fig-abaque}, à droite, ou le prendre dans la norme si $C\,Re_\Delta$ dépasse 5\,000
+($16\,000\,\beta^2$ quand $\beta > 0,56$) ;
+\item en tirer le débit, $Q = \frac{\pi}{4}\,D\,\nu\,C\,Re_\Delta$ ;
+\item corriger de l'usure de l'arête (section~\ref{sec-usure}) et, pour un gaz, de la détente (section~\ref{sec-air}).
+\end{enumerate}
+Le script \code{debit.py}, joint à l'étude, enchaîne les trois premières étapes.
+
+\paragraph{Exemple.} Un fioul lourd à 50~°C (\nb{ex-nu}~mm²/s, \nb{ex-rho}~kg/m³) traverse la plaque de référence dans une
+conduite DN~100, et le transmetteur indique \nb{ex-dp}~kPa. Avec le coefficient mesuré à l'eau, \nb{ex-Ceau}, on annonce
+\nb{ex-qeau}~m³/h. Or $Re_\Delta = \nb{ex-Rd}$, d'où $C = \nb{ex-C}$ et $\ReD = \nb{ex-Re}$ : le débit réel est de \nb{ex-q}~m³/h, soit
+\nb{ex-ecart}\,\% de plus. L'équation de la norme, prolongée jusque-là, donnerait au contraire \nb{ex-ecart-iso}\,\% de trop.
