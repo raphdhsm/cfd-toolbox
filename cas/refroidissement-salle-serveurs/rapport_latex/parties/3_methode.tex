@@ -1,0 +1,64 @@
+\section{Méthode numérique}\label{sec-methode}
+
+\subsection{Équations}
+
+L'air est un gaz parfait à faible nombre de Mach : sa masse volumique ne dépend que de la température. La gravité agit
+sur cette masse volumique variable, sans approximation de Boussinesq. Avec un nombre d'Archimède de 2,7
+\citep{wibron2018}, la poussée d'Archimède compte autant que les ventilateurs. Les équations de Navier-Stokes moyennées (URANS) sont
+résolues en instationnaire avec OpenFOAM~13 \citep{greenshields2025}. \nb{n-modeles}~modèles de turbulence sont comparés à la
+section~\ref{sec-validation} ; le modèle \ke{} \citep{launder1974} sert de référence, avec un nombre de Prandtl turbulent de 0,85. La
+turbulence de l'air soufflé n'est pas mesurée. On la suppose modérée : 5\,\% d'intensité et 7~cm d'échelle au soufflage des
+climatiseurs, 10\,\% et 3~cm à la sortie des baies.
+
+Un traceur passif $c$ suit l'air : il vaut 1 au soufflage des climatiseurs et 0 à la sortie des baies. À l'aspiration d'une baie, $c$
+est donc la part d'air venue directement d'un climatiseur ; le reste a déjà traversé une baie.
+
+\subsection{Baies}
+
+L'intérieur des baies n'est pas maillé. Chaque baie est une « boîte noire » : elle aspire son débit $\dot m$ par l'avant et le
+rejette par l'arrière à
+\begin{equation}
+T_{\mathrm{arr}}(z) = T_{\mathrm{av}}(z) + \frac{P}{\dot m\,c_p},\label{eq-baie}
+\end{equation}
+rangée de mailles par rangée de mailles. Un point chaud en haut de la façade reste donc en haut à l'arrière.
+
+Pour les pannes, les serveurs ont une inertie. Chaque rangée est une masse à la température $T_{\mathrm{srv}}$, qui échange avec
+l'air avec une efficacité $\epsilon$ \citep{vangilder2013} :
+\begin{align}
+C\,\frac{\mathrm d T_{\mathrm{srv}}}{\mathrm d t} &= P - \epsilon\,\dot m c_p\,(T_{\mathrm{srv}} - T_{\mathrm{av}}),\nonumber\\
+T_{\mathrm{arr}} &= T_{\mathrm{av}} + \epsilon\,(T_{\mathrm{srv}} - T_{\mathrm{av}}).\label{eq-inertie}
+\end{align}
+On prend $\epsilon = 0{,}64$, valeur donnée pour un serveur de 1U par \citet{vangilder2018}, et $C = \nb{capacite}$~kJ/K par baie
+pleine : 18~serveurs d'environ 30~kg à 0,75~kJ/(kg\,K).
+
+\subsection{Aspirations}
+
+La façade d'une baie et la reprise d'un climatiseur sont des grilles : elles répartissent le débit, mais n'agissent pas sur l'air
+avant qu'il n'y entre. On impose donc la seule composante normale de la vitesse ; l'air emporte sa quantité de mouvement
+tangentielle. Imposer les trois composantes, comme le font les conditions usuelles à débit fixé, retient cette quantité de mouvement
+dans la première maille, où elle s'accumule. L'effet est grossier : 3,7~m/s au-dessus des reprises, contre 1,9~m/s avec la bonne
+condition, pour une aspiration à 1,5~m/s.
+
+\subsection{Maillage et résolution}
+
+Tout, dans la salle, est parallélépipédique. Le maillage est donc un produit de trois listes de plans : des mailles cubiques, sans
+non-orthogonalité ni distorsion. Portes, rideaux et panneaux sont des parois sans épaisseur. Toutes les variantes partagent
+exactement les mêmes mailles : un écart entre deux variantes ne peut pas venir du maillage. Le maillage de référence a un pas de
+7,5~cm (\nb{mailles-ref}~mailles).
+
+La convection est du second ordre décentré pour la vitesse, limitée (TVD) pour les scalaires. Le pas de temps vaut 2~s par mètre de
+maille, soit un nombre de Courant moyen voisin de 1. L'air de la salle se renouvelle en \nb{tau-ref}~s ; chaque calcul est lancé pendant
+\nb{t-init}~s, puis moyenné. Les parois sont adiabatiques, avec lois de paroi. Un jour de 9~cm sous la porte de la salle fixe la
+pression et laisse l'air se dilater ; en régime établi, il ne passe rien.
+
+\subsection{Indicateurs}
+
+Quatre grandeurs résument chaque calcul :
+\begin{itemize}
+\item l'échauffement maximal $\Delta T_{\max}$, écart entre la maille la plus chaude de toutes les façades et le soufflage ;
+\item la part d'air recyclé, mesurée par l'indice SHI \citep{sharma2002} : part de l'échauffement total que l'air a subie avant
+d'entrer dans les baies ;
+\item la part de l'air soufflé pour rien, qu'aucune baie n'aspire : $1 - (1 - \mathrm{SHI})/r$ ;
+\item la température de soufflage admissible, $27~\text{°C} - \Delta T_{\max}$.
+\end{itemize}
+La dernière suppose que l'écoulement ne change pas quand toute la salle se réchauffe d'autant ; la section~\ref{sec-soufflage} le vérifie.

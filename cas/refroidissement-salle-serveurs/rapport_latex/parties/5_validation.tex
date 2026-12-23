@@ -1,0 +1,65 @@
+\section{Validation sur la salle réelle}\label{sec-validation}
+
+\subsection{Températures}
+
+Devant les baies, les huit valeurs calculées sont à \nb{T-av-moy}~K des mesures en moyenne et à \nb{T-av-max}~K au plus, dans la
+tolérance de $\pm 1$~K du capteur (figure~\ref{fig-temperatures}). La salle réelle, comme le calcul, n'a donc pas de recyclage : aucune
+baie n'aspire l'air chaud d'une autre.
+
+Derrière les baies, l'écart moyen est de \nb{T-ar-moy}~K et le plus grand de \nb{T-ar-max}~K, sur R3. Cette température contrôle le
+débit d'air des baies, puisque l'échauffement vaut $P/(\dot m c_p)$ : il est juste à \nb{debit-verif}\,\% près en moyenne. Le calcul publié est
+trop froid de \nb{T-ar-cfx}~K. Ses auteurs convertissent en débit la vitesse mesurée à l'arrière avec la masse volumique de
+l'air à 20~°C ; or cet air est à 35~°C. Avec la masse volumique de l'air chaud, le débit baisse de \nb{baisse-debit}\,\% et ce biais
+disparaît.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/temperatures.pdf}
+\caption{Écart entre calcul et mesure aux capteurs de température des baies.}\label{fig-temperatures}
+\end{figure}
+
+\subsection{Vitesses}
+
+La figure~\ref{fig-profils} compare les cinq verticales. Sur les 17~points, l'écart quadratique moyen est de \nb{eqm}~m/s, contre
+\nb{eqm-cfx-min} à \nb{eqm-cfx-max}~m/s pour les trois calculs publiés. Sous le haut des baies, les deux codes donnent le même profil à
+quelques centièmes près. Deux écarts à la mesure dominent.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/profils.pdf}
+\caption{Vitesse sur les cinq verticales de mesure, telle que la lirait la sonde (équation~\ref{eq-module}). Tirets : la même ligne
+rapprochée de 10~cm du milieu du couloir. Gris : enveloppe des trois calculs CFX de \citet{wibron2018}.}\label{fig-profils}
+\end{figure*}
+
+\paragraph{Couloir chaud.} En L1 et L2, à 1 et 1,5~m de hauteur, le calcul est trop lent de \nb{L12-min} à \nb{L12-max}~m/s. L'air chaud y
+quitte les baies à l'horizontale puis monte au milieu du couloir : la vitesse change de \nb{grad-L1}~m/s quand on se déplace de
+10~cm. En rapprochant L1 de 10~cm du milieu, l'écart tombe à \nb{L1-dec10}~m/s ; il faut 15~cm pour L2, comme dans le calcul
+publié. En L3, au contraire, la position annoncée convient et ce décalage dégraderait l'accord. Les auteurs du calcul publié avancent une explication, sans la tester : les serveurs s'arrêtent avant la porte arrière de la baie, et l'air
+en sort par toute la hauteur de la porte. Nous l'avons simulé, avec un vide de 20~cm derrière les serveurs : la vitesse monte de
+\nb{retrait-gain}~m/s aux quatre points concernés, ce qui comble \nb{retrait-part}\,\% de l'écart. Une turbulence plus forte
+à la sortie des baies (30\,\% d'intensité au lieu de 10\,\%), plausible derrière des ventilateurs, en comble \nb{turb-part}\,\%. Ces deux
+inconnues jouent donc un rôle, mais mineur ; la position exacte de la sonde reste la première.
+
+\paragraph{Devant le climatiseur C2.} À 2~m de hauteur, juste au-dessus de la grille de soufflage, le calcul donne \nb{L5-calc}~m/s et la mesure
+\nb{L5-mes}~m/s. Le bord supérieur du jet est calculé trop haut d'environ 20~cm. Affiner le maillage ne le corrige pas, et les calculs publiés font
+mieux (\nb{L5-cfx}~m/s) : cet écart reste inexpliqué. Dans le jet, les trois points sont surestimés de \nb{L5-jet}~m/s.
+
+\subsection{Bilan d'incertitude}
+
+L'écart entre calcul et mesure ne juge le modèle que s'il dépasse l'incertitude de la comparaison \citep{asme2009}. Elle réunit ici le
+capteur, la position de la sonde ($\pm 5$~cm), les débits mesurés ($\pm 3\,\%$ $\pm 0{,}04$~m/s, soit \nb{u-baies}\,\% en incertitude type pour
+les baies), la turbulence des entrées et le maillage. Sur les 17~points, \nb{n-dedans}~tombent à moins de deux incertitudes types. \nb{phrase-hors}
+
+\subsection{Modèles de turbulence}
+
+\nb{n-modeles} modèles ont été comparés (figure~\ref{fig-modeles}). \nb{phrase-modeles} Deux modèles à tensions de Reynolds, SSG
+\citep{speziale1991} et LRR \citep{launder1975}, ont divergé en quelques secondes et sont écartés ; le calcul publié de ce type ne fait pas
+mieux dans le couloir. Le modèle \ke{} est retenu : il converge vers un
+écoulement presque stationnaire, ce qui raccourcit chaque calcul. Les conclusions sont contrôlées avec le modèle \sst{}
+\citep{menter2003} à la section~\ref{sec-confinement}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/modeles.pdf}
+\caption{Écart quadratique moyen à la vitesse mesurée, selon le modèle de turbulence. En bas : calculs publiés.}\label{fig-modeles}
+\end{figure}

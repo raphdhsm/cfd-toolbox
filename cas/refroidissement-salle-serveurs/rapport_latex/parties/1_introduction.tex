@@ -1,0 +1,22 @@
+\section{Introduction}
+
+Les centres de données ont consommé environ 415~TWh en 2024, soit 1,5\,\% de l'électricité mondiale \citep{iea2025}.
+Le froid en prend de 7\,\% dans les grands centres les mieux conçus à plus de 30\,\% dans les salles d'entreprise les
+moins efficaces. L'essentiel de l'écart se joue dans la salle : combien d'air souffler, à quelle température, et comment
+empêcher l'air chaud rejeté par les serveurs de revenir devant eux.
+
+L'exploitant dispose de trois leviers : le débit des climatiseurs, la température de soufflage et le confinement, c'est-à-dire
+les portes, rideaux et panneaux qui séparent l'air chaud de l'air froid. Ils sont liés. Baisser le débit économise les
+ventilateurs mais laisse l'air chaud revenir ; relever la température de soufflage économise le groupe froid mais réduit la
+marge des serveurs, et le temps disponible si le froid s'arrête. Un calcul d'écoulement permet de les régler ensemble avant
+de toucher à la salle, à condition que le calcul soit juste.
+
+Cette étude part donc d'une salle réelle, instrumentée et publiée \citep{wibron2018}. Le calcul est d'abord confronté aux
+17~vitesses et aux 15~températures qui y ont été mesurées. Le même modèle sert ensuite à répondre à cinq questions :
+\begin{enumerate}
+\item quelle confiance accorder au calcul, et d'où viennent ses écarts ?
+\item jusqu'où peut-on baisser le débit d'air, avec quel confinement ?
+\item à quelle température peut-on alors souffler ?
+\item que se passe-t-il si un climatiseur, ou tout le froid, s'arrête ?
+\item que gagne-t-on en énergie ?
+\end{enumerate}

@@ -1,0 +1,11 @@
+{
+ "h": 0.1,
+ "init": "M_kEpsilon_100",
+ "t_init": 45,
+ "t_moy": 45,
+ "I_clim": 0.2,
+ "L_clim": 0.1,
+ "I_baie": 0.3,
+ "L_baie": 0.05,
+ "ncell": 86546
+}

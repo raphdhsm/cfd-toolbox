@@ -1,0 +1,10 @@
+FoamFile { format ascii; class dictionary; object momentumTransport; }
+simulationType  RAS;
+RAS
+{
+    model           @MODELE@;
+    turbulence      on;
+    viscosityModel  Newtonian;
+    delta           cubeRootVol;    // lu par kOmegaSSTSAS seulement
+    cubeRootVolCoeffs { deltaCoeff 1; }
+}

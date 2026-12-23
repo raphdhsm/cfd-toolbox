@@ -1,0 +1,44 @@
+\section{Vérification}\label{sec-verification}
+
+\paragraph{Maillage.} Trois maillages sont comparés, de pas 10, 7,5 et 5~cm (\nb{mailles-100}, \nb{mailles-ref} et \nb{mailles-50}~mailles).
+L'incertitude de discrétisation suit la procédure GCI de \citet{celik2008} (tableau~\ref{tab-maillage}). \nb{phrase-maillage}
+
+\begin{table}[t]
+\caption{Étude de maillage. Écart quadratique et vitesse moyenne sur les 17~points ; échauffement maximal à $r = 1{,}2$. GCI : incertitude du maillage de 7,5~cm.}\label{tab-maillage}
+\small\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & 10~cm & 7,5~cm & 5~cm & GCI \\
+\midrule
+\nb{table-maillage}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Réglages et conditions aux limites.} Le tableau~\ref{tab-sensibilite} change un réglage à la fois, sur le maillage de 10~cm.
+\nb{phrase-sensibilite}
+
+\begin{table}[t]
+\caption{Effet d'un réglage à la fois (maillage de 10~cm, conditions mesurées) : écart quadratique sur les 17~vitesses, et plus grand
+écart sur les 15~températures. Intensité de turbulence des climatiseurs et des baies : 2 et 5\,\% (basse), 20 et 30\,\% (haute).}\label{tab-sensibilite}
+\small\centering
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Changement & Vitesse (m/s) & Temp. (K) \\
+\midrule
+\nb{table-sensibilite}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Bilans.} Dans tous les régimes établis, les climatiseurs reprennent la chaleur des baies à \nb{bilan-max}\,\% près. Entre les deux
+moitiés de la période de moyenne, la température aspirée par une baie change de \nb{derive-max}~K au plus.
+
+\paragraph{Un piège en transitoire.} Pendant les pannes, la chaleur des serveurs et celle de l'air se retrouvent à
+\nb{fermeture-srv}\,\% et \nb{fermeture-air}\,\% près. Ce contrôle a fait refaire les premiers calculs, où 4 à 12\,\% de la chaleur de l'air
+disparaissait. La cause est un réglage d'apparence neutre : un facteur de relaxation de 1. Dans OpenFOAM, il renforce la diagonale des
+mailles où le nombre de Courant dépasse~1, ce qui leur ajoute une inertie fictive. L'effet s'annule en régime établi, pas pendant une
+panne. Celles-ci sont donc calculées sans aucune relaxation. Diviser alors le pas de temps par deux change le délai
+jusqu'à 32~°C de moins de \nb{d32-dt}~s ; passer aux mailles de 10~cm, de moins de \nb{d32-h100}~s.

@@ -1,0 +1,10 @@
+{
+ "h": 0.075,
+ "config": "ouvert",
+ "f_clim": 0.7804,
+ "T_soufflage": 20.0,
+ "init": "C_ouvert_179",
+ "t_init": 82.5,
+ "t_moy": 48.0,
+ "ncell": 188360
+}

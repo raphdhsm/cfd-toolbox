@@ -1,0 +1,12 @@
+{
+ "h": 0.075,
+ "config": "porte",
+ "arret": [
+  1
+ ],
+ "T_soufflage": 20.0,
+ "init": "C_porte_179",
+ "t_init": 85.5,
+ "t_moy": 49.5,
+ "ncell": 188360
+}

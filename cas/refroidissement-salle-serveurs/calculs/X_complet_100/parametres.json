@@ -1,0 +1,11 @@
+{
+ "h": 0.075,
+ "config": "complet",
+ "modele": "kOmegaSST",
+ "f_clim": 0.5574,
+ "T_soufflage": 20.0,
+ "init": "C_complet_100_long",
+ "t_init": 99.0,
+ "t_moy": 115.5,
+ "ncell": 188360
+}

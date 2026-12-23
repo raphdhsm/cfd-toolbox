@@ -1,0 +1,14 @@
+{
+ "h": 0.075,
+ "config": "porte",
+ "f_clim": 1.0,
+ "T_soufflage": 20.0,
+ "init": "C_porte_179",
+ "panne": "eau",
+ "relaxation": 0,
+ "capacite": 400000,
+ "t_init": 0,
+ "t_moy": 120,
+ "t_ecrit": 3,
+ "ncell": 188360
+}

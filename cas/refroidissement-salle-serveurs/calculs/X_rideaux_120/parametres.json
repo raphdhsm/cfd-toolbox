@@ -1,0 +1,11 @@
+{
+ "h": 0.075,
+ "config": "rideaux",
+ "modele": "kOmegaSST",
+ "f_clim": 0.6689,
+ "T_soufflage": 20.0,
+ "init": "C_rideaux_120",
+ "t_init": 82.5,
+ "t_moy": 97.5,
+ "ncell": 188360
+}

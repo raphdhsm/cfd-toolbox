@@ -1,0 +1,31 @@
+\section{Un climatiseur à l'arrêt}\label{sec-panne}
+
+Sur le papier, la salle peut perdre n'importe lequel de ses quatre climatiseurs : les trois autres soufflent encore
+\nb{r-arret}~fois ce que les baies aspirent. Sept calculs le vérifient. L'appareil arrêté ne souffle ni n'aspire plus.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/arret_plan.pdf}
+\caption{Un climatiseur arrêté (gris foncé), sans compensation : température et vitesse à 1,60~m du sol, à la hauteur des serveurs
+les plus hauts. Soufflage à 20~°C.}\label{fig-arret-plan}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/arret.pdf}
+\caption{Échauffement maximal de chaque façade (K) selon le climatiseur arrêté. Lignes « compensé » : les trois autres accélèrent
+pour garder $r = 1{,}2$.}\label{fig-arret}
+\end{figure}
+
+\paragraph{La place compte plus que le débit.} Avec la porte seule, perdre C1 ou C3, du côté de l'entrée, coûte \nb{arret-C1} à
+\nb{arret-C3}~K à une baie (figure~\ref{fig-arret}) : l'air des trois autres arrive par la partie libre de la salle. Perdre C2 ou C4, au
+fond, est grave. La poche entre l'appareil arrêté, les baies et le mur ne reçoit plus d'air froid que par un passage de 1,2~m, où les
+baies voisines se servent d'abord. L'air chaud descend du plafond et la remplit (figure~\ref{fig-arret-plan}b). R7 aspire alors un air
+à \nb{Tmax-C2}~°C, au-dessus des 32~°C tolérés ; R4, avec C4 arrêté, un air à \nb{Tmax-C4}~°C.
+
+\paragraph{Accélérer les autres ne suffit pas.} Au réglage économe ($r = 1{,}2$), si les trois climatiseurs restants compensent tout le
+débit perdu, R7 prend encore \nb{arret-comp-porte}~K.
+
+\paragraph{Le confinement complet règle le problème.} L'air chaud ne peut plus descendre, et l'air froid n'a pas d'autre issue que les
+baies : il fait le tour. L'échauffement ne dépasse pas \nb{arret-complet}~K au débit actuel, ni \nb{arret-comp-complet}~K à
+$r = 1{,}2$ compensé. C'est l'apport le plus net du confinement : il rend la salle indifférente à la place des climatiseurs.

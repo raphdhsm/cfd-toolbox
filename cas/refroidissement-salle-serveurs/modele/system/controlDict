@@ -1,0 +1,20 @@
+FoamFile { format ascii; class dictionary; object controlDict; }
+solver          fluid;
+libs            ("libsalleServeurs.so");
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         @TFIN@;
+deltaT          @DT@;
+adjustTimeStep  no;
+writeControl    @ECRITURE@;
+writeInterval   @TECRIT@;
+purgeWrite      @PURGE@;
+writeFormat     binary;
+writePrecision  8;
+timePrecision   8;
+runTimeModifiable yes;
+functions
+{
+    #include "fonctions"
+}

@@ -1,0 +1,8 @@
+{
+ "h": 0.1,
+ "modele": "kEpsilon",
+ "dt": 0.2,
+ "t_init": 90,
+ "t_moy": 120,
+ "ncell": 86546
+}

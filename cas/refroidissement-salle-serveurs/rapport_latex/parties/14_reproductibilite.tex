@@ -1,0 +1,38 @@
+\section*{Reproductibilité}
+Tous les résultats se reproduisent avec OpenFOAM~13 et Python~3 (NumPy, SciPy, Matplotlib), sous WSL2, sur un ordinateur
+portable à 8~cœurs. Les \nb{n-calculs}~calculs ont pris environ \nb{heures-cpu}~heures de processeur. Chaque calcul se décrit par un
+seul fichier, \code{parametres.json}. Les nombres du texte et des tableaux sont écrits par un script à partir des résultats, sans
+recopie. Les scripts sont décrits dans le tableau~\ref{tab-fichiers} ; la campagne se lance et se dépouille ainsi :\par
+{\footnotesize
+\begin{verbatim}
+python3 outils/plan.py
+python3 outils/ordonnanceur.py calculs/plan.json
+python3 outils/synthese.py
+python3 outils/figures.py
+python3 outils/nombres.py
+\end{verbatim}
+}
+Le dossier complet, code et données, est publié sur
+\href{https://github.com/raphdhsm/cfd-toolbox/tree/main/cas/refroidissement-salle-serveurs}{\nolinkurl{github.com/raphdhsm/cfd-toolbox}}.
+
+\begin{table}[t]
+\caption{Scripts et données.}\label{tab-fichiers}
+\small\centering
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
+\toprule
+Fichier & Rôle \\
+\midrule
+\code{salle.py}, \code{maillage.py} & géométrie, conditions mesurées, maillage au format OpenFOAM \\
+\code{cas.py} & création et lancement d'un calcul \\
+\code{plan.py}, \code{ordonnanceur.py} & liste et file des calculs \\
+\code{modele/bibliotheque/} & conditions aux limites en C++ : aspiration, baie avec inertie ; bilans \\
+\code{analyse.py}, \code{synthese.py} & indicateurs, synthèse \\
+\code{validation.py}, \code{gci.py} & comparaison aux mesures, incertitudes \\
+\code{panne.py} & modèle à deux zones de la perte du froid \\
+\code{energie.py} & consommation annuelle \\
+\code{figures.py}, \code{nombres.py} & figures et nombres du rapport \\
+\code{donnees/} & mesures et climats, avec leur source \\
+\code{resultats/} & indicateurs calculés (CSV, JSON) \\
+\bottomrule
+\end{tabularx}
+\end{table}

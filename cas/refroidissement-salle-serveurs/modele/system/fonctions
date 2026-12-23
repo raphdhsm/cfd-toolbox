@@ -1,0 +1,50 @@
+// Part d'air venant directement des climatiseurs : 1 au soufflage, 0 à la sortie des baies
+scalaire
+{
+    type            scalarTransport;
+    libs            ("libsolverFunctionObjects.so");
+    field           c;
+    schemesField    c;
+    diffusivity     viscosity;
+    alphal          1.408;      // 1/Pr
+    alphat          @INVPRT@;   // 1/Prt : même diffusion que la chaleur
+    nCorr           0;
+    executeControl  timeStep;
+    writeControl    none;
+}
+bilan
+{
+    type            bilanSalle;
+    libs            ("libsalleServeurs.so");
+    patches         (@PATCHS@);
+    scalaire        c;
+    executeControl  timeStep;
+    writeControl    timeStep;
+    writeInterval   1;
+}
+moyennes
+{
+    type            fieldAverage;
+    libs            ("libfieldFunctionObjects.so");
+    startTime       @TINIT@;
+    executeControl  timeStep;
+    writeControl    writeTime;
+    restartOnRestart no;
+    restartOnOutput no;
+    mean            yes;
+    prime2Mean      yes;
+    base            time;
+    fields          (U T c k);
+}
+sondes
+{
+    type            probes;
+    libs            ("libsampling.so");
+    fields          (U T k);
+    executeControl  timeStep;
+    writeControl    timeStep;
+    writeInterval   @NSONDE@;
+    probeLocations
+    (
+@SONDES@    );
+}

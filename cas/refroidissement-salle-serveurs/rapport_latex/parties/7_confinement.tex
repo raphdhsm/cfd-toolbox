@@ -1,0 +1,89 @@
+\section{Confinement et débit d'air}\label{sec-confinement}
+
+Quatre confinements sont comparés (figure~\ref{fig-configurations}), chacun à cinq débits, du débit actuel ($r = \nb{rapport-ref}$) à
+$r = 0{,}8$. Le soufflage est à 20~°C et rien d'autre ne change.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/configurations.pdf}
+\caption{Les quatre confinements, en coupe. La porte ferme le bout du couloir chaud ; les rideaux s'arrêtent à 50~cm du plafond ; le
+confinement complet va jusqu'au plafond et l'air chaud revient aux climatiseurs par une gaine.}\label{fig-configurations}
+\end{figure}
+
+\subsection{Un seuil, pas une pente}
+
+\begin{table}[t]
+\caption{Échauffement maximal $\Delta T_{\max}$ (K) : maille la plus chaude de toutes les façades, moins la température de soufflage.
+Dernière colonne : confinement parfait, équation~\ref{eq-parfait}.}\label{tab-dtmax}
+\small\centering
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$r$ & sans & porte & porte et & complet & parfait \\
+ & & seule & rideaux & & \\
+\midrule
+\nb{table-dtmax}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/indicateurs.pdf}
+\caption{Effet du débit d'air dans les quatre configurations : (a) échauffement maximal, (b) part de l'air soufflé qu'aucune baie
+n'aspire, (c) température de soufflage la plus haute qui garde toutes les façades sous 27~°C.}\label{fig-indicateurs}
+\end{figure*}
+
+Au débit actuel, confiner ne sert à rien : l'échauffement maximal reste sous \nb{dTmax-179}~K, même sans porte (tableau~\ref{tab-dtmax},
+figure~\ref{fig-indicateurs}). L'air froid en excès remplit la salle jusqu'au-dessus des baies et tient l'air chaud au plafond.
+
+Le confinement compte quand cet excès disparaît. À $r = 1{,}2$, les serveurs du haut aspirent déjà un air \nb{dT-porte-120}~K trop
+chaud avec la porte seule, \nb{dT-ouvert-120}~K sans elle. À $r = 1$, la salle reçoit juste l'air dont elle a besoin ; elle ne s'en
+contente que si l'air chaud ne peut pas revenir : \nb{dT-complet-100}~K en confinement complet, contre \nb{dT-porte-100} à
+\nb{dT-ouvert-100}~K dans les trois autres cas.
+
+En dessous, même un confinement parfait ne suffit plus. Les baies aspirent plus que les climatiseurs ne soufflent, et complètent avec
+l'air qu'elles ont rejeté :
+\begin{equation}
+\Delta T = \Bigl(\frac{1}{r} - 1\Bigr)\frac{P}{\dot m\,c_p}\quad (r < 1).\label{eq-parfait}
+\end{equation}
+Cette relation donne la moyenne : \nb{parfait-80}~K à $r = 0{,}8$, et le calcul en trouve \nb{dTm-complet-80}. Mais l'air chaud ne se partage
+pas : il entre par le haut de quelques baies, où l'échauffement atteint \nb{dT-min-80} à \nb{dT-max-80}~K selon la configuration. Descendre sous
+$r = 1$ est donc exclu, quel que soit le confinement.
+
+\subsection{Des rideaux trop courts}
+
+On attendait des rideaux partiels un résultat intermédiaire. Ils font moins bien que la porte seule, à tous les débits réduits :
+\nb{dT-rideaux-120}~K contre \nb{dT-porte-120}~K à $r = 1{,}2$. La figure~\ref{fig-confinements} montre pourquoi. L'air chaud, mieux
+guidé, sort du couloir plus vite et file sous le plafond jusqu'aux murs. Entre deux climatiseurs, aucune reprise ne l'arrête : il
+plonge le long du mur jusqu'à \nb{z-plonge-rideaux}~m du sol, contre \nb{z-plonge-porte}~m avec la porte seule, puis revient vers le
+haut des baies d'en face. \nb{phrase-sst-rideaux}
+
+Un confinement partiel peut donc nuire. \citet{wibron2019} l'avaient déjà vu, par le calcul, dans une salle voisine sans faux plancher :
+fermer les bouts du couloir réduisait les points chauds sans les supprimer en haut des baies, et en couvrir seulement le dessus les
+aggravait.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/confinements.pdf}
+\caption{Température à $r = 1$ dans les quatre configurations. En haut, coupe entre deux climatiseurs ; en bas, plan à 1,60~m, à la
+hauteur des serveurs les plus hauts. Le gris clair de l'échelle marque 27~°C.}\label{fig-confinements}
+\end{figure*}
+
+\subsection{Où sont les points chauds}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/baies.pdf}
+\caption{Échauffement maximal de chaque façade à $r = 1$ (K).}\label{fig-baies}
+\end{figure}
+
+Les points chauds sont toujours dans les rangées du haut, au-dessus de 1,3~m. R6, dont les serveurs sont en bas, reste presque froide
+(figure~\ref{fig-baies}).
+
+La moyenne les cache. Avec la porte seule et $r = 1$, l'air aspiré n'est en moyenne que \nb{dTm-porte-100}~K trop chaud, mais le serveur
+le plus mal placé reçoit \nb{dT-porte-100}~K de plus que le soufflage. Un capteur à mi-hauteur, comme dans la salle réelle, ne verrait
+que \nb{capt-porte-100}~K. Pour régler un débit, il faut donc un capteur en haut des baies.
+
+\subsection{Contrôles}
+
+\nb{phrase-maillage-confinement} \nb{phrase-sst-complet}

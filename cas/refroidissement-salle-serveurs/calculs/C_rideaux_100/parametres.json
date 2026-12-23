@@ -1,0 +1,10 @@
+{
+ "h": 0.075,
+ "config": "rideaux",
+ "f_clim": 0.5574,
+ "T_soufflage": 20.0,
+ "init": "C_rideaux_120",
+ "t_init": 115.5,
+ "t_moy": 66.0,
+ "ncell": 188360
+}

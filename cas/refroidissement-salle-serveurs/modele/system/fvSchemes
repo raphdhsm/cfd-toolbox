@@ -1,0 +1,21 @@
+FoamFile { format ascii; class dictionary; object fvSchemes; }
+ddtSchemes      { default @DDT@; }
+gradSchemes     { default Gauss linear; }
+divSchemes
+{
+    default             none;
+    div(phi,U)          @BORNE@Gauss linearUpwind grad(U);
+    div(phi,h)          @BORNE@Gauss limitedLinear 1;
+    div(phi,c)          @BORNE@Gauss limitedLinear 1;
+    div(phi,K)          @BORNE@Gauss linear;
+    div(phi,k)          @BORNE@Gauss limitedLinear 1;
+    div(phi,epsilon)    @BORNE@Gauss limitedLinear 1;
+    div(phi,omega)      @BORNE@Gauss limitedLinear 1;
+    div(phi,R)          @BORNE@Gauss limitedLinear 1;
+    div(R)              Gauss linear;
+    div(((rho*nuEff)*dev2(T(grad(U))))) Gauss linear;
+}
+laplacianSchemes        { default Gauss linear orthogonal; }
+interpolationSchemes    { default linear; }
+snGradSchemes           { default orthogonal; }
+wallDist                { method meshWave; }

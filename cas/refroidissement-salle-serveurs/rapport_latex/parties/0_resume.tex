@@ -1,0 +1,10 @@
+\textbf{Résumé :} Le froid prend de 7 à 30\,\% de l'électricité d'un centre de données. Cette étude cherche, par un calcul d'écoulement
+(CFD, OpenFOAM), comment régler et confiner une salle de serveurs réelle de \nb{charge-ent}~kW, et ce qui s'y passe en cas de panne. Le
+calcul est validé sur 17~vitesses et 15~températures mesurées : \nb{eqm}~m/s d'écart quadratique (\nb{eqm-cfx-min} à
+\nb{eqm-cfx-max}~m/s dans les calculs publiés) et \nb{T-av-moy}~K d'écart moyen devant les baies. La salle souffle \nb{rapport-ref}~fois l'air utile. Avec la porte qui ferme déjà le couloir
+chaud, le débit peut baisser d'un tiers et le soufflage passer de 20 à 25~°C : sous le climat de Paris, l'énergie du froid baisse de
+\nb{gain-porte}\,\%. Un confinement complet porte le gain à \nb{gain-complet}\,\% et rend la salle insensible à l'arrêt d'un climatiseur ; un confinement partiel
+fait moins bien que la porte seule. La contrepartie est le temps : sans eau glacée, l'air aspiré dépasse par endroits 32~°C en
+\nb{d32-porte-120}~s au débit réduit, contre \nb{d32-porte-179}~s aujourd'hui. Un ballon de \nb{eau-5-min} à \nb{eau-5-max}~L d'eau glacée couvre les cinq minutes que
+met un groupe froid rapide à redémarrer.\par
+\textit{Mots-clés :} centre de données, salle de serveurs, refroidissement, confinement, couloir chaud, OpenFOAM, validation.\par

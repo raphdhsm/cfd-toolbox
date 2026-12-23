@@ -1,0 +1,63 @@
+\section{Énergie}\label{sec-energie}
+
+\subsection{Modèle}
+
+Pour chaque configuration et chaque débit, le calcul donne la température de soufflage la plus haute qui garde toutes les façades sous
+27~°C. Un modèle volontairement simple la traduit en énergie, heure par heure, sur quinze ans de température extérieure à Paris,
+Marseille et Luleå \citep{meteofrance,smhi} :
+\begin{itemize}
+\item \textit{ventilateurs} : puissance proportionnelle au cube du débit ; on suppose 1~kW par m\textsuperscript{3}/s au réglage actuel,
+soit \nb{P-vent}~kW ;
+\item \textit{groupe froid} : l'eau est 6~K plus froide que l'air soufflé et l'évaporation 2~K plus bas ; la condensation se fait 15~K
+au-dessus de l'air extérieur, à 30~°C au moins. Le rendement est une fraction $\eta$ de celui de Carnot entre ces deux températures ;
+$\eta = \nb{eta}$, calé sur la machine de \citet{rahmani2018}, redonne ses rendements publiés à \nb{eta-err}\,\% près, de 0 à 41~°C ;
+\item \textit{froid gratuit} : l'air extérieur suffit s'il est 5~K plus froid que l'eau ; il fait une partie du travail jusqu'à 1~K
+au-dessus d'elle ;
+\item \textit{pompes et auxiliaires} : 3\,\% de la chaleur évacuée.
+\end{itemize}
+La chaleur à évacuer est celle des baies (\nb{charge}~kW), augmentée de celle des ventilateurs.
+
+\subsection{Résultats}
+
+\begin{table*}[t]
+\caption{Réglage le plus économe à Paris de chaque configuration, et énergie annuelle du froid dans trois climats.}\label{tab-energie}
+\small\centering
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & Débit & Soufflage & \multicolumn{3}{c}{Énergie du froid (MWh/an)} & Écart, & Froid gratuit \\
+Configuration & $r$ & (°C) & Paris & Marseille & Luleå & Paris & à Paris (h/an) \\
+\midrule
+\nb{table-energie}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Au réglage actuel, le froid demande \nb{E-act}~MWh par an à Paris, soit \nb{part-it}\,\% de l'énergie des serveurs
+(tableau~\ref{tab-energie}). Les deux leviers s'ajoutent presque : baisser le débit à $r = 1{,}2$ sans toucher au soufflage économise
+\nb{gain-debit}\,\%, souffler à 26,9~°C sans toucher au débit \nb{gain-temp}\,\%.
+
+\paragraph{La moitié, sans rien construire.} Avec la porte existante, le meilleur réglage économise \nb{gain-porte}\,\%. Même sans porte,
+on atteint \nb{gain-ouvert}\,\%. L'essentiel du gain vient du réglage, pas du confinement.
+
+\paragraph{Le confinement complet va plus loin.} Il permet de souffler juste l'air nécessaire, à \nb{Tadm-complet-100}~°C :
+\nb{gain-complet}\,\% d'économie. À $r = 1{,}2$ et 27~°C, avec plus de marge sur le débit, il en garde \nb{gain-complet-120}\,\%.
+
+\paragraph{Une marge qui coûte peu.} Ces réglages visent 27~°C sans marge, alors que l'échauffement maximal n'est connu qu'à \nb{gci-porte}~K
+près avec la porte (tableau~\ref{tab-maillage}). Souffler 1~K plus froid couvre cette incertitude, et l'économie reste de \nb{gain-marge-porte}\,\%
+avec la porte et de \nb{gain-marge-complet}\,\% en confinement complet.
+
+\paragraph{Trop baisser le débit coûte.} Sous $r = 1{,}2$ avec la porte seule, les points chauds obligent à souffler plus froid, et la
+consommation remonte (figure~\ref{fig-energie}a). Les rideaux partiels ne font pas mieux que l'absence de confinement.
+
+\paragraph{Solidité.} Dix hypothèses du modèle ont été changées une à une, dans les trois climats : puissance des ventilateurs
+($\pm 50\,\%$), écarts de température des échangeurs, rendement du groupe froid ($\pm 20\,\%$), absence de froid gratuit, auxiliaires
+doublés. Le gain va de \nb{sens-porte-min} à \nb{sens-porte-max}\,\% avec la porte seule, de \nb{sens-complet-min} à
+\nb{sens-complet-max}\,\% en confinement complet. Dans les \nb{n-combi}~combinaisons, le confinement complet reste premier et la porte
+seule deuxième.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/energie.pdf}
+\caption{Énergie annuelle du froid. (a) À Paris, selon le débit, chaque point soufflant à sa température maximale admissible.
+(b) Le réglage le plus économe à Paris (tableau~\ref{tab-energie}), appliqué aux trois climats.}\label{fig-energie}
+\end{figure*}

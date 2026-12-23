@@ -1,0 +1,304 @@
+% Écrit par outils/nombres.py : ne pas modifier à la main.
+\defnb{C-air}{0,1}
+\defnb{C-srv}{3,3}
+\defnb{E-act}{87}
+\defnb{E-complet}{31}
+\defnb{E-ouvert}{44}
+\defnb{E-porte}{40}
+\defnb{E-rideaux}{45}
+\defnb{L1-dec10}{0,05}
+\defnb{L12-max}{0,35}
+\defnb{L12-min}{0,17}
+\defnb{L2-dec15}{0,05}
+\defnb{L5-calc}{0,47}
+\defnb{L5-cfx}{0,22 à 0,29}
+\defnb{L5-jet}{0,06 à 0,08}
+\defnb{L5-mes}{0,15}
+\defnb{P-vent}{4,4}
+\defnb{T-ar-cfx}{0,9}
+\defnb{T-ar-max}{1,9}
+\defnb{T-ar-moy}{$-$0,1}
+\defnb{T-av-max}{0,4}
+\defnb{T-av-moy}{0,3}
+\defnb{T-rejet}{35}
+\defnb{T-reprise-ref}{28}
+\defnb{T60-179}{38}
+\defnb{T60-sans}{52}
+\defnb{Tadm-complet-100}{26,3}
+\defnb{Tadm-complet-120}{27,0}
+\defnb{Tadm-complet-140}{27,0}
+\defnb{Tadm-complet-179}{27,0}
+\defnb{Tadm-complet-80}{9,9}
+\defnb{Tadm-ouvert-100}{16,9}
+\defnb{Tadm-ouvert-120}{22,6}
+\defnb{Tadm-ouvert-140}{26,1}
+\defnb{Tadm-ouvert-179}{27,0}
+\defnb{Tadm-ouvert-80}{12,7}
+\defnb{Tadm-porte-100}{18,5}
+\defnb{Tadm-porte-120}{24,9}
+\defnb{Tadm-porte-140}{26,6}
+\defnb{Tadm-porte-179}{26,9}
+\defnb{Tadm-porte-80}{11,0}
+\defnb{Tadm-rideaux-100}{17,0}
+\defnb{Tadm-rideaux-120}{23,0}
+\defnb{Tadm-rideaux-140}{25,7}
+\defnb{Tadm-rideaux-179}{26,9}
+\defnb{Tadm-rideaux-80}{10,8}
+\defnb{Tmax-C2}{34}
+\defnb{Tmax-C4}{30}
+\defnb{V-complet}{80}
+\defnb{V-porte}{35}
+\defnb{arret-C1}{2,0}
+\defnb{arret-C2}{13,9}
+\defnb{arret-C3}{2,2}
+\defnb{arret-C4}{10,4}
+\defnb{arret-comp-complet}{0,1}
+\defnb{arret-comp-porte}{15}
+\defnb{arret-complet}{0,1}
+\defnb{baisse-debit}{5}
+\defnb{biais}{$-$0,03}
+\defnb{bilan-max}{0,8}
+\defnb{c-min-ref}{0,998}
+\defnb{capacite}{400}
+\defnb{capt-porte-100}{1,8}
+\defnb{charge}{43,4}
+\defnb{charge-ent}{43}
+\defnb{d27-complet-120}{3}
+\defnb{d27-porte-120}{3}
+\defnb{d27-porte-179}{3}
+\defnb{d32-complet-120}{5}
+\defnb{d32-dt}{0,1}
+\defnb{d32-h100}{0,2}
+\defnb{d32-porte-120}{4}
+\defnb{d32-porte-179}{12}
+\defnb{dT-25C}{2,2}
+\defnb{dT-baies}{14,7}
+\defnb{dT-complet-100}{0,7}
+\defnb{dT-complet-120}{0,0}
+\defnb{dT-complet-140}{0,0}
+\defnb{dT-complet-179}{0,0}
+\defnb{dT-complet-80}{17,1}
+\defnb{dT-max-80}{17}
+\defnb{dT-min-80}{14}
+\defnb{dT-ouvert-100}{10,1}
+\defnb{dT-ouvert-120}{4,4}
+\defnb{dT-ouvert-140}{0,9}
+\defnb{dT-ouvert-179}{0,0}
+\defnb{dT-ouvert-80}{14,3}
+\defnb{dT-porte-100}{8,5}
+\defnb{dT-porte-120}{2,1}
+\defnb{dT-porte-120-fin}{2,4}
+\defnb{dT-porte-120-gros}{2,0}
+\defnb{dT-porte-140}{0,4}
+\defnb{dT-porte-179}{0,1}
+\defnb{dT-porte-80}{16,0}
+\defnb{dT-rideaux-100}{10,0}
+\defnb{dT-rideaux-120}{4,0}
+\defnb{dT-rideaux-120-fin}{4,2}
+\defnb{dT-rideaux-120-gros}{4,2}
+\defnb{dT-rideaux-140}{1,3}
+\defnb{dT-rideaux-179}{0,1}
+\defnb{dT-rideaux-80}{16,2}
+\defnb{dTm-complet-100}{0,1}
+\defnb{dTm-complet-120}{0,0}
+\defnb{dTm-complet-140}{0,0}
+\defnb{dTm-complet-179}{0,0}
+\defnb{dTm-complet-80}{3,8}
+\defnb{dTm-ouvert-100}{1,7}
+\defnb{dTm-ouvert-120}{0,3}
+\defnb{dTm-ouvert-140}{0,0}
+\defnb{dTm-ouvert-179}{0,0}
+\defnb{dTm-ouvert-80}{4,4}
+\defnb{dTm-porte-100}{1,2}
+\defnb{dTm-porte-120}{0,1}
+\defnb{dTm-porte-140}{0,0}
+\defnb{dTm-porte-179}{0,0}
+\defnb{dTm-porte-80}{4,0}
+\defnb{dTm-rideaux-100}{1,6}
+\defnb{dTm-rideaux-120}{0,3}
+\defnb{dTm-rideaux-140}{0,0}
+\defnb{dTm-rideaux-179}{0,0}
+\defnb{dTm-rideaux-80}{4,5}
+\defnb{dTmax-179}{0,2}
+\defnb{dTmax-ref}{0,1}
+\defnb{debit-clim}{15\,800}
+\defnb{debit-verif}{1}
+\defnb{der-complet-100}{1}
+\defnb{der-complet-120}{17}
+\defnb{der-complet-140}{29}
+\defnb{der-complet-179}{44}
+\defnb{der-complet-80}{1}
+\defnb{der-ouvert-100}{10}
+\defnb{der-ouvert-120}{19}
+\defnb{der-ouvert-140}{29}
+\defnb{der-ouvert-179}{44}
+\defnb{der-ouvert-80}{4}
+\defnb{der-porte-100}{7}
+\defnb{der-porte-120}{17}
+\defnb{der-porte-140}{29}
+\defnb{der-porte-179}{44}
+\defnb{der-porte-80}{2}
+\defnb{der-rideaux-100}{10}
+\defnb{der-rideaux-120}{18}
+\defnb{der-rideaux-140}{29}
+\defnb{der-rideaux-179}{44}
+\defnb{der-rideaux-80}{4}
+\defnb{derive-max}{0,07}
+\defnb{dm32-batterie}{172}
+\defnb{dm32-complet-120}{33}
+\defnb{dm32-porte-120}{23}
+\defnb{dm32-porte-179}{26}
+\defnb{eau-5-max}{330}
+\defnb{eau-5-min}{210}
+\defnb{eau-kW-max}{8}
+\defnb{eau-kW-min}{5}
+\defnb{ecart-modele}{0,8}
+\defnb{eqm}{0,15}
+\defnb{eqm-100}{0,152}
+\defnb{eqm-50}{0,159}
+\defnb{eqm-75}{0,154}
+\defnb{eqm-cfx-max}{0,14}
+\defnb{eqm-cfx-min}{0,13}
+\defnb{eqm-couloir}{0,17}
+\defnb{eqm-hors}{0,13}
+\defnb{eqm-max}{0,156}
+\defnb{eqm-min}{0,148}
+\defnb{eta}{0,48}
+\defnb{eta-err}{13}
+\defnb{fermeture-air}{0,4}
+\defnb{fermeture-srv}{1,5}
+\defnb{gain-complet}{64}
+\defnb{gain-complet-120}{60}
+\defnb{gain-debit}{35}
+\defnb{gain-marge-complet}{62}
+\defnb{gain-marge-porte}{51}
+\defnb{gain-ouvert}{50}
+\defnb{gain-porte}{54}
+\defnb{gain-rideaux}{48}
+\defnb{gain-temp}{27}
+\defnb{gci-porte}{0,9}
+\defnb{gci-rideaux}{0,8}
+\defnb{gci17-max}{0,14}
+\defnb{gci17-moy}{0,02}
+\defnb{grad-L1}{0,28}
+\defnb{heures-cpu}{37}
+\defnb{mailles-100}{86\,546}
+\defnb{mailles-50}{653\,316}
+\defnb{mailles-ref}{188\,360}
+\defnb{marche-120}{12}
+\defnb{marche-179}{8}
+\defnb{n-calculs}{65}
+\defnb{n-combi}{33}
+\defnb{n-dedans}{8}
+\defnb{n-modeles}{Six}
+\defnb{n-modeles-moins-un}{cinq}
+\defnb{parfait-80}{3,7}
+\defnb{part-it}{23}
+\defnb{part-perdue}{44}
+\defnb{part-utile}{56}
+\defnb{phrase-hors}{Les neuf autres révèlent une erreur du modèle : cinq sont dans le couloir chaud, deux devant le climatiseur C2, deux devant la porte, où l'air bouge peu. Le calcul est donc validé pour les températures et la forme de l'écoulement, moins pour la vitesse en un point.}
+\defnb{phrase-maillage}{L'écart aux mesures ne change presque pas : 0,15 à 0,16~m/s. Point par point, l'incertitude des vitesses vaut 0,02~m/s en moyenne et 0,14~m/s au plus.}
+\defnb{phrase-maillage-confinement}{L'ordre des confinements ne dépend pas du maillage. À $r = 1{,}2$, sur les mailles de 10, 7,5 et 5~cm, l'échauffement maximal vaut 2,0, 2,1 et 2,4~K avec la porte seule, 4,2, 4,0 et 4,2~K avec les rideaux. Sur le maillage le plus fin, le soufflage admissible avec la porte passe de 24,9 à 24,6~°C.}
+\defnb{phrase-modeles}{Leur écart aux mesures va de 0,148 à 0,156~m/s : ils se valent. Dans le couloir chaud, tous font la même erreur, de 0,17 à 0,18~m/s, les trois calculs publiés compris. Elle ne vient donc sans doute pas du modèle de turbulence.}
+\defnb{phrase-sensibilite}{Les réglages numériques ne pèsent pas : pas de temps, itérations, relaxation et nombre de Prandtl turbulent changent les vitesses de 0,001~m/s au plus. Les conditions aux limites comptent davantage, de 0,02 à 0,04~m/s : les débits, connus à quelques pour cent, et la turbulence de l'air rejeté par les baies, qui n'est pas mesurée.}
+\defnb{phrase-sst-complet}{Avec le modèle \sst{}, l'échauffement maximal en confinement complet et à $r = 1$ est de 1,0~K, contre 0,7~K avec \ke{} : le débit juste reste suffisant.}
+\defnb{phrase-sst-rideaux}{Le modèle \sst{} confirme cet ordre : 4,5~K avec les rideaux, 1,9~K avec la porte.}
+\defnb{phrase-superposition}{Un calcul refait à 25~°C le vérifie, avec la porte seule et $r = 1{,}2$ : l'échauffement maximal y vaut 2,2~K, contre 2,1~K à 20~°C.}
+\defnb{r-arret}{1,35}
+\defnb{r-complet}{1,0}
+\defnb{r-ouvert}{1,4}
+\defnb{r-porte}{1,2}
+\defnb{r-rideaux}{1,4}
+\defnb{rapport-ref}{1,8}
+\defnb{rapport-ref2}{1,79}
+\defnb{retrait-eqm}{0,14}
+\defnb{retrait-gain}{0,01 à 0,08}
+\defnb{retrait-part}{19}
+\defnb{sens-complet-max}{72}
+\defnb{sens-complet-min}{48}
+\defnb{sens-lim}{0,04}
+\defnb{sens-num}{0,001}
+\defnb{sens-ouvert-max}{57}
+\defnb{sens-ouvert-min}{36}
+\defnb{sens-porte-max}{61}
+\defnb{sens-porte-min}{40}
+\defnb{sens-rideaux-max}{57}
+\defnb{sens-rideaux-min}{35}
+\defnb{st-aspiration}{0,0}
+\defnb{st-baies_110}{1,5}
+\defnb{st-clim_110}{0,0}
+\defnb{st-dt_moitie}{0,0}
+\defnb{st-froid}{0,9}
+\defnb{st-nouter2}{0,0}
+\defnb{st-prandtl}{0,0}
+\defnb{st-relaxation}{0,0}
+\defnb{st-turb_basse}{0,0}
+\defnb{st-turb_haute}{0,0}
+\defnb{st-uniforme}{0,0}
+\defnb{sv-aspiration}{0,015}
+\defnb{sv-baies_110}{0,041}
+\defnb{sv-clim_110}{0,031}
+\defnb{sv-dt_moitie}{0,001}
+\defnb{sv-froid}{0,020}
+\defnb{sv-nouter2}{0,000}
+\defnb{sv-prandtl}{0,001}
+\defnb{sv-relaxation}{0,000}
+\defnb{sv-turb_basse}{0,011}
+\defnb{sv-turb_haute}{0,037}
+\defnb{sv-uniforme}{0,000}
+\defnb{t-init}{42 à 180}
+\defnb{table-conditions}{C1 & 0,61 & 1,323 &  & 19,7 \\
+C2 & 0,62 & 1,344 &  & 20,0 \\
+C3 & 0,59 & 1,280 &  & 19,8 \\
+C4 & 0,62 & 1,344 &  & 19,9 \\
+\addlinespace
+R1 & 0,40 & 0,329 & 5\,180 &  \\
+R2 & 0,46 & 0,381 & 5\,194 &  \\
+R3 & 0,47 & 0,390 & 5\,161 &  \\
+R4 & 0,45 & 0,373 & 5\,152 &  \\
+R5 & 0,26 & 0,025 & 0 &  \\
+R6 & 0,41 & 0,118 & 1\,762 &  \\
+R7 & 0,38 & 0,312 & 5\,194 &  \\
+R8 & 0,43 & 0,355 & 5\,266 &  \\
+R9 & 0,42 & 0,346 & 5\,326 &  \\
+R10 & 0,39 & 0,320 & 5\,198 &  \\
+\addlinespace
+Total C &  & 5,29 &  &  \\
+Total R &  & 2,95 & 43\,433 &  \\}
+\defnb{table-dtmax}{1,8 & 0,0 & 0,1 & 0,1 & 0,0 & 0,0 \\
+1,4 & 0,9 & 0,4 & 1,3 & 0,0 & 0,0 \\
+1,2 & 4,4 & 2,1 & 4,0 & 0,0 & 0,0 \\
+1,0 & 10,1 & 8,5 & 10,0 & 0,7 & 0,0 \\
+0,8 & 14,3 & 16,0 & 16,2 & 17,1 & 3,7 \\}
+\defnb{table-energie}{Réglage actuel & 1,8 & 20,0 & 87 & 100 & 66 &  & 2\,680 \\
+Sans confinement & 1,4 & 26,1 & 44 & 54 & 33 & $-$50\,\% & 5\,390 \\
+Porte seule & 1,2 & 24,9 & 40 & 51 & 28 & $-$54\,\% & 4\,880 \\
+Porte et rideaux & 1,4 & 25,7 & 45 & 56 & 34 & $-$48\,\% & 5\,220 \\
+Confinement complet & 1,0 & 26,3 & 31 & 41 & 21 & $-$64\,\% & 5\,470 \\}
+\defnb{table-maillage}{Écart aux mesures (m/s) & 0,152 & 0,154 & 0,159 & 0,032 \\
+Vitesse moyenne (m/s) & 0,474 & 0,470 & 0,475 & 0,017 \\
+$\Delta T_{\max}$, porte (K) & 2,0 & 2,1 & 2,4 & 0,9 \\
+$\Delta T_{\max}$, rideaux (K) & 4,2 & 4,0 & 4,2 & 0,8 \\}
+\defnb{table-perte}{Actuel, $r = 1{,}8$, 20~°C & 25 & 173 & 70 & 320 \\
+Porte seule, $r = 1{,}2$, 25~°C & 8 & 97 & 210 & 650 \\
+Complet, $r = 1{,}2$, 27~°C & 11 & 80 & 330 & 1\,000 \\
+Complet, $r = 1{,}0$, 26~°C & 12 & 94 & 260 & 820 \\}
+\defnb{table-sensibilite}{Pas de temps divisé par deux & 0,001 & 0,0 \\
+Deux itérations PIMPLE par pas & 0,000 & 0,0 \\
+Prandtl turbulent de 0,7 & 0,001 & 0,0 \\
+Turbulence des entrées, basse & 0,011 & 0,0 \\
+Turbulence des entrées, haute & 0,037 & 0,0 \\
+Rejet des baies uniforme & 0,000 & 0,0 \\
+Débit des baies, air à 20~°C & 0,020 & 0,9 \\
+Aspiration à vitesse imposée & 0,015 & 0,0 \\
+Sans relaxation & 0,000 & 0,0 \\
+Débit des baies, $+$10\,\% & 0,041 & 1,5 \\
+Débit des climatiseurs, $+$10\,\% & 0,031 & 0,0 \\}
+\defnb{tau-ref}{18}
+\defnb{turb-part}{23}
+\defnb{u-baies}{7}
+\defnb{u-clim}{6}
+\defnb{u-pos-max}{0,14}
+\defnb{v-couloir}{1,4}
+\defnb{z-plonge-porte}{1,6}
+\defnb{z-plonge-rideaux}{1,2}

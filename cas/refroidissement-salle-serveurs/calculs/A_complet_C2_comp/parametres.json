@@ -1,0 +1,13 @@
+{
+ "h": 0.075,
+ "config": "complet",
+ "arret": [
+  2
+ ],
+ "f_clim": 0.8919,
+ "T_soufflage": 20.0,
+ "init": "C_complet_120",
+ "t_init": 97.5,
+ "t_moy": 55.5,
+ "ncell": 188360
+}

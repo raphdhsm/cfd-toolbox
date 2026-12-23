@@ -1,0 +1,759 @@
+[
+ {
+  "nom": "T_kEpsilon_75",
+  "params": {
+   "h": 0.075,
+   "modele": "kEpsilon"
+  }
+ },
+ {
+  "nom": "T_kOmegaSST_75",
+  "params": {
+   "h": 0.075,
+   "modele": "kOmegaSST"
+  }
+ },
+ {
+  "nom": "T_RNGkEpsilon_75",
+  "params": {
+   "h": 0.075,
+   "modele": "RNGkEpsilon"
+  }
+ },
+ {
+  "nom": "V_retrait20_75",
+  "params": {
+   "h": 0.075,
+   "retrait": 0.2
+  }
+ },
+ {
+  "nom": "C_porte_179",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "f_clim": 1.0,
+   "T_soufflage": 20.0,
+   "t_init": 64.5,
+   "t_moy": 37.5
+  }
+ },
+ {
+  "nom": "C_ouvert_179",
+  "params": {
+   "h": 0.075,
+   "config": "ouvert",
+   "f_clim": 1.0,
+   "T_soufflage": 20.0,
+   "t_init": 64.5,
+   "t_moy": 37.5
+  }
+ },
+ {
+  "nom": "C_rideaux_179",
+  "params": {
+   "h": 0.075,
+   "config": "rideaux",
+   "f_clim": 1.0,
+   "T_soufflage": 20.0,
+   "t_init": 64.5,
+   "t_moy": 37.5
+  }
+ },
+ {
+  "nom": "C_complet_179",
+  "params": {
+   "h": 0.075,
+   "config": "complet",
+   "f_clim": 1.0,
+   "T_soufflage": 20.0,
+   "t_init": 64.5,
+   "t_moy": 37.5
+  }
+ },
+ {
+  "nom": "C_porte_140",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "f_clim": 0.7804,
+   "T_soufflage": 20.0,
+   "init": "C_porte_179",
+   "t_init": 82.5,
+   "t_moy": 48.0
+  }
+ },
+ {
+  "nom": "C_ouvert_140",
+  "params": {
+   "h": 0.075,
+   "config": "ouvert",
+   "f_clim": 0.7804,
+   "T_soufflage": 20.0,
+   "init": "C_ouvert_179",
+   "t_init": 82.5,
+   "t_moy": 48.0
+  }
+ },
+ {
+  "nom": "C_rideaux_140",
+  "params": {
+   "h": 0.075,
+   "config": "rideaux",
+   "f_clim": 0.7804,
+   "T_soufflage": 20.0,
+   "init": "C_rideaux_179",
+   "t_init": 82.5,
+   "t_moy": 48.0
+  }
+ },
+ {
+  "nom": "C_complet_140",
+  "params": {
+   "h": 0.075,
+   "config": "complet",
+   "f_clim": 0.7804,
+   "T_soufflage": 20.0,
+   "init": "C_complet_179",
+   "t_init": 82.5,
+   "t_moy": 48.0
+  }
+ },
+ {
+  "nom": "C_porte_120",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "f_clim": 0.6689,
+   "T_soufflage": 20.0,
+   "init": "C_porte_140",
+   "t_init": 97.5,
+   "t_moy": 55.5
+  }
+ },
+ {
+  "nom": "C_ouvert_120",
+  "params": {
+   "h": 0.075,
+   "config": "ouvert",
+   "f_clim": 0.6689,
+   "T_soufflage": 20.0,
+   "init": "C_ouvert_140",
+   "t_init": 97.5,
+   "t_moy": 55.5
+  }
+ },
+ {
+  "nom": "C_rideaux_120",
+  "params": {
+   "h": 0.075,
+   "config": "rideaux",
+   "f_clim": 0.6689,
+   "T_soufflage": 20.0,
+   "init": "C_rideaux_140",
+   "t_init": 97.5,
+   "t_moy": 55.5
+  }
+ },
+ {
+  "nom": "C_complet_120",
+  "params": {
+   "h": 0.075,
+   "config": "complet",
+   "f_clim": 0.6689,
+   "T_soufflage": 20.0,
+   "init": "C_complet_140",
+   "t_init": 97.5,
+   "t_moy": 55.5
+  }
+ },
+ {
+  "nom": "C_porte_100",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "f_clim": 0.5574,
+   "T_soufflage": 20.0,
+   "init": "C_porte_120",
+   "t_init": 115.5,
+   "t_moy": 66.0
+  }
+ },
+ {
+  "nom": "C_ouvert_100",
+  "params": {
+   "h": 0.075,
+   "config": "ouvert",
+   "f_clim": 0.5574,
+   "T_soufflage": 20.0,
+   "init": "C_ouvert_120",
+   "t_init": 115.5,
+   "t_moy": 66.0
+  }
+ },
+ {
+  "nom": "C_rideaux_100",
+  "params": {
+   "h": 0.075,
+   "config": "rideaux",
+   "f_clim": 0.5574,
+   "T_soufflage": 20.0,
+   "init": "C_rideaux_120",
+   "t_init": 115.5,
+   "t_moy": 66.0
+  }
+ },
+ {
+  "nom": "C_complet_100",
+  "params": {
+   "h": 0.075,
+   "config": "complet",
+   "f_clim": 0.5574,
+   "T_soufflage": 20.0,
+   "init": "C_complet_120",
+   "t_init": 115.5,
+   "t_moy": 66.0
+  }
+ },
+ {
+  "nom": "C_porte_80",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "f_clim": 0.4459,
+   "T_soufflage": 20.0,
+   "init": "C_porte_100",
+   "t_init": 145.5,
+   "t_moy": 82.5
+  }
+ },
+ {
+  "nom": "C_ouvert_80",
+  "params": {
+   "h": 0.075,
+   "config": "ouvert",
+   "f_clim": 0.4459,
+   "T_soufflage": 20.0,
+   "init": "C_ouvert_100",
+   "t_init": 145.5,
+   "t_moy": 82.5
+  }
+ },
+ {
+  "nom": "C_rideaux_80",
+  "params": {
+   "h": 0.075,
+   "config": "rideaux",
+   "f_clim": 0.4459,
+   "T_soufflage": 20.0,
+   "init": "C_rideaux_100",
+   "t_init": 145.5,
+   "t_moy": 82.5
+  }
+ },
+ {
+  "nom": "C_complet_80",
+  "params": {
+   "h": 0.075,
+   "config": "complet",
+   "f_clim": 0.4459,
+   "T_soufflage": 20.0,
+   "init": "C_complet_100",
+   "t_init": 145.5,
+   "t_moy": 82.5
+  }
+ },
+ {
+  "nom": "C_complet_100_long",
+  "params": {
+   "h": 0.075,
+   "config": "complet",
+   "f_clim": 0.5574,
+   "T_soufflage": 20.0,
+   "init": "C_complet_100",
+   "t_init": 150,
+   "t_moy": 60
+  }
+ },
+ {
+  "nom": "C_complet_80_long",
+  "params": {
+   "h": 0.075,
+   "config": "complet",
+   "f_clim": 0.4459,
+   "T_soufflage": 20.0,
+   "init": "C_complet_80",
+   "t_init": 180,
+   "t_moy": 60
+  }
+ },
+ {
+  "nom": "A_porte_C1",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "arret": [
+    1
+   ],
+   "T_soufflage": 20.0,
+   "init": "C_porte_179",
+   "t_init": 85.5,
+   "t_moy": 49.5
+  }
+ },
+ {
+  "nom": "A_porte_C2",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "arret": [
+    2
+   ],
+   "T_soufflage": 20.0,
+   "init": "C_porte_179",
+   "t_init": 85.5,
+   "t_moy": 49.5
+  }
+ },
+ {
+  "nom": "A_porte_C3",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "arret": [
+    3
+   ],
+   "T_soufflage": 20.0,
+   "init": "C_porte_179",
+   "t_init": 85.5,
+   "t_moy": 49.5
+  }
+ },
+ {
+  "nom": "A_porte_C4",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "arret": [
+    4
+   ],
+   "T_soufflage": 20.0,
+   "init": "C_porte_179",
+   "t_init": 85.5,
+   "t_moy": 49.5
+  }
+ },
+ {
+  "nom": "A_complet_C2",
+  "params": {
+   "h": 0.075,
+   "config": "complet",
+   "arret": [
+    2
+   ],
+   "T_soufflage": 20.0,
+   "init": "C_complet_179",
+   "t_init": 85.5,
+   "t_moy": 49.5
+  }
+ },
+ {
+  "nom": "A_porte_C2_comp",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "arret": [
+    2
+   ],
+   "f_clim": 0.8919,
+   "T_soufflage": 20.0,
+   "init": "C_porte_120",
+   "t_init": 97.5,
+   "t_moy": 55.5
+  }
+ },
+ {
+  "nom": "A_complet_C2_comp",
+  "params": {
+   "h": 0.075,
+   "config": "complet",
+   "arret": [
+    2
+   ],
+   "f_clim": 0.8919,
+   "T_soufflage": 20.0,
+   "init": "C_complet_120",
+   "t_init": 97.5,
+   "t_moy": 55.5
+  }
+ },
+ {
+  "nom": "P_porte_179",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "f_clim": 1.0,
+   "T_soufflage": 20.0,
+   "init": "C_porte_179",
+   "panne": "eau",
+   "relaxation": 0,
+   "capacite": 400000,
+   "t_init": 0,
+   "t_moy": 120,
+   "t_ecrit": 3
+  }
+ },
+ {
+  "nom": "P_complet_120",
+  "params": {
+   "h": 0.075,
+   "config": "complet",
+   "f_clim": 0.6689,
+   "T_soufflage": 20.0,
+   "init": "C_complet_120",
+   "panne": "eau",
+   "relaxation": 0,
+   "capacite": 400000,
+   "t_init": 0,
+   "t_moy": 120,
+   "t_ecrit": 3
+  }
+ },
+ {
+  "nom": "P_porte_120",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "f_clim": 0.6689,
+   "T_soufflage": 20.0,
+   "init": "C_porte_120",
+   "panne": "eau",
+   "relaxation": 0,
+   "capacite": 400000,
+   "t_init": 0,
+   "t_moy": 120,
+   "t_ecrit": 3
+  }
+ },
+ {
+  "nom": "P_porte_179_sans_inertie",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "T_soufflage": 20.0,
+   "init": "C_porte_179",
+   "panne": "eau",
+   "relaxation": 0,
+   "t_init": 0,
+   "t_moy": 60
+  }
+ },
+ {
+  "nom": "P_porte_179_batterie",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "T_soufflage": 20.0,
+   "init": "C_porte_179",
+   "panne": "eau",
+   "relaxation": 0,
+   "t_init": 0,
+   "capacite": 400000,
+   "capacite_clim": 80000,
+   "t_moy": 180
+  }
+ },
+ {
+  "nom": "P_porte_179_dt_moitie",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "T_soufflage": 20.0,
+   "init": "C_porte_179",
+   "panne": "eau",
+   "relaxation": 0,
+   "t_init": 0,
+   "capacite": 400000,
+   "dt": 0.075,
+   "t_moy": 45
+  }
+ },
+ {
+  "nom": "P_porte_179_h100",
+  "params": {
+   "h": 0.1,
+   "config": "porte",
+   "T_soufflage": 20.0,
+   "init": "C_porte_179",
+   "panne": "eau",
+   "relaxation": 0,
+   "t_init": 0,
+   "capacite": 400000,
+   "t_moy": 60
+  }
+ },
+ {
+  "nom": "X_porte_120",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "modele": "kOmegaSST",
+   "f_clim": 0.6689,
+   "T_soufflage": 20.0,
+   "init": "C_porte_120",
+   "t_init": 82.5,
+   "t_moy": 97.5
+  }
+ },
+ {
+  "nom": "X_rideaux_120",
+  "params": {
+   "h": 0.075,
+   "config": "rideaux",
+   "modele": "kOmegaSST",
+   "f_clim": 0.6689,
+   "T_soufflage": 20.0,
+   "init": "C_rideaux_120",
+   "t_init": 82.5,
+   "t_moy": 97.5
+  }
+ },
+ {
+  "nom": "X_complet_100",
+  "params": {
+   "h": 0.075,
+   "config": "complet",
+   "modele": "kOmegaSST",
+   "f_clim": 0.5574,
+   "T_soufflage": 20.0,
+   "init": "C_complet_100_long",
+   "t_init": 99.0,
+   "t_moy": 115.5
+  }
+ },
+ {
+  "nom": "C_porte_120_25C",
+  "params": {
+   "h": 0.075,
+   "config": "porte",
+   "f_clim": 0.6689,
+   "T_soufflage": 25.0,
+   "init": "C_porte_120",
+   "t_init": 97.5,
+   "t_moy": 55.5
+  }
+ },
+ {
+  "nom": "M_kEpsilon_100",
+  "params": {
+   "h": 0.1,
+   "modele": "kEpsilon",
+   "dt": 0.2,
+   "t_init": 90,
+   "t_moy": 120
+  }
+ },
+ {
+  "nom": "M_kEpsilon_50",
+  "params": {
+   "h": 0.05,
+   "init": "T_kEpsilon_75",
+   "t_init": 46.5,
+   "t_moy": 60
+  }
+ },
+ {
+  "nom": "M_porte_120_100",
+  "params": {
+   "h": 0.1,
+   "config": "porte",
+   "f_clim": 0.6689,
+   "T_soufflage": 20.0,
+   "init": "C_porte_120",
+   "t_init": 69.0,
+   "t_moy": 55.5
+  }
+ },
+ {
+  "nom": "M_porte_120_50",
+  "params": {
+   "h": 0.05,
+   "config": "porte",
+   "f_clim": 0.6689,
+   "T_soufflage": 20.0,
+   "init": "C_porte_120",
+   "t_init": 42.0,
+   "t_moy": 42.0
+  }
+ },
+ {
+  "nom": "M_rideaux_120_100",
+  "params": {
+   "h": 0.1,
+   "config": "rideaux",
+   "f_clim": 0.6689,
+   "T_soufflage": 20.0,
+   "init": "C_rideaux_120",
+   "t_init": 69.0,
+   "t_moy": 55.5
+  }
+ },
+ {
+  "nom": "M_rideaux_120_50",
+  "params": {
+   "h": 0.05,
+   "config": "rideaux",
+   "f_clim": 0.6689,
+   "T_soufflage": 20.0,
+   "init": "C_rideaux_120",
+   "t_init": 42.0,
+   "t_moy": 42.0
+  }
+ },
+ {
+  "nom": "T_realizableKE_75",
+  "params": {
+   "h": 0.075,
+   "modele": "realizableKE"
+  }
+ },
+ {
+  "nom": "T_buoyantKEpsilon_75",
+  "params": {
+   "h": 0.075,
+   "modele": "buoyantKEpsilon"
+  }
+ },
+ {
+  "nom": "T_kOmegaSSTSAS_75",
+  "params": {
+   "h": 0.075,
+   "modele": "kOmegaSSTSAS"
+  }
+ },
+ {
+  "nom": "S_uniforme_100",
+  "params": {
+   "h": 0.1,
+   "init": "M_kEpsilon_100",
+   "t_init": 45,
+   "t_moy": 45,
+   "mode": "uniforme"
+  }
+ },
+ {
+  "nom": "S_froid_100",
+  "params": {
+   "h": 0.1,
+   "init": "M_kEpsilon_100",
+   "t_init": 45,
+   "t_moy": 45,
+   "chaud": false
+  }
+ },
+ {
+  "nom": "S_turb_basse_100",
+  "params": {
+   "h": 0.1,
+   "init": "M_kEpsilon_100",
+   "t_init": 45,
+   "t_moy": 45,
+   "I_clim": 0.02,
+   "L_clim": 0.02,
+   "I_baie": 0.05,
+   "L_baie": 0.01
+  }
+ },
+ {
+  "nom": "S_turb_haute_100",
+  "params": {
+   "h": 0.1,
+   "init": "M_kEpsilon_100",
+   "t_init": 45,
+   "t_moy": 45,
+   "I_clim": 0.2,
+   "L_clim": 0.1,
+   "I_baie": 0.3,
+   "L_baie": 0.05
+  }
+ },
+ {
+  "nom": "S_dt_moitie_100",
+  "params": {
+   "h": 0.1,
+   "init": "M_kEpsilon_100",
+   "t_init": 45,
+   "t_moy": 45,
+   "dt": 0.1
+  }
+ },
+ {
+  "nom": "S_nouter2_100",
+  "params": {
+   "h": 0.1,
+   "init": "M_kEpsilon_100",
+   "t_init": 45,
+   "t_moy": 45,
+   "nouter": 2
+  }
+ },
+ {
+  "nom": "S_prandtl_100",
+  "params": {
+   "h": 0.1,
+   "init": "M_kEpsilon_100",
+   "t_init": 45,
+   "t_moy": 45,
+   "Prt": 0.7
+  }
+ },
+ {
+  "nom": "S_aspiration_100",
+  "params": {
+   "h": 0.1,
+   "init": "M_kEpsilon_100",
+   "t_init": 45,
+   "t_moy": 45,
+   "aspiration": "imposee"
+  }
+ },
+ {
+  "nom": "S_relaxation_100",
+  "params": {
+   "h": 0.1,
+   "init": "M_kEpsilon_100",
+   "t_init": 45,
+   "t_moy": 45,
+   "relaxation": 0
+  }
+ },
+ {
+  "nom": "S_baies_110_100",
+  "params": {
+   "h": 0.1,
+   "init": "M_kEpsilon_100",
+   "t_init": 45,
+   "t_moy": 45,
+   "f_baie": 1.1
+  }
+ },
+ {
+  "nom": "S_clim_110_100",
+  "params": {
+   "h": 0.1,
+   "init": "M_kEpsilon_100",
+   "t_init": 45,
+   "t_moy": 45,
+   "f_clim": 1.1
+  }
+ },
+ {
+  "nom": "S_reference_100",
+  "params": {
+   "h": 0.1,
+   "init": "M_kEpsilon_100",
+   "t_init": 45,
+   "t_moy": 45
+  }
+ }
+]

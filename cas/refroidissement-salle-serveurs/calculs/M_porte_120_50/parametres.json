@@ -1,0 +1,10 @@
+{
+ "h": 0.05,
+ "config": "porte",
+ "f_clim": 0.6689,
+ "T_soufflage": 20.0,
+ "init": "C_porte_120",
+ "t_init": 42.0,
+ "t_moy": 42.0,
+ "ncell": 653316
+}

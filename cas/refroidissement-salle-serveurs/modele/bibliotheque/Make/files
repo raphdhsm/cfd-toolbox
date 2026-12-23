@@ -1,0 +1,5 @@
+temperatureBaieFvPatchScalarField.C
+aspirationFvPatchVectorField.C
+bilanSalle.C
+
+LIB = $(FOAM_USER_LIBBIN)/libsalleServeurs

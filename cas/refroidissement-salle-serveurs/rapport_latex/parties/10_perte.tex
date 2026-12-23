@@ -1,0 +1,50 @@
+\section{Perte de l'eau glacée}\label{sec-perte}
+
+Si le groupe froid ou ses pompes s'arrêtent, les ventilateurs, secourus par batteries, tournent encore : les climatiseurs soufflent tel
+quel l'air chaud qu'ils reprennent. Un groupe froid redémarre d'ordinaire en 10 à 15~minutes, en 4 à 5 pour les modèles rapides
+\citep{lin2013}. Combien de temps les serveurs restent-ils sous 32~°C ?
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/perte.pdf}
+\caption{Perte de l'eau glacée, soufflage à 20~°C avant la panne. (a) Maille la plus chaude de toutes les façades. (b) Moyenne de l'air
+aspiré, porte seule et débit actuel : calcul CFD (traits pleins) et modèle à deux zones (pointillés).}\label{fig-perte}
+\end{figure*}
+
+\paragraph{Une marche, puis une pente.} L'air soufflé passe aussitôt de 20~°C à la température de reprise ; il atteint les baies en
+\nb{d27-porte-179}~s (figure~\ref{fig-perte}a). Ensuite, les serveurs freinent la montée : leur masse emmagasine \nb{C-srv}~MJ par
+kelvin, l'air de la salle \nb{C-air}~MJ seulement. Sans cette inertie, l'air aspiré serait à \nb{T60-sans}~°C au bout d'une minute, au
+lieu de \nb{T60-179}~°C.
+
+\paragraph{Moins d'air, moins de temps.} La marche vaut $P/(\dot m_{\mathrm{clim}}\,c_p)$ : \nb{marche-179}~K au débit actuel,
+\nb{marche-120}~K à $r = 1{,}2$. Au débit actuel, le point le plus chaud des façades dépasse 32~°C au bout de \nb{d32-porte-179}~s ; à
+$r = 1{,}2$, la marche suffit à atteindre ce seuil, en \nb{d32-porte-120}~s. Le confinement complet ne change rien à cet instant
+(\nb{d32-complet-120}~s), car les climatiseurs soufflent droit sur les baies. Il ne retarde que la moyenne, de \nb{dm32-porte-120} à
+\nb{dm32-complet-120}~s, grâce à l'air froid resté au-dessus des baies.
+
+\paragraph{Un modèle à deux zones.} Deux volumes d'air, la masse des serveurs et celle des batteries d'eau des climatiseurs suffisent à
+prolonger la CFD. Un seul paramètre est ajusté : la part du volume occupée par l'air froid, \nb{V-porte}\,\% avec la porte,
+\nb{V-complet}\,\% en confinement complet. Le modèle redonne alors la température moyenne à \nb{ecart-modele}~K près après les vingt
+premières secondes (figure~\ref{fig-perte}b) ; il lisse seulement la marche. Les batteries (80~kJ/K chacune, eau comprise : hypothèse) repoussent le
+passage à 32~°C, en moyenne, de \nb{dm32-porte-179} à \nb{dm32-batterie}~s ; le modèle l'annonce à 1~s près,
+alors que ce calcul CFD n'a pas servi à l'ajuster.
+
+\begin{table}[t]
+\caption{Temps pour que l'air aspiré atteigne 32~°C en moyenne, et volume d'eau glacée qui l'évite. Modèle à deux zones ; eau mélangée,
+pompes et ventilateurs secourus.}\label{tab-perte}
+\small\centering
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Délai (s)} & \multicolumn{2}{c}{Eau (L) pour} \\
+Réglage & air seul & batteries & 5~min & 12~min \\
+\midrule
+\nb{table-perte}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{La réserve utile est dans l'eau.} Les réglages économes laissent moins de temps (tableau~\ref{tab-perte}), et aucun ne couvre
+le redémarrage d'un groupe froid. Un ballon d'eau glacée le fait : \nb{eau-5-min} à \nb{eau-5-max}~L tiennent cinq minutes, soit
+\nb{eau-kW-min} à \nb{eau-kW-max}~L par kilowatt. \citet{lin2013} en trouvent 3 à 6 pour des baies de 4 à 8~kW. C'est la condition pour
+profiter sans risque des économies de la section suivante.

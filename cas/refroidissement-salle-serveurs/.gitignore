@@ -1,0 +1,27 @@
+# Résultats OpenFOAM (9 Go, régénérables) : seul le parametres.json de chaque calcul est versionné
+calculs/*/*
+!calculs/*/parametres.json
+calculs/_*
+calculs/*.out
+
+# Bibliothèque compilée
+modele/bibliotheque/lnInclude/
+modele/bibliotheque/Make/linux64*/
+dynamicCode/
+
+# Sorties régénérables
+resultats/_cache/
+figures/_images/
+rapport_latex/rapport.pdf
+rapport_latex/*.aux
+rapport_latex/*.fdb_latexmk
+rapport_latex/*.fls
+rapport_latex/*.log
+rapport_latex/*.out
+rapport_latex/*.synctex.gz
+
+# Python
+__pycache__/
+
+# Profils publiés, relevés sur l'article : données d'entrée (le dépôt ignore sinon profils_*.csv)
+!donnees/lulea/profils_*.csv

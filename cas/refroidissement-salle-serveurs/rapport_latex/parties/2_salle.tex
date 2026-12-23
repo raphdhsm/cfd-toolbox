@@ -1,0 +1,68 @@
+\section{La salle et les mesures}\label{sec-salle}
+
+\subsection{Géométrie et charge}
+
+La salle est le « Module~1 » du centre de recherche SICS ICE, à Luleå, en Suède (figure~\ref{fig-salle}). Elle mesure
+$5{,}08 \times 6{,}48 \times 3{,}15$~m et n'a pas de faux plancher. Dix baies de 0,60~m de large forment deux rangées dos à
+dos. Leurs faces arrière rejettent l'air chaud dans un couloir de 0,90~m, fermé d'un côté par un mur, de l'autre par une
+porte aussi haute que les baies. Quatre climatiseurs soufflent l'air froid devant les baies, à hauteur d'homme, et reprennent
+l'air chaud par le dessus. Huit baies sont pleines (18~serveurs Dell R730xd chacune), R6 n'en contient que six et R5 est vide.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/salle.pdf}
+\caption{La salle : (a) plan, (b) coupe verticale. Flèches bleues : air froid ; flèches rouges : air chaud. L1 à L5 :
+lignes verticales où la vitesse a été mesurée. En (b), le cadre rouge figure la porte du couloir, vue au fond.}\label{fig-salle}
+\end{figure*}
+
+Le tableau~\ref{tab-conditions} donne les débits et les puissances mesurés. Les climatiseurs soufflent
+\nb{debit-clim}~m\textsuperscript{3}/h, soit \nb{rapport-ref}~fois ce que les baies aspirent. Dans toute la suite,
+ce rapport des débits massiques s'appelle $r$ :
+\begin{equation}
+r = \frac{\text{débit soufflé par les climatiseurs}}{\text{débit aspiré par les baies}}.\label{eq-r}
+\end{equation}
+Un rapport de 1 signifie que la salle reçoit exactement l'air dont les serveurs ont besoin.
+
+\begin{table}[t]
+\caption{Conditions mesurées dans la salle \citep{wibron2018}. Les débits massiques des baies sont déduits de la vitesse
+mesurée à l'arrière, dans l'air chaud.}\label{tab-conditions}
+\small\centering
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Vitesse & Débit & Puissance & Soufflage \\
+ & (m/s) & (kg/s) & (W) & (°C) \\
+\midrule
+\nb{table-conditions}
+\bottomrule
+\end{tabular}
+\end{table}
+
+L'article ne donne que les cotes de la salle. Les autres dimensions viennent de sa figure~1, une vue isométrique dont on
+inverse la projection, à 1~cm près. Trois recoupements valident ce relevé : la hauteur d'ouverture trouvée, 1,60~m, est
+exactement celle de 18~serveurs de deux unités ; celle de R6, 0,56~m, correspond à six serveurs ; et les surfaces redonnent
+les échauffements publiés des huit baies pleines à 0,04~K près.
+
+\subsection{Mesures de référence}
+
+\paragraph{Vitesses.} Dix-sept points, sur cinq verticales : trois dans le couloir chaud (L1 à L3), une devant la porte (L4),
+une devant le climatiseur C2 (L5). La sonde est annoncée à $\pm 2\,\%$ de la lecture $\pm 0{,}02$~m/s. Elle est omnidirectionnelle :
+elle donne la moyenne du module de la vitesse, fluctuations comprises, et non le module de la vitesse moyenne
+\citep{koskela2001}. Pour une turbulence isotrope et gaussienne d'écart-type $\sigma = \sqrt{2k/3}$, la première se déduit
+de la seconde, notée $U$ :
+\begin{equation}
+\overline{|u|} = \sigma\sqrt{\tfrac{2}{\pi}}\;e^{-m^2/2} + \Bigl(U + \frac{\sigma^2}{U}\Bigr)\,\mathrm{erf}\Bigl(\frac{m}{\sqrt 2}\Bigr),
+\quad m = \frac{U}{\sigma}.\label{eq-module}
+\end{equation}
+C'est la grandeur comparée aux mesures.
+
+\paragraph{Températures.} Un capteur par face de baie, à 1,09~m du bas de la porte, à $\pm 1$~°C. Quinze valeurs sont publiées.
+
+\paragraph{Calculs publiés.} \citet{wibron2018} ont simulé la salle avec ANSYS CFX et trois modèles de turbulence. Leurs profils,
+relevés sur les figures vectorielles de l'article, permettent une seconde comparaison, de code à code.
+
+\subsection{Critères d'exploitation}
+
+L'ASHRAE recommande une température d'air de 18 à 27~°C à l'entrée des serveurs, et tolère 15 à 32~°C pour la classe~A1
+\citep{ashrae2021}. On retient ici la maille la plus chaude de chaque façade : la limite doit être tenue par le serveur le plus
+mal placé, pas en moyenne.

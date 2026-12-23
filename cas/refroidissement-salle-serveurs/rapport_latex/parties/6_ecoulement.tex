@@ -1,0 +1,21 @@
+\section{L'air dans la salle, telle qu'elle fonctionne}\label{sec-ecoulement}
+
+La figure~\ref{fig-ecoulement} montre l'écoulement au réglage actuel. L'air froid sort des climatiseurs à 0,6~m/s et baigne toute la
+moitié basse de la salle. Derrière les baies, les jets chauds des deux rangées se rencontrent, montent au milieu du couloir à
+\nb{v-couloir}~m/s, s'étalent sous le plafond et retombent dans les reprises des climatiseurs. La porte, pourtant moins haute que le
+plafond, suffit : l'air chaud passe au-dessus d'elle sans redescendre.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/ecoulement.pdf}
+\caption{Écoulement au réglage actuel : porte seule, $r = \nb{rapport-ref}$, soufflage à 20~°C. Température à gauche, vitesse à droite ; coupe
+verticale en haut, plan horizontal en bas. Le gris clair de l'échelle marque 27~°C.}\label{fig-ecoulement}
+\end{figure*}
+
+Le traceur confirme qu'aucune baie n'aspire d'air recyclé : $c$ dépasse \nb{c-min-ref} partout, et la façade la plus chaude n'est qu'à
+\nb{dTmax-ref}~K au-dessus du soufflage. Mais les climatiseurs soufflent \nb{rapport-ref}~fois trop d'air. Les baies n'en prennent que
+\nb{part-utile}\,\% ; les \nb{part-perdue}\,\% restants montent devant elles et retournent aux reprises sans avoir servi. Cet air froid
+dilue l'air chaud : les climatiseurs reprennent de l'air à \nb{T-reprise-ref}~°C, alors que les baies le rejettent à \nb{T-rejet}~°C.
+
+La salle est donc sûre, mais elle paie deux fois : des ventilateurs qui brassent trop d'air, et un groupe froid qui travaille
+sur un faible écart de température. Il reste une marge, et la question devient : combien de débit peut-on retirer ?

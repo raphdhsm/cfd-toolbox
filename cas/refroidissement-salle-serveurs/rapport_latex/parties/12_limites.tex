@@ -1,0 +1,29 @@
+\section{Limites}\label{sec-limites}
+
+Le tableau~\ref{tab-limites} rassemble les limites de l'étude. La première est la plus importante pour l'usage : les seuils trouvés
+valent pour cette salle, ses quatre climatiseurs en façade et sa charge de \nb{charge}~kW. Une autre salle demande son propre calcul ;
+c'est la méthode qui se transpose.
+
+\begin{table*}[t]
+\caption{Limites de l'étude, effet connu ou attendu, et moyen de les lever.}\label{tab-limites}
+\small\centering
+\begin{tabularx}{\textwidth}{@{}p{0.27\textwidth}YY@{}}
+\toprule
+Limite & Effet & Pour la lever \\
+\midrule
+Une seule salle, une seule charge & Les seuils de débit dépendent de l'implantation & Refaire la campagne sur la salle visée \\
+\addlinespace[2pt]
+Baies vues comme des boîtes noires étanches & Un panneau obturateur manquant laisse l'air chaud revenir à travers la baie : les échauffements calculés sont des minimums & Mesure du débit et des fuites de chaque baie \\
+\addlinespace[2pt]
+Débit des serveurs constant & Les serveurs récents accélèrent leurs ventilateurs quand l'air se réchauffe : $r$ baisse et leur consommation monte & Loi de débit fournie par le constructeur \\
+\addlinespace[2pt]
+Parois adiabatiques, sans inertie & Sans effet en régime établi (la charge domine) ; rend la perte du froid un peu trop rapide & Parois et structure des baies dans le modèle \\
+\addlinespace[2pt]
+Géométrie relevée sur une figure ; câbles et tuyaux absents & Cotes à 1~cm près ; position de la sonde : jusqu'à \nb{u-pos-max}~m/s sur la vitesse & Relevé sur place \\
+\addlinespace[2pt]
+Turbulence modélisée (URANS) & Écart quadratique de \nb{eqm}~m/s, jet du climatiseur trop épais & Simulation des grandes échelles \\
+\addlinespace[2pt]
+Énergie : modèle simple, sans humidité ni charge partielle & Rendement du groupe froid à \nb{eta-err}\,\% près ; le classement des réglages y est peu sensible & Courbes des machines installées \\
+\bottomrule
+\end{tabularx}
+\end{table*}

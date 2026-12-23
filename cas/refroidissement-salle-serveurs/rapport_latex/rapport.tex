@@ -1,0 +1,41 @@
+\input{preambule}
+
+\begin{document}
+
+\twocolumn[%
+\begin{center}
+{\LARGE\bfseries Refroidissement d'une salle de serveurs :\\[3pt]
+confinement, débit d'air et pannes,\\[3pt]
+avec un calcul validé sur une salle réelle\par}
+\vspace{9pt}
+{\large\bfseries Raphaël Duhesme\par}
+\vspace{3pt}
+{\itshape Ingénieur CFD indépendant, France\par}
+\vspace{11pt}
+\begin{minipage}{0.84\textwidth}
+\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+\setlength{\parskip}{4pt}
+\input{parties/0_resume}
+\vspace{2pt}\rule{\linewidth}{0.4pt}
+\end{minipage}
+\end{center}
+\vspace{10pt}]
+\thispagestyle{plain}
+
+\InputIfFileExists{parties/1_introduction}{}{}
+\InputIfFileExists{parties/2_salle}{}{}
+\InputIfFileExists{parties/3_methode}{}{}
+\InputIfFileExists{parties/4_verification}{}{}
+\InputIfFileExists{parties/5_validation}{}{}
+\InputIfFileExists{parties/6_ecoulement}{}{}
+\InputIfFileExists{parties/7_confinement}{}{}
+\InputIfFileExists{parties/8_soufflage}{}{}
+\InputIfFileExists{parties/9_panne}{}{}
+\InputIfFileExists{parties/10_perte}{}{}
+\InputIfFileExists{parties/11_energie}{}{}
+\InputIfFileExists{parties/12_limites}{}{}
+\InputIfFileExists{parties/13_conclusion}{}{}
+\InputIfFileExists{parties/14_reproductibilite}{}{}
+\input{parties/99_bibliographie}
+
+\end{document}
